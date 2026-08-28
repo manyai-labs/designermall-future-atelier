@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.herenow/
+.preview.*.log
+
+# Local operating-system and editor files
+.DS_Store
+Thumbs.db
+*.swp

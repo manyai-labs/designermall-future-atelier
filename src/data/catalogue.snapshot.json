@@ -1,0 +1,334 @@
+{
+  "capturedAt": "2026-08-28T16:11:28.261Z",
+  "source": "https://api.designermall.io/olp/bep-20/api/v1/products",
+  "sourceStatus": "refreshed",
+  "sourceError": null,
+  "pricing": {
+    "exitPerUsd": 2.5,
+    "note": "Prototype snapshot conversion; not a live exchange rate."
+  },
+  "products": [
+    {
+      "sku": "6161",
+      "department": "Jewellery & Watches",
+      "departmentSlug": "jewellery-watches",
+      "name": "Conquest Automatic Watch - Black and Gunmetal",
+      "brand": "FERI",
+      "editorial": "A sculptural automatic with ceramic links and a clear anniversary caseback.",
+      "description": "- Black dial\n- Automatic Japan movement no need for a battery \n- Tungsten coloured \n- Solid stainless steel case with 5 layer design\n- Dark grey high tech ceramic band with custom clasp \n- 10 ATM of water resistance\n- The timeless “Conquest” design\n- Exclusive 10th Anniversary clear case backing\n- 3 year limited manufacturer warranty\n\nDimensions: \n- Face: 55mm x 55mm x 14mm (2.2\" x 2.2\" x 0.5\") Depth \n- Band: 25mm (1.0\") Width\n- Clasp: 30mm x 30mm (1.2\" x 1.2\")\n\nFERI - Exclusive Luxury!",
+      "stock": 51,
+      "stockState": "In atelier",
+      "country": "CN",
+      "sizes": [],
+      "usdCents": 385767,
+      "exitTenThousandths": 96441750,
+      "images": [
+        "/products/6161/01.jpg",
+        "/products/6161/02.jpg",
+        "/products/6161/03.jpg",
+        "/products/6161/04.jpg",
+        "/products/6161/05.jpg",
+        "/products/6161/06.jpg"
+      ],
+      "sourceUpdatedAt": "2026-03-25T15:33:12.163Z"
+    },
+    {
+      "sku": "6143",
+      "department": "Jewellery & Watches",
+      "departmentSlug": "jewellery-watches",
+      "name": "Helios Watch - Gold Tone with Red and Printed Strap",
+      "brand": "FERI",
+      "editorial": "Swiss movement, a lacquer-red dial, and a printed leather strap cut an unmistakable profile.",
+      "description": "- Red rectangular design dial\n- Swiss made movement\n- Gold toned metal rectangular case\n- 3 piece solid stainless steel case \n- 10 ATM of water resistance\n- Date function and 3 movements\n- Genuine leather band with metal clasp\n- Sapphire crystal glass face \n- 3 year limited manufacturer warranty\n- Hypoallergenic\n\nDimensions:\n- Face: 49mm x 57mm (1.9\" x 2.0\"), including case and crown\n- Band Width: 21mm (0.8\")\n- Clasp: 26mm x 18mm (1.0\" x 0.7\")\n\nFERI - Exclusive Luxury!",
+      "stock": 49,
+      "stockState": "In atelier",
+      "country": "CN",
+      "sizes": [],
+      "usdCents": 221953,
+      "exitTenThousandths": 55488250,
+      "images": [
+        "/products/6143/01.jpg",
+        "/products/6143/02.jpg",
+        "/products/6143/03.jpg",
+        "/products/6143/04.webp",
+        "/products/6143/05.webp",
+        "/products/6143/06.webp"
+      ],
+      "sourceUpdatedAt": "2026-03-25T15:33:02.728Z"
+    },
+    {
+      "sku": "7915",
+      "department": "Bags & Wallets",
+      "departmentSlug": "bags-wallets",
+      "name": "Royale Handbag - Beige Croco",
+      "brand": "FERI",
+      "editorial": "Italian croco-embossed patent leather, balanced by a precise signature clasp.",
+      "description": "Step into timeless elegance with the FERI Beige Medium Handbag, a perfect fusion of classic sophistication and modern luxury. Crafted from high-shine patent leather in a refined beige tone, this handbag features an all-over croc-embossed texture that adds richness and depth. The structured silhouette is elevated by a sleek top handle and secured with a signature gold-and-silver round FERI logo clasp. Roomy yet refined, this bag is ideal for day-to-night transitions.\n\nKey Features:\n- Elegant beige patent leather with croc-embossed finish\n- Medium-sized structure offering ample space for essentials\n- Signature round FERI clasp in gold and silver enamel\n- Single top handle with gold-tone hardware accents\n- Interior perfect for daily must-haves: phone, wallet, keys, makeup\n- Ideal For: Office wear, brunch outings, elevated casual looks\n- Style Profile: Sophisticated chic, neutral elegance, structured luxury\n- Made in Italy\n\nFERI - Exclusive Luxury!",
+      "stock": 10,
+      "stockState": "In atelier",
+      "country": "IT",
+      "sizes": [],
+      "usdCents": 333532,
+      "exitTenThousandths": 83383000,
+      "images": [
+        "/products/7915/01.jpg",
+        "/products/7915/02.jpg",
+        "/products/7915/03.jpg",
+        "/products/7915/04.jpg",
+        "/products/7915/05.jpg",
+        "/products/7915/06.jpg",
+        "/products/7915/07.jpg"
+      ],
+      "sourceUpdatedAt": "2026-03-25T15:37:20.679Z"
+    },
+    {
+      "sku": "7712",
+      "department": "Bags & Wallets",
+      "departmentSlug": "bags-wallets",
+      "name": "Men's Sling Bag - Brown Monogram",
+      "brand": "FERI",
+      "editorial": "A compact monogram sling with an architectural vertical silhouette.",
+      "description": "Elevate your everyday carry with the FERI Signature Monogram Sling Bag, a sleek and modern accessory designed for those who value both style and function. This compact crossbody is expertly crafted from textured brown leather, featuring an all-over FERI monogram print that radiates subtle luxury. The front panel is accented with a tonal embossed leather corner featuring the FERI logo, adding a distinctive touch of depth and detail.\n\nKey Features:\n- Slim, vertical silhouette perfect for hands-free daily use or travel\n- Gold-tone hardware with branded zipper pull for a refined finish\n- Front zip pocket for easy access to essentials\n- Durable leather construction with reinforced stitching\n- Adjustable strap  for crossbody or shoulder wear\n- Unisex design ideal for minimalists, commuters, or city explorers\n- Made with signature monogram canvas embellished with genuine vegetable leather\n\nDesigned to move with you, this stylish sling bag brings the signature FERI elegance into your on-the-go lifestyle.\n\nFERI - Exclusive Luxury!",
+      "stock": 3,
+      "stockState": "In atelier",
+      "country": "PT",
+      "sizes": [],
+      "usdCents": 163618,
+      "exitTenThousandths": 40904500,
+      "images": [
+        "/products/7712/01.jpg",
+        "/products/7712/02.jpg",
+        "/products/7712/03.webp",
+        "/products/7712/04.jpg",
+        "/products/7712/05.webp"
+      ],
+      "sourceUpdatedAt": "2026-03-25T15:36:45.545Z"
+    },
+    {
+      "sku": "6411",
+      "department": "Shoes",
+      "departmentSlug": "shoes",
+      "name": "Avery Loafer - Brown Monogram",
+      "brand": "FERI",
+      "editorial": "A polished monogram loafer shaped for quiet, everyday distinction.",
+      "description": "- Men’s Monogram Collection Loafer\n- Made in Portugal\n- Made with signature monogram canvas\n- Embellished with genuine vegetable leather\n- Custom FERI hardware\n- Genuine leather upper and interior\n- Custom sole imprint with FERI design \n- Colour: Brown monogram\n- FERI shoes are handcrafted in Portugal*\n\nFERI - Exclusive Luxury!",
+      "stock": 45,
+      "stockState": "In atelier",
+      "country": "PT",
+      "sizes": [
+        {
+          "label": "9.5",
+          "quantity": 5
+        },
+        {
+          "label": "10",
+          "quantity": 2
+        },
+        {
+          "label": "10.5",
+          "quantity": 4
+        },
+        {
+          "label": "11",
+          "quantity": 8
+        },
+        {
+          "label": "11.5",
+          "quantity": 13
+        },
+        {
+          "label": "12",
+          "quantity": 5
+        },
+        {
+          "label": "12.5",
+          "quantity": 6
+        },
+        {
+          "label": "13",
+          "quantity": 2
+        }
+      ],
+      "usdCents": 46451,
+      "exitTenThousandths": 11612750,
+      "images": [
+        "/products/6411/01.webp",
+        "/products/6411/02.jpg",
+        "/products/6411/03.jpg",
+        "/products/6411/04.jpg",
+        "/products/6411/05.jpg",
+        "/products/6411/06.jpg"
+      ],
+      "sourceUpdatedAt": "2026-03-25T15:33:46.240Z"
+    },
+    {
+      "sku": "7726",
+      "department": "Shoes",
+      "departmentSlug": "shoes",
+      "name": "Swan Stiletto Heels - Red",
+      "brand": "FERI",
+      "editorial": "A red patent stiletto with a sweeping swan line and jewellery-like hardware.",
+      "description": "- Glossy Red Patent Leather Stiletto Heels\n- Made in Portugal\n- Seductive stiletto heels with a sharply sculpted pointed toe and swan-inspired curves, blending a confident edge with refined sophistication\n- Crafted from high-quality glossy red patent leather for a stunning finish that catches the eye\n- Striking stone embellishment prominently displays a laser-etched 4F logo for a touch of luxury\n- Comfortable and stylish, perfect for elevating any outfit for special occasions or a night out\n- The sleek silhouette is accentuated by a delicate gold trim that enhances the overall elegance of the shoe\n- Premium leather with FERI branding hardware\n- Fits small, recommended sizing up\n- Heel Height: 3 3/4\" (9.53cm)\n\nFERI - Exclusive Luxury!",
+      "stock": 25,
+      "stockState": "In atelier",
+      "country": "PT",
+      "sizes": [
+        {
+          "label": "36",
+          "quantity": 2
+        },
+        {
+          "label": "37",
+          "quantity": 5
+        },
+        {
+          "label": "38",
+          "quantity": 5
+        },
+        {
+          "label": "39",
+          "quantity": 5
+        },
+        {
+          "label": "40",
+          "quantity": 4
+        },
+        {
+          "label": "41",
+          "quantity": 2
+        },
+        {
+          "label": "42",
+          "quantity": 2
+        }
+      ],
+      "usdCents": 216461,
+      "exitTenThousandths": 54115250,
+      "images": [
+        "/products/7726/01.jpg",
+        "/products/7726/02.jpg",
+        "/products/7726/03.jpg",
+        "/products/7726/04.jpg",
+        "/products/7726/05.jpg"
+      ],
+      "sourceUpdatedAt": "2026-03-25T15:36:52.420Z"
+    },
+    {
+      "sku": "7855",
+      "department": "Accessories",
+      "departmentSlug": "accessories",
+      "name": "Floral Monogram Scarf - Beige",
+      "brand": "FERI",
+      "editorial": "Italian silk twill framed by florals, hand-rolled edges, and the house monogram.",
+      "description": "- Iconic FERI monogram with elegant floral accents\n- Made in Italy from 100% premium silk twill\n- Hand-rolled edges for an exquisite finish\n- Versatile styling:\n     - Draped around the neck as a classic scarf or shawl\n     - Styled as a headscarf or turban for chic sophistication\n     - Worn as a stylish bandeau or halter top\n     - Wrapped around the shoulders for a graceful touch\n     - Tied to a handbag for a luxurious accent\n     - Styled as a belt or sarong for an effortless statement\n- The finishing touch to any outfit, blending luxury and artistry\n\nDimensions:\n- 90cm x 90cm (35\" x 35\")\n\nDue to the hand-rolled finishing, dimensions may vary slightly.\n\nFERI - Exclusive Luxury!",
+      "stock": 19,
+      "stockState": "In atelier",
+      "country": "IT",
+      "sizes": [],
+      "usdCents": 62628,
+      "exitTenThousandths": 15657000,
+      "images": [
+        "/products/7855/01.jpg",
+        "/products/7855/02.jpg",
+        "/products/7855/03.jpg"
+      ],
+      "sourceUpdatedAt": "2026-03-25T15:36:57.082Z"
+    },
+    {
+      "sku": "7670",
+      "department": "Accessories",
+      "departmentSlug": "accessories",
+      "name": "Elliot Belt - Black Tweed",
+      "brand": "FERI",
+      "editorial": "Hand-finished black tweed leather with a restrained gunmetal buckle.",
+      "description": "- Glossy black tweed leather\n- Handmade and hand dyed \n- Gunmetal-toned metal buckle\n- 1.375\" (3.5cm) belt width\n- Made in Italy\n\nFERI - Exclusive Luxury!",
+      "stock": 34,
+      "stockState": "In atelier",
+      "country": "IT",
+      "sizes": [
+        {
+          "label": "90",
+          "quantity": 2
+        },
+        {
+          "label": "95",
+          "quantity": 6
+        },
+        {
+          "label": "100",
+          "quantity": 6
+        },
+        {
+          "label": "105",
+          "quantity": 6
+        },
+        {
+          "label": "110",
+          "quantity": 7
+        },
+        {
+          "label": "115",
+          "quantity": 4
+        },
+        {
+          "label": "120",
+          "quantity": 3
+        }
+      ],
+      "usdCents": 117429,
+      "exitTenThousandths": 29357250,
+      "images": [
+        "/products/7670/01.jpg",
+        "/products/7670/02.jpg",
+        "/products/7670/03.jpg",
+        "/products/7670/04.jpg",
+        "/products/7670/05.jpg",
+        "/products/7670/06.jpg"
+      ],
+      "sourceUpdatedAt": "2026-03-25T15:36:27.950Z"
+    },
+    {
+      "sku": "4642",
+      "department": "Care & Maintenance",
+      "departmentSlug": "care-maintenance",
+      "name": "Silver Cleaner",
+      "brand": "FERI",
+      "editorial": "A complete silver-care ritual with spray, suede pouch, and detailing brushes.",
+      "description": "Revitalize your jewellery with this cleaning solution.\n\nThe kit includes:\n- 1 Suede pouch\n- 1 Silver spray cleaner\n- 2 Blue cleaning brushes\n- 1 Pink cleaning brush",
+      "stock": 38,
+      "stockState": "In atelier",
+      "country": "CN",
+      "sizes": [],
+      "usdCents": 4618,
+      "exitTenThousandths": 1154500,
+      "images": [
+        "/products/4642/cleaner-silver-editorial.png",
+        "/products/4642/01.webp",
+        "/products/4642/cleaner-repair.png"
+      ],
+      "sourceUpdatedAt": "2026-03-25T15:29:40.872Z"
+    },
+    {
+      "sku": "4643",
+      "department": "Care & Maintenance",
+      "departmentSlug": "care-maintenance",
+      "name": "Gold Cleaner",
+      "brand": "FERI",
+      "editorial": "A considered gold-care kit designed for precise at-home maintenance.",
+      "description": "Revitalize your jewellery with this cleaning solution.\n\nThe kit includes:\n- 1 Suede pouch\n- 1 Gold spray cleaner\n- 2 Blue cleaning brushes\n- 1 Pink cleaning brush",
+      "stock": 49,
+      "stockState": "In atelier",
+      "country": "CN",
+      "sizes": [],
+      "usdCents": 4618,
+      "exitTenThousandths": 1154500,
+      "images": [
+        "/products/4643/cleaner-gold-editorial.png",
+        "/products/4643/01.jpg",
+        "/products/4643/02.jpg",
+        "/products/4643/cleaner-repair.png"
+      ],
+      "sourceUpdatedAt": "2026-03-25T15:29:41.399Z"
+    }
+  ]
+}
