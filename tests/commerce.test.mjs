@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {createLocalDatabase} from "../server/local-d1.mjs";
 import worker from "../worker/application.js";
 import {catalogueSeed,fetchSupplierCatalogue,getCatalogue} from "../server/catalogue.js";
-import {notifyOrder,validateNotificationEndpoint} from "../server/notifications.js";
+import {notifyOrder,notificationEndpoint,validateNotificationEndpoint} from "../server/notifications.js";
 import {setSetting} from "../server/common.js";
 
 const origin="https://atelier.test";
@@ -75,7 +75,7 @@ test("owner bootstrap is authenticated, secret-protected and cannot replace an o
  assert.equal((await request("/api/admin/bootstrap",{method:"POST",body:{},headers:{"x-owner-setup":"test-secret"}})).status,401);
  assert.equal((await request("/api/admin/bootstrap",{method:"POST",owner:true,body:{},headers:{"x-owner-setup":"wrong"}})).status,403);
  assert.equal((await request("/api/admin/bootstrap",{method:"POST",owner:true,body:{},headers:{"x-owner-setup":"test-secret"}})).status,200);
- assert.equal((await request("/api/admin/bootstrap",{method:"POST",body:{},headers:{"x-owner-setup":"test-secret","oai-authenticated-user-id":"other"}})).status,403);
+ assert.equal((await request("/api/admin/bootstrap",{method:"POST",body:{},headers:{"x-owner-setup":"test-secret","oai-authenticated-user-id":"other"}})).status,404);
  assert.equal((await (await request("/api/session",{owner:true})).json()).isAdmin,true);
  env.OWNER_SETUP_SECRET=undefined;
  assert.equal((await request("/api/admin/bootstrap",{method:"POST",owner:true,body:{}})).status,404);
@@ -143,4 +143,29 @@ test("archived requests never generate delayed email alerts",async t=>{
  env.FORMSPREE_ENDPOINT="https://formspree.io/f/testform";
  env.NOTIFICATION_FETCH=async()=>{calls++;return Response.json({ok:true});};
  assert.equal((await notifyOrder(env,row.id,{force:true})).sent,false);assert.equal(calls,0);
+});
+
+test("configured owners close bootstrap even if hosting retains the old setup secret",async t=>{
+ const {request}=setup(t,{OWNER_SETUP_SECRET:"old-setup-secret"});
+ for(const owner of [false,true])assert.equal((await request("/api/admin/bootstrap",{method:"POST",owner,body:{}})).status,404);
+});
+
+test("saved notification settings override retained environment values, including disconnect",async t=>{
+ const {env}=setup(t,{FORMSPREE_ENDPOINT:"https://formspree.io/f/oldform1"});
+ assert.equal(await notificationEndpoint(env),"https://formspree.io/f/oldform1");
+ await setSetting(env,"formspree_endpoint","https://formspree.io/f/newform1");
+ assert.equal(await notificationEndpoint(env),"https://formspree.io/f/newform1");
+ await setSetting(env,"formspree_endpoint","");
+ assert.equal(await notificationEndpoint(env),"");
+});
+
+test("hosted WebP assets get their proper MIME type without changing errors or HTML",async t=>{
+ const {request,env}=setup(t,{ASSETS:{fetch:async()=>new Response("image bytes",{headers:{"content-type":"application/octet-stream"}})}});
+ for(const path of ["/products/6161/optimized/studio-retouched-v1-480.webp","/campaign/watch-hero-1440.webp"]){
+  const response=await request(path);assert.equal(response.headers.get("content-type"),"image/webp");assert.equal(await response.text(),"image bytes");
+ }
+ env.ASSETS.fetch=async()=>new Response("missing",{status:404,headers:{"content-type":"application/octet-stream"}});
+ assert.equal((await request("/products/missing.webp")).status,404);
+ env.ASSETS.fetch=async()=>new Response("<html></html>",{headers:{"content-type":"text/html"}});
+ assert.equal((await request("/products/not-an-image.webp")).headers.get("content-type"),"text/html");
 });

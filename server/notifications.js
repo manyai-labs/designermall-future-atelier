@@ -6,7 +6,8 @@ export function validateNotificationEndpoint(value) {
   return value;
 }
 export async function notificationEndpoint(env) {
-  return validateNotificationEndpoint(env.FORMSPREE_ENDPOINT || await getSetting(env, "formspree_endpoint") || "");
+  // A saved empty value is an intentional disconnect, not a fallback to old hosting settings.
+  return validateNotificationEndpoint(await getSetting(env, "formspree_endpoint") ?? env.FORMSPREE_ENDPOINT ?? "");
 }
 export async function notifyOrder(env, id, { force = false } = {}) {
   const endpoint = await notificationEndpoint(env);

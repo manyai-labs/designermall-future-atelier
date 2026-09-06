@@ -18,7 +18,7 @@ async function api(request, env, ctx) {
     return json({ authenticated: user.authenticated, isAdmin: user.isAdmin, userId: user.id, development: user.development, signInUrl: "/signin-with-chatgpt?return_to=%2Fatelier" });
   }
   if (path === "/api/admin/bootstrap" && request.method === "POST") {
-    if (!env.OWNER_SETUP_SECRET) throw new HttpError(404, "not_found", "This action is unavailable.");
+    if (!env.OWNER_SETUP_SECRET || env.ADMIN_USER_ID || await getSetting(env, "owner_user_id")) throw new HttpError(404, "not_found", "This action is unavailable.");
     const id = request.headers.get("oai-authenticated-user-id");
     if (!id) throw new HttpError(401, "sign_in_required", "Sign in as the store owner first.");
     const supplied = request.headers.get("x-owner-setup") || "";
@@ -75,6 +75,10 @@ export default {
       }
     } else response = await staticWorker.fetch(request, env, ctx);
     const secured = new Response(response.body, response);
+    // Some asset hosts label WebP as a generic download. Preserve HTML/error types.
+    if (secured.status === 200 && ["GET", "HEAD"].includes(request.method) && /^\/(products|campaign)\/.+\.webp$/i.test(new URL(request.url).pathname) && secured.headers.get("content-type")?.split(";")[0] === "application/octet-stream") {
+      secured.headers.set("content-type", "image/webp");
+    }
     secured.headers.set("x-content-type-options", "nosniff");
     secured.headers.set("referrer-policy", "strict-origin-when-cross-origin");
     if (new URL(request.url).pathname.startsWith("/atelier")) secured.headers.set("x-robots-tag", "noindex, nofollow");

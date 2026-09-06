@@ -13,7 +13,7 @@ The buying journey is **product → size-aware bag → reviewed on-site request 
 - Client-care information and two original buying guides.
 - Six visually reviewed GPT Image retouches; four safely reframed originals. All original gallery photographs remain available.
 - Responsive WebP product exports at 480/800/1200 px and a 49 KB 1440 px campaign image.
-- Nineteen prerendered routes; route-specific titles/descriptions. Canonicals, product structured data and a sitemap are enabled only after a real public URL is configured.
+- Twenty prerendered routes; route-specific titles/descriptions. Canonicals, product structured data and a sitemap are enabled only after a real public URL is configured.
 - Keyboard and dialog support, reduced-motion handling and browser accessibility checks.
 
 ![Current storefront](qa/reseller/home-desktop.png)
@@ -112,7 +112,7 @@ This is an independent reseller request storefront with a persistent order backe
 - Local data lives in ignored `.local-commerce/orders.sqlite`. Never commit or package it. Local access is owner-only by loopback isolation and strict Host/Origin checks; the hosted application requires trusted Sites identity.
 - Hosted D1 binding: `DB`. Source schema: `db/schema.ts`; generate new forward migrations with `npm run db:generate`. The build stages migrations; runtime code never creates tables.
 - Owner settings: `ADMIN_USER_ID` (verified per-site ChatGPT user ID), `RATE_LIMIT_SALT` (secret), optional `FORMSPREE_ENDPOINT` and `PUBLIC_URL`. Prefer storing the form endpoint through the private management page so it can be changed without redeploying. Never add these values to source code.
-- One-time owner setup uses authenticated `/api/admin/bootstrap` plus a secret `OWNER_SETUP_SECRET`. Disable that environment variable after setup. Other signed-in visitors remain forbidden.
+- One-time owner setup uses authenticated `/api/admin/bootstrap` plus a secret `OWNER_SETUP_SECRET`. It closes automatically once an owner is configured; also remove the setup secret after setup. Other signed-in visitors remain forbidden.
 - Formspree must have a verified receiving email. A saved request does not prove inbox delivery: management shows pending/failed/provider-sent states. Failed alerts retry during site activity, with exponential backoff; there is also an owner Retry email button. Check the provider's account allowance. D1 retains the authoritative request independently.
 - The owner confirms actual stock, full delivery address, shipping, taxes, payment and return terms by email before accepting payment. Internal statuses do not send customer emails or place supplier orders.
 - Archive/restore and CSV export are owner-only. CSV exports contain customer data and must be kept private. Archiving is not deletion; handle privacy requests and data retention deliberately.
