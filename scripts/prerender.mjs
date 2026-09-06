@@ -7,7 +7,7 @@ const output=path.join(root,"dist/client");
 const template=await readFile(path.join(output,"index.html"),"utf8");
 const snapshot=JSON.parse(await readFile(path.join(root,"src/data/catalogue.snapshot.json"),"utf8"));
 const store=JSON.parse(await readFile(path.join(root,"src/data/store.json"),"utf8"));
-const routes=["/","/shop","/shop/watches","/shop/shoes","/client-care","/journal","/journal/choosing-your-watch","/journal/choosing-your-fit","/checkout",...snapshot.products.map((p)=>"/product/"+p.sku)];
+const routes=["/","/shop","/shop/watches","/shop/shoes","/client-care","/journal","/journal/choosing-your-watch","/journal/choosing-your-fit","/checkout","/atelier",...snapshot.products.map((p)=>"/product/"+p.sku)];
 const escape=(value)=>String(value).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 const server=await createServer({root,server:{middlewareMode:true},appType:"custom",ssr:{noExternal:["react-router-dom","react-router","@phosphor-icons/react"],resolve:{conditions:["module","node","module-sync"]}}});
 try{
@@ -30,6 +30,6 @@ try{
     await mkdir(dir,{recursive:true});await writeFile(path.join(dir,"index.html"),page);
   }
   await writeFile(path.join(output,"robots.txt"),store.publicUrl?"User-agent: *\nAllow: /\nDisallow: /checkout\nDisallow: /atelier\nDisallow: /api/\nSitemap: "+store.publicUrl.replace(/\/$/,"")+"/sitemap.xml\n":"User-agent: *\nDisallow: /\n");
-  if(store.publicUrl) await writeFile(path.join(output,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.filter((r)=>r!=="/checkout").map((r)=>"<url><loc>"+escape(store.publicUrl.replace(/\/$/,"")+r)+"</loc></url>").join("")+"</urlset>");
+  if(store.publicUrl) await writeFile(path.join(output,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.filter((r)=>r!=="/checkout" && r!=="/atelier").map((r)=>"<url><loc>"+escape(store.publicUrl.replace(/\/$/,"")+r)+"</loc></url>").join("")+"</urlset>");
   console.log("Prerendered "+routes.length+" routes. "+(!store.publicUrl?"Preview indexing disabled until publicUrl is configured.":"Canonical URLs and sitemap enabled."));
 }finally{await server.close();}
