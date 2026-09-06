@@ -117,3 +117,5 @@ This is an independent reseller request storefront with a persistent order backe
 - The owner confirms actual stock, full delivery address, shipping, taxes, payment and return terms by email before accepting payment. Internal statuses do not send customer emails or place supplier orders.
 - Archive/restore and CSV export are owner-only. CSV exports contain customer data and must be kept private. Archiving is not deletion; handle privacy requests and data retention deliberately.
 - Rebuild and republish after public store email changes; also update the receiving email in Formspree. No customer marketing, advertising trackers or payment secrets are stored.
+
+Deployment packaging prunes unused copies from dist/client/products and dist/client/campaign only. All source originals and reviewed assets remain in public and in the private archive. The shipping build asserts every referenced product image and responsive variant exists.

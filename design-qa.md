@@ -2,13 +2,14 @@
 
 The original visual review below is retained as history. Its email-draft and local-only limitations are superseded by this update.
 
-- 28 frontend tests, 15 backend tests and 4 Sites runtime tests pass. Lint passes.
+- 28 frontend tests, 16 backend tests and 4 Sites runtime tests pass. Lint passes.
 - Catalogue/content browser sweep: 18 routes, 20 route/viewport combinations, no captured browser errors or automated accessibility violations.
 - Direct-commerce browser QA: saved receipt at desktop/mobile, private tracker at desktop/mobile, order editing at desktop/320px, CSV export and reversible test-record archival. Seven checks passed with no browser errors or Axe violations.
 - Corrected low-contrast controls on the pearl owner screen, isolated table scrolling on mobile and made the order-status select explicitly labelled.
 - Server tests cover tampered prices, invalid sizes, aggregate stock across sizes, stale supplier data, idempotent retries, notification failure/recovery, private access, cross-origin writes, body limits, rate limits, optimistic revisions and CSV formula safety.
 - Preview data is stored only in ignored .local-commerce/. Synthetic commerce captures stay in ignored qa/commerce/ and are excluded from publication.
 - Supplier snapshot refreshed 2026-09-06T14:41:52.519Z. Hosted requests recheck a 15-minute traffic-driven cache; no stock reservation or payment collection is claimed.
+- Shipping media is validated against all 168 referenced images/variants. Unused legacy copies are omitted from dist only; source originals remain intact.
 - Formspree setup was verified in the owner account. Hosted email acceptance and the final deployment remain separate live verification gates, not implied by local tests.
 
 ---

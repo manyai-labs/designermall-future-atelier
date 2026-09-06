@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs && node scripts/prepare-sites-build.mjs && node scripts/build-commerce.mjs",
+    "build": "vite build && node scripts/prerender.mjs && node scripts/prepare-sites-build.mjs && node scripts/build-commerce.mjs && node scripts/prune-site-assets.mjs",
     "refresh:catalogue": "node scripts/refresh-catalogue.mjs",
     "prepare:media": "node scripts/prepare-media.mjs",
     "lint": "eslint .",

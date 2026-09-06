@@ -12,7 +12,7 @@ export async function notifyOrder(env, id, { force = false } = {}) {
   const endpoint = await notificationEndpoint(env);
   if (!endpoint) return { sent: false, configured: false };
   const database = db(env), time = Date.now();
-  const claim = await database.prepare("UPDATE order_requests SET notification_lease_until = ?, notification_attempts = notification_attempts + 1 WHERE id = ? AND notification_status != 'sent' AND notification_lease_until <= ? AND (? = 1 OR notification_next_attempt <= ?)").bind(time + 60000, id, time, force ? 1 : 0, time).run();
+  const claim = await database.prepare("UPDATE order_requests SET notification_lease_until = ?, notification_attempts = notification_attempts + 1 WHERE id = ? AND archived = 0 AND status NOT IN ('cancelled', 'refunded') AND notification_status != 'sent' AND notification_lease_until <= ? AND (? = 1 OR notification_next_attempt <= ?)").bind(time + 60000, id, time, force ? 1 : 0, time).run();
   if (!claim.meta.changes) return { sent: false, configured: true };
   const order = await database.prepare("SELECT * FROM order_requests WHERE id = ?").bind(id).first();
   const customer = JSON.parse(order.customer_json), lines = JSON.parse(order.lines_json);
@@ -45,6 +45,6 @@ export async function notifyOrder(env, id, { force = false } = {}) {
 }
 export async function retryNotifications(env) {
   if (!await notificationEndpoint(env)) return;
-  const rows = await db(env).prepare("SELECT id FROM order_requests WHERE notification_status != 'sent' AND notification_next_attempt <= ? AND notification_lease_until <= ? ORDER BY created_at ASC LIMIT 2").bind(Date.now(), Date.now()).all();
+  const rows = await db(env).prepare("SELECT id FROM order_requests WHERE archived = 0 AND status NOT IN ('cancelled', 'refunded') AND notification_status != 'sent' AND notification_next_attempt <= ? AND notification_lease_until <= ? ORDER BY created_at ASC LIMIT 2").bind(Date.now(), Date.now()).all();
   for (const row of rows.results) await notifyOrder(env, row.id);
 }

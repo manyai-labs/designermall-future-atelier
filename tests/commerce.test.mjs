@@ -134,3 +134,13 @@ test("notification settings persist in the database without a secret in the publ
  const settings=await (await request("/api/admin/settings",{owner:true})).json();assert.equal(settings.notificationConfigured,true);
  const catalogue=await (await request("/api/catalogue")).text();assert(!catalogue.includes("abcdefgh"));assert(!catalogue.includes("customer_email"));
 });
+
+test("archived requests never generate delayed email alerts",async t=>{
+ let calls=0;const {order,env,pending,DB}=setup(t);
+ await order();await Promise.all(pending);
+ const row=await DB.prepare("SELECT id FROM order_requests LIMIT 1").first();
+ await DB.prepare("UPDATE order_requests SET archived = 1 WHERE id = ?").bind(row.id).run();
+ env.FORMSPREE_ENDPOINT="https://formspree.io/f/testform";
+ env.NOTIFICATION_FETCH=async()=>{calls++;return Response.json({ok:true});};
+ assert.equal((await notifyOrder(env,row.id,{force:true})).sent,false);assert.equal(calls,0);
+});
