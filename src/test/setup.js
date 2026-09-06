@@ -5,6 +5,9 @@ import { afterEach, vi } from "vitest";
 afterEach(() => {
   cleanup();
   window.history.replaceState({}, "", "/");
+  localStorage.clear();
+  sessionStorage.clear();
+  vi.unstubAllGlobals();
 });
 
 Object.defineProperty(window, "scrollTo", {

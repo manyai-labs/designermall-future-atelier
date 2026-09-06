@@ -7,3 +7,13 @@ dist/
 .DS_Store
 Thumbs.db
 *.swp
+
+# Private local orders and test data
+.local-commerce/
+.env
+.env.*
+!.env.example
+.site-upload/
+
+# Synthetic order QA contains test contact data; never publish it.
+qa/commerce/

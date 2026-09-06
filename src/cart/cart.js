@@ -1,49 +1,53 @@
 import { getProduct } from "../catalogue/catalogue";
-
-export const initialCartState = Object.freeze({ quantities: {} });
-
+export const CART_STORAGE_KEY = "future-atelier.bag.v2";
+export const initialCartState = Object.freeze({ items: [] });
+export const lineKey = (sku, size = "") => JSON.stringify([String(sku), String(size)]);
+export function availableQuantity(product, size = "") {
+  if (!product) return 0;
+  const stock = Math.max(0, Math.trunc(product.stock));
+  if (!product.sizes.length) return size ? 0 : Math.min(stock, 10);
+  const variant = product.sizes.find((s) => s.label === String(size));
+  return Math.min(stock, variant?.quantity ?? 0, 10);
+}
+function normalizedLine(sku, size, quantity, lookup = getProduct) {
+  const product = lookup(sku);
+  const limit = availableQuantity(product, size);
+  if (!Number.isFinite(Number(quantity)) || !limit) return null;
+  const count = Math.min(limit, Math.max(0, Math.trunc(Number(quantity))));
+  return count ? { key: lineKey(sku, size), sku: String(sku), size: String(size ?? ""), quantity: count } : null;
+}
+export function restoreCart(value) {
+  if (!value || !Array.isArray(value.items)) return { items: [] };
+  const seen = new Set();
+  return { items: value.items.slice(0, 100).map((i) => i && normalizedLine(i.sku, i.size ?? "", i.quantity)).filter((i) => {
+    if (!i || seen.has(i.key)) return false;
+    seen.add(i.key); return true;
+  }) };
+}
 export function cartReducer(state, action) {
-  const quantities = { ...state.quantities };
-  switch (action.type) {
-    case "add": {
-      const sku = String(action.sku);
-      quantities[sku] = (quantities[sku] ?? 0) + Math.max(1, Number(action.quantity ?? 1));
-      return { quantities };
-    }
-    case "set": {
-      const sku = String(action.sku);
-      const quantity = Math.max(0, Math.trunc(Number(action.quantity) || 0));
-      if (quantity === 0) delete quantities[sku];
-      else quantities[sku] = quantity;
-      return { quantities };
-    }
-    case "remove": {
-      delete quantities[String(action.sku)];
-      return { quantities };
-    }
-    case "clear":
-      return { quantities: {} };
-    default:
-      return state;
-  }
+  if (action.type === "clear") return { items: [] };
+  if (action.type === "restore") return restoreCart(action.value);
+  const key = action.key ?? lineKey(action.sku, action.size ?? "");
+  const existing = state.items.find((i) => i.key === key);
+  if (action.type === "remove") return { items: state.items.filter((i) => i.key !== key) };
+  if (!["add", "set"].includes(action.type)) return state;
+  if (action.type === "add" && (!Number.isFinite(Number(action.quantity ?? 1)) || Number(action.quantity ?? 1) <= 0)) return state;
+  const sku = existing?.sku ?? action.sku, size = existing?.size ?? action.size ?? "";
+  const quantity = action.type === "add" ? (existing?.quantity ?? 0) + Number(action.quantity ?? 1) : Number(action.quantity);
+  if (!Number.isFinite(quantity) || (action.type === "add" && quantity < 1)) return state;
+  const line = normalizedLine(sku, size, quantity, action.lookup);
+  if (!line && quantity > 0) return state;
+  return { items: existing ? state.items.flatMap((i) => i.key === key ? (line ? [line] : []) : [i]) : [...state.items, ...(line ? [line] : [])] };
 }
-
-export function getCartLines(state) {
-  return Object.entries(state.quantities)
-    .map(([sku, quantity]) => ({ product: getProduct(sku), quantity }))
-    .filter((line) => line.product && line.quantity > 0);
+export function getCartLines(state, lookup = getProduct) {
+  return state.items.filter(item => lookup(item.sku)).map(item => {
+    const product = lookup(item.sku);
+    return {...item, product, availabilityIssue: item.quantity > availableQuantity(product, item.size)};
+  });
 }
-
-export function getCartCount(state) {
-  return Object.values(state.quantities).reduce((total, quantity) => total + quantity, 0);
+export function getCartCount(state, lookup = getProduct) {
+  return getCartLines(state, lookup).reduce((sum, line) => sum + line.quantity, 0);
 }
-
-export function getCartTotals(state) {
-  return getCartLines(state).reduce(
-    (totals, { product, quantity }) => ({
-      exitTenThousandths: totals.exitTenThousandths + product.exitTenThousandths * quantity,
-      usdCents: totals.usdCents + product.usdCents * quantity,
-    }),
-    { exitTenThousandths: 0, usdCents: 0 },
-  );
+export function getCartTotals(state, lookup = getProduct) {
+  return { usdCents: getCartLines(state, lookup).reduce((sum, {product, quantity}) => sum + product.usdCents * quantity, 0) };
 }

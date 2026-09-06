@@ -1,0 +1,72 @@
+[
+  {
+    "sku": "6161",
+    "primary": "/products/6161/optimized/studio-retouched-v1-1200.webp",
+    "method": "studio-retouched",
+    "source": "product-images\\working\\6161\\retouched-primary-v1.png",
+    "originalsPreserved": true
+  },
+  {
+    "sku": "6143",
+    "primary": "/products/6143/optimized/studio-retouched-v1-1200.webp",
+    "method": "studio-retouched",
+    "source": "product-images\\working\\6143\\retouched-primary-v1.png",
+    "originalsPreserved": true
+  },
+  {
+    "sku": "7129",
+    "primary": "/products/7129/optimized/framed-original-v1-1200.webp",
+    "method": "original-reframed",
+    "source": "product-images\\originals\\7129\\01.jpg",
+    "originalsPreserved": true
+  },
+  {
+    "sku": "7134",
+    "primary": "/products/7134/optimized/studio-retouched-v1-1200.webp",
+    "method": "studio-retouched",
+    "source": "product-images\\working\\7134\\retouched-primary-v1.png",
+    "originalsPreserved": true
+  },
+  {
+    "sku": "7918",
+    "primary": "/products/7918/optimized/framed-original-v1-1200.webp",
+    "method": "original-reframed",
+    "source": "product-images\\originals\\7918\\01.jpg",
+    "originalsPreserved": true
+  },
+  {
+    "sku": "6411",
+    "primary": "/products/6411/optimized/framed-original-v1-1200.webp",
+    "method": "original-reframed",
+    "source": "product-images\\originals\\6411\\01.webp",
+    "originalsPreserved": true
+  },
+  {
+    "sku": "7388",
+    "primary": "/products/7388/optimized/framed-original-v1-1200.webp",
+    "method": "original-reframed",
+    "source": "product-images\\originals\\7388\\01.jpg",
+    "originalsPreserved": true
+  },
+  {
+    "sku": "7638",
+    "primary": "/products/7638/optimized/studio-retouched-v1-1200.webp",
+    "method": "studio-retouched",
+    "source": "product-images\\working\\7638\\retouched-primary-v1.png",
+    "originalsPreserved": true
+  },
+  {
+    "sku": "7726",
+    "primary": "/products/7726/optimized/studio-retouched-v1-1200.webp",
+    "method": "studio-retouched",
+    "source": "product-images\\working\\7726\\retouched-primary-v1.png",
+    "originalsPreserved": true
+  },
+  {
+    "sku": "7274",
+    "primary": "/products/7274/optimized/studio-retouched-v1-1200.webp",
+    "method": "studio-retouched",
+    "source": "product-images\\working\\7274\\retouched-primary-v1.png",
+    "originalsPreserved": true
+  }
+]

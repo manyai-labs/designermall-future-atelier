@@ -1,0 +1,12 @@
+import sharp from "sharp";
+import path from "node:path";
+const ref=path.resolve("../design-references/future-atelier-approved.png");
+const current="qa/reseller/home-desktop.png";
+const a=await sharp(ref).resize({width:752}).toBuffer();
+const b=await sharp(current).resize({width:752}).toBuffer();
+const am=await sharp(a).metadata(),bm=await sharp(b).metadata();
+await sharp({create:{width:1504,height:Math.max(am.height,bm.height),channels:3,background:"#090a0a"}}).composite([{input:a,top:0,left:0},{input:b,top:0,left:752}]).png().toFile("qa/reseller/reference-vs-implementation.png");
+const ac=await sharp(ref).extract({left:0,top:0,width:752,height:510}).toBuffer();
+const bc=await sharp(current).resize({width:752}).extract({left:0,top:0,width:752,height:510}).toBuffer();
+await sharp({create:{width:1504,height:510,channels:3,background:"#090a0a"}}).composite([{input:ac,top:0,left:0},{input:bc,top:0,left:752}]).png().toFile("qa/reseller/hero-comparison.png");
+console.log(JSON.stringify({source:am,normalizedImplementation:bm}));

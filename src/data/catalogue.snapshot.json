@@ -1,121 +1,295 @@
 {
-  "capturedAt": "2026-08-28T16:11:28.261Z",
+  "capturedAt": "2026-09-06T14:41:52.519Z",
   "source": "https://api.designermall.io/olp/bep-20/api/v1/products",
   "sourceStatus": "refreshed",
-  "sourceError": null,
   "pricing": {
-    "exitPerUsd": 2.5,
-    "note": "Prototype snapshot conversion; not a live exchange rate."
+    "currency": "USD",
+    "markup": 0,
+    "note": "Supplier catalogue price at the recorded check time; delivery and taxes quoted separately."
   },
   "products": [
     {
       "sku": "6161",
-      "department": "Jewellery & Watches",
-      "departmentSlug": "jewellery-watches",
+      "department": "Watches",
+      "slug": "watches",
+      "type": "Automatic",
+      "edit": "The statement watch",
+      "editorial": "Sculptural ceramic links. An open-heart dial. A timepiece with presence.",
+      "specs": {
+        "Movement": "Japanese automatic",
+        "Case": "55 × 55 × 14 mm",
+        "Band": "25 mm ceramic",
+        "Water resistance": "10 ATM"
+      },
+      "departmentSlug": "watches",
       "name": "Conquest Automatic Watch - Black and Gunmetal",
       "brand": "FERI",
-      "editorial": "A sculptural automatic with ceramic links and a clear anniversary caseback.",
       "description": "- Black dial\n- Automatic Japan movement no need for a battery \n- Tungsten coloured \n- Solid stainless steel case with 5 layer design\n- Dark grey high tech ceramic band with custom clasp \n- 10 ATM of water resistance\n- The timeless “Conquest” design\n- Exclusive 10th Anniversary clear case backing\n- 3 year limited manufacturer warranty\n\nDimensions: \n- Face: 55mm x 55mm x 14mm (2.2\" x 2.2\" x 0.5\") Depth \n- Band: 25mm (1.0\") Width\n- Clasp: 30mm x 30mm (1.2\" x 1.2\")\n\nFERI - Exclusive Luxury!",
       "stock": 51,
-      "stockState": "In atelier",
       "country": "CN",
       "sizes": [],
       "usdCents": 385767,
-      "exitTenThousandths": 96441750,
       "images": [
-        "/products/6161/01.jpg",
-        "/products/6161/02.jpg",
-        "/products/6161/03.jpg",
-        "/products/6161/04.jpg",
-        "/products/6161/05.jpg",
-        "/products/6161/06.jpg"
+        "/products/6161/optimized/studio-retouched-v1-1200.webp",
+        "/products/6161/optimized/original-01-1200.webp",
+        "/products/6161/optimized/original-02-1200.webp",
+        "/products/6161/optimized/original-03-1200.webp",
+        "/products/6161/optimized/original-04-1200.webp",
+        "/products/6161/optimized/original-05-1200.webp",
+        "/products/6161/optimized/original-06-1200.webp"
       ],
+      "imageVariants": {
+        "/products/6161/optimized/original-01-1200.webp": "/products/6161/optimized/original-01-480.webp 480w, /products/6161/optimized/original-01-800.webp 800w, /products/6161/optimized/original-01-1200.webp 1200w",
+        "/products/6161/optimized/original-02-1200.webp": "/products/6161/optimized/original-02-480.webp 480w, /products/6161/optimized/original-02-800.webp 800w, /products/6161/optimized/original-02-1200.webp 1200w",
+        "/products/6161/optimized/original-03-1200.webp": "/products/6161/optimized/original-03-480.webp 480w, /products/6161/optimized/original-03-800.webp 800w, /products/6161/optimized/original-03-1200.webp 1200w",
+        "/products/6161/optimized/original-04-1200.webp": "/products/6161/optimized/original-04-480.webp 480w, /products/6161/optimized/original-04-800.webp 800w, /products/6161/optimized/original-04-1200.webp 1200w",
+        "/products/6161/optimized/original-05-1200.webp": "/products/6161/optimized/original-05-480.webp 480w, /products/6161/optimized/original-05-800.webp 800w, /products/6161/optimized/original-05-1200.webp 1200w",
+        "/products/6161/optimized/original-06-1200.webp": "/products/6161/optimized/original-06-480.webp 480w, /products/6161/optimized/original-06-800.webp 800w, /products/6161/optimized/original-06-1200.webp 1200w",
+        "/products/6161/optimized/studio-retouched-v1-1200.webp": "/products/6161/optimized/studio-retouched-v1-480.webp 480w, /products/6161/optimized/studio-retouched-v1-800.webp 800w, /products/6161/optimized/studio-retouched-v1-1200.webp 1200w"
+      },
+      "retouchedImages": [
+        "/products/6161/optimized/studio-retouched-v1-1200.webp"
+      ],
+      "photographyStatus": "studio-retouched",
+      "imageBackgrounds": {
+        "/products/6161/optimized/studio-retouched-v1-1200.webp": "#f1ebe4",
+        "/products/6161/optimized/original-01-1200.webp": "#fafafe",
+        "/products/6161/optimized/original-02-1200.webp": "#fafafe",
+        "/products/6161/optimized/original-03-1200.webp": "#fafafe",
+        "/products/6161/optimized/original-04-1200.webp": "#fafafe",
+        "/products/6161/optimized/original-05-1200.webp": "#fafafe",
+        "/products/6161/optimized/original-06-1200.webp": "#ffffff"
+      },
       "sourceUpdatedAt": "2026-03-25T15:33:12.163Z"
     },
     {
       "sku": "6143",
-      "department": "Jewellery & Watches",
-      "departmentSlug": "jewellery-watches",
+      "department": "Watches",
+      "slug": "watches",
+      "type": "Swiss movement",
+      "edit": "The collector's accent",
+      "editorial": "A lacquer-red dial and printed leather strap, framed in warm gold tones.",
+      "specs": {
+        "Movement": "Swiss-made movement",
+        "Case": "49 × 57 mm, including crown",
+        "Band": "21 mm leather",
+        "Crystal": "Sapphire"
+      },
+      "departmentSlug": "watches",
       "name": "Helios Watch - Gold Tone with Red and Printed Strap",
       "brand": "FERI",
-      "editorial": "Swiss movement, a lacquer-red dial, and a printed leather strap cut an unmistakable profile.",
       "description": "- Red rectangular design dial\n- Swiss made movement\n- Gold toned metal rectangular case\n- 3 piece solid stainless steel case \n- 10 ATM of water resistance\n- Date function and 3 movements\n- Genuine leather band with metal clasp\n- Sapphire crystal glass face \n- 3 year limited manufacturer warranty\n- Hypoallergenic\n\nDimensions:\n- Face: 49mm x 57mm (1.9\" x 2.0\"), including case and crown\n- Band Width: 21mm (0.8\")\n- Clasp: 26mm x 18mm (1.0\" x 0.7\")\n\nFERI - Exclusive Luxury!",
       "stock": 49,
-      "stockState": "In atelier",
       "country": "CN",
       "sizes": [],
       "usdCents": 221953,
-      "exitTenThousandths": 55488250,
       "images": [
-        "/products/6143/01.jpg",
-        "/products/6143/02.jpg",
-        "/products/6143/03.jpg",
-        "/products/6143/04.webp",
-        "/products/6143/05.webp",
-        "/products/6143/06.webp"
+        "/products/6143/optimized/studio-retouched-v1-1200.webp",
+        "/products/6143/optimized/original-01-1200.webp",
+        "/products/6143/optimized/original-02-1200.webp",
+        "/products/6143/optimized/original-03-1200.webp",
+        "/products/6143/optimized/original-04-1200.webp",
+        "/products/6143/optimized/original-05-1200.webp",
+        "/products/6143/optimized/original-06-1200.webp"
       ],
+      "imageVariants": {
+        "/products/6143/optimized/original-01-1200.webp": "/products/6143/optimized/original-01-480.webp 480w, /products/6143/optimized/original-01-800.webp 800w, /products/6143/optimized/original-01-1200.webp 1200w",
+        "/products/6143/optimized/original-02-1200.webp": "/products/6143/optimized/original-02-480.webp 480w, /products/6143/optimized/original-02-800.webp 800w, /products/6143/optimized/original-02-1200.webp 1200w",
+        "/products/6143/optimized/original-03-1200.webp": "/products/6143/optimized/original-03-480.webp 480w, /products/6143/optimized/original-03-800.webp 800w, /products/6143/optimized/original-03-1200.webp 1200w",
+        "/products/6143/optimized/original-04-1200.webp": "/products/6143/optimized/original-04-480.webp 480w, /products/6143/optimized/original-04-800.webp 800w, /products/6143/optimized/original-04-1200.webp 1200w",
+        "/products/6143/optimized/original-05-1200.webp": "/products/6143/optimized/original-05-480.webp 480w, /products/6143/optimized/original-05-800.webp 800w, /products/6143/optimized/original-05-1200.webp 1200w",
+        "/products/6143/optimized/original-06-1200.webp": "/products/6143/optimized/original-06-480.webp 480w, /products/6143/optimized/original-06-800.webp 800w, /products/6143/optimized/original-06-1200.webp 1200w",
+        "/products/6143/optimized/studio-retouched-v1-1200.webp": "/products/6143/optimized/studio-retouched-v1-480.webp 480w, /products/6143/optimized/studio-retouched-v1-800.webp 800w, /products/6143/optimized/studio-retouched-v1-1200.webp 1200w"
+      },
+      "retouchedImages": [
+        "/products/6143/optimized/studio-retouched-v1-1200.webp"
+      ],
+      "photographyStatus": "studio-retouched",
+      "imageBackgrounds": {
+        "/products/6143/optimized/studio-retouched-v1-1200.webp": "#f5e9db",
+        "/products/6143/optimized/original-01-1200.webp": "#fafafe",
+        "/products/6143/optimized/original-02-1200.webp": "#fafafe",
+        "/products/6143/optimized/original-03-1200.webp": "#fafafe",
+        "/products/6143/optimized/original-04-1200.webp": "#fafafa",
+        "/products/6143/optimized/original-05-1200.webp": "#fafafa",
+        "/products/6143/optimized/original-06-1200.webp": "#ffffff"
+      },
       "sourceUpdatedAt": "2026-03-25T15:33:02.728Z"
     },
     {
-      "sku": "7915",
-      "department": "Bags & Wallets",
-      "departmentSlug": "bags-wallets",
-      "name": "Royale Handbag - Beige Croco",
-      "brand": "FERI",
-      "editorial": "Italian croco-embossed patent leather, balanced by a precise signature clasp.",
-      "description": "Step into timeless elegance with the FERI Beige Medium Handbag, a perfect fusion of classic sophistication and modern luxury. Crafted from high-shine patent leather in a refined beige tone, this handbag features an all-over croc-embossed texture that adds richness and depth. The structured silhouette is elevated by a sleek top handle and secured with a signature gold-and-silver round FERI logo clasp. Roomy yet refined, this bag is ideal for day-to-night transitions.\n\nKey Features:\n- Elegant beige patent leather with croc-embossed finish\n- Medium-sized structure offering ample space for essentials\n- Signature round FERI clasp in gold and silver enamel\n- Single top handle with gold-tone hardware accents\n- Interior perfect for daily must-haves: phone, wallet, keys, makeup\n- Ideal For: Office wear, brunch outings, elevated casual looks\n- Style Profile: Sophisticated chic, neutral elegance, structured luxury\n- Made in Italy\n\nFERI - Exclusive Luxury!",
-      "stock": 10,
-      "stockState": "In atelier",
-      "country": "IT",
+      "sku": "7129",
+      "department": "Watches",
+      "slug": "watches",
+      "type": "Quartz",
+      "edit": "Everyday elegance",
+      "editorial": "A navy leather strap and stone-set bezel bring colour to the everyday.",
+      "specs": {
+        "Movement": "Japanese quartz",
+        "Case": "35 mm",
+        "Band": "14 mm leather",
+        "Water resistance": "3 ATM"
+      },
+      "departmentSlug": "watches",
+      "name": "Emilia Watch - Blue",
+      "brand": "POSH",
+      "description": "- Ladies dress watch\n- Featuring an exclusive POSH designed dial\n- Gold IP case with navy leather bracelet with full stainless steel casing\n- Embellished with sparkling clear stones on the bezel\n- Japanese quartz movement\n- Hypoallergenic\n- 3 ATM of water resistance\n\nDimensions:\n- Case Size: 35mm (1.4\")\n- Bracelet Width: 14mm (0.6\")\n- Bracelet Length: 23cm (9\")\n\nPOSH - Everyone, Everywhere, Every Occasion!\n\nIn order to prolong the lifespan of your POSH Jewellery, when not in use, we recommend you store your pieces in Anti-Tarnish bags which can be found and purchased on our Promo section.",
+      "stock": 62,
+      "country": "US",
       "sizes": [],
-      "usdCents": 333532,
-      "exitTenThousandths": 83383000,
+      "usdCents": 27014,
       "images": [
-        "/products/7915/01.jpg",
-        "/products/7915/02.jpg",
-        "/products/7915/03.jpg",
-        "/products/7915/04.jpg",
-        "/products/7915/05.jpg",
-        "/products/7915/06.jpg",
-        "/products/7915/07.jpg"
+        "/products/7129/optimized/framed-original-v1-1200.webp",
+        "/products/7129/optimized/original-01-1200.webp",
+        "/products/7129/optimized/original-02-1200.webp",
+        "/products/7129/optimized/original-03-1200.webp",
+        "/products/7129/optimized/original-04-1200.webp"
       ],
-      "sourceUpdatedAt": "2026-03-25T15:37:20.679Z"
+      "imageVariants": {
+        "/products/7129/optimized/original-01-1200.webp": "/products/7129/optimized/original-01-480.webp 480w, /products/7129/optimized/original-01-800.webp 800w, /products/7129/optimized/original-01-1200.webp 1200w",
+        "/products/7129/optimized/original-02-1200.webp": "/products/7129/optimized/original-02-480.webp 480w, /products/7129/optimized/original-02-800.webp 800w, /products/7129/optimized/original-02-1200.webp 1200w",
+        "/products/7129/optimized/original-03-1200.webp": "/products/7129/optimized/original-03-480.webp 480w, /products/7129/optimized/original-03-800.webp 800w, /products/7129/optimized/original-03-1200.webp 1200w",
+        "/products/7129/optimized/original-04-1200.webp": "/products/7129/optimized/original-04-480.webp 480w, /products/7129/optimized/original-04-800.webp 800w, /products/7129/optimized/original-04-1200.webp 1200w",
+        "/products/7129/optimized/framed-original-v1-1200.webp": "/products/7129/optimized/framed-original-v1-480.webp 480w, /products/7129/optimized/framed-original-v1-800.webp 800w, /products/7129/optimized/framed-original-v1-1200.webp 1200w"
+      },
+      "retouchedImages": [],
+      "photographyStatus": "original-reframed",
+      "imageBackgrounds": {
+        "/products/7129/optimized/framed-original-v1-1200.webp": "#f9f9fb",
+        "/products/7129/optimized/original-01-1200.webp": "#fafafe",
+        "/products/7129/optimized/original-02-1200.webp": "#ffffff",
+        "/products/7129/optimized/original-03-1200.webp": "#fafafe",
+        "/products/7129/optimized/original-04-1200.webp": "#fafafa"
+      },
+      "sourceUpdatedAt": "2026-03-25T15:34:56.210Z"
     },
     {
-      "sku": "7712",
-      "department": "Bags & Wallets",
-      "departmentSlug": "bags-wallets",
-      "name": "Men's Sling Bag - Brown Monogram",
-      "brand": "FERI",
-      "editorial": "A compact monogram sling with an architectural vertical silhouette.",
-      "description": "Elevate your everyday carry with the FERI Signature Monogram Sling Bag, a sleek and modern accessory designed for those who value both style and function. This compact crossbody is expertly crafted from textured brown leather, featuring an all-over FERI monogram print that radiates subtle luxury. The front panel is accented with a tonal embossed leather corner featuring the FERI logo, adding a distinctive touch of depth and detail.\n\nKey Features:\n- Slim, vertical silhouette perfect for hands-free daily use or travel\n- Gold-tone hardware with branded zipper pull for a refined finish\n- Front zip pocket for easy access to essentials\n- Durable leather construction with reinforced stitching\n- Adjustable strap  for crossbody or shoulder wear\n- Unisex design ideal for minimalists, commuters, or city explorers\n- Made with signature monogram canvas embellished with genuine vegetable leather\n\nDesigned to move with you, this stylish sling bag brings the signature FERI elegance into your on-the-go lifestyle.\n\nFERI - Exclusive Luxury!",
-      "stock": 3,
-      "stockState": "In atelier",
-      "country": "PT",
+      "sku": "7134",
+      "department": "Watches",
+      "slug": "watches",
+      "type": "Quartz",
+      "edit": "A golden hour",
+      "editorial": "A gold-tone bracelet and bright bezel in a versatile 38 mm silhouette.",
+      "specs": {
+        "Movement": "Japanese quartz",
+        "Case": "38 mm",
+        "Band": "16 mm stainless steel",
+        "Water resistance": "3 ATM"
+      },
+      "departmentSlug": "watches",
+      "name": "Emery Watch - Gold",
+      "brand": "POSH",
+      "description": "- Unisex dress watch\n- Featuring an exclusive POSH designed dial\n- Gold IP stainless steel bracelet with full casing\n- Embellished with sparkling clear stones on the bezel\n- Japanese quartz movement\n- 3 ATM of water resistance\n- Hypoallergenic\n\nDimensions:\n- Case Size: 38mm (1.5\")\n- Bracelet Width: 16mm (0.6\")\n- Bracelet Length: 8.5\" (22cm)\n\nPOSH - Everyone, Everywhere, Every Occasion!\n\nIn order to prolong the lifespan of your POSH Jewellery, when not in use, we recommend you store your pieces in Anti-Tarnish bags which can be found and purchased on our Promo section.",
+      "stock": 40,
+      "country": "US",
       "sizes": [],
-      "usdCents": 163618,
-      "exitTenThousandths": 40904500,
+      "usdCents": 30784,
       "images": [
-        "/products/7712/01.jpg",
-        "/products/7712/02.jpg",
-        "/products/7712/03.webp",
-        "/products/7712/04.jpg",
-        "/products/7712/05.webp"
+        "/products/7134/optimized/studio-retouched-v1-1200.webp",
+        "/products/7134/optimized/original-01-1200.webp",
+        "/products/7134/optimized/original-02-1200.webp",
+        "/products/7134/optimized/original-03-1200.webp"
       ],
-      "sourceUpdatedAt": "2026-03-25T15:36:45.545Z"
+      "imageVariants": {
+        "/products/7134/optimized/original-01-1200.webp": "/products/7134/optimized/original-01-480.webp 480w, /products/7134/optimized/original-01-800.webp 800w, /products/7134/optimized/original-01-1200.webp 1200w",
+        "/products/7134/optimized/original-02-1200.webp": "/products/7134/optimized/original-02-480.webp 480w, /products/7134/optimized/original-02-800.webp 800w, /products/7134/optimized/original-02-1200.webp 1200w",
+        "/products/7134/optimized/original-03-1200.webp": "/products/7134/optimized/original-03-480.webp 480w, /products/7134/optimized/original-03-800.webp 800w, /products/7134/optimized/original-03-1200.webp 1200w",
+        "/products/7134/optimized/studio-retouched-v1-1200.webp": "/products/7134/optimized/studio-retouched-v1-480.webp 480w, /products/7134/optimized/studio-retouched-v1-800.webp 800w, /products/7134/optimized/studio-retouched-v1-1200.webp 1200w"
+      },
+      "retouchedImages": [
+        "/products/7134/optimized/studio-retouched-v1-1200.webp"
+      ],
+      "photographyStatus": "studio-retouched",
+      "imageBackgrounds": {
+        "/products/7134/optimized/studio-retouched-v1-1200.webp": "#f7f1ea",
+        "/products/7134/optimized/original-01-1200.webp": "#fafafe",
+        "/products/7134/optimized/original-02-1200.webp": "#fafafa",
+        "/products/7134/optimized/original-03-1200.webp": "#fafafa"
+      },
+      "sourceUpdatedAt": "2026-03-25T15:34:58.817Z"
+    },
+    {
+      "sku": "7918",
+      "department": "Watches",
+      "slug": "watches",
+      "type": "Quartz",
+      "edit": "Quiet luminosity",
+      "editorial": "Mother of pearl meets a gold-tone chain bracelet and a stone-set bezel.",
+      "specs": {
+        "Movement": "Japanese quartz",
+        "Case": "36 mm",
+        "Band": "16 mm chain link",
+        "Closure": "Fold-over clasp with two extenders"
+      },
+      "departmentSlug": "watches",
+      "name": "Adina Watch - Mother of Pearl/Gold",
+      "brand": "POSH",
+      "description": "- Ladies dress watch\n- Featuring an exclusive POSH designed mother of pearl dial\n- Gold tone IP stainless steel chain link bracelet with full casing\n- Fold-over clasp closure with 2 extenders\n- Embellished with sparkling clear stones on the bezel\n- Japanese quartz movement\n- 3 ATM of water resistance\n- Hypoallergenic\n\nDimensions:\n- Case Size: 36mm (1.4\")\n- Watch Bracelet Width: 16mm (0.63\")\n- Watch Bracelet Length (max length): 19cm (7.5\") \n\nPOSH - Everyone, Everywhere, Every Occasion!\n\nIn order to prolong the lifespan of your POSH Jewellery, when not in use, we recommend you store your pieces in Anti-Tarnish bags which can be found and purchased on our Promo section.",
+      "stock": 177,
+      "country": "CA",
+      "sizes": [],
+      "usdCents": 36600,
+      "images": [
+        "/products/7918/optimized/framed-original-v1-1200.webp",
+        "/products/7918/optimized/original-01-1200.webp",
+        "/products/7918/optimized/original-02-1200.webp",
+        "/products/7918/optimized/original-03-1200.webp"
+      ],
+      "imageVariants": {
+        "/products/7918/optimized/original-01-1200.webp": "/products/7918/optimized/original-01-480.webp 480w, /products/7918/optimized/original-01-800.webp 800w, /products/7918/optimized/original-01-1200.webp 1200w",
+        "/products/7918/optimized/original-02-1200.webp": "/products/7918/optimized/original-02-480.webp 480w, /products/7918/optimized/original-02-800.webp 800w, /products/7918/optimized/original-02-1200.webp 1200w",
+        "/products/7918/optimized/original-03-1200.webp": "/products/7918/optimized/original-03-480.webp 480w, /products/7918/optimized/original-03-800.webp 800w, /products/7918/optimized/original-03-1200.webp 1200w",
+        "/products/7918/optimized/framed-original-v1-1200.webp": "/products/7918/optimized/framed-original-v1-480.webp 480w, /products/7918/optimized/framed-original-v1-800.webp 800w, /products/7918/optimized/framed-original-v1-1200.webp 1200w"
+      },
+      "retouchedImages": [],
+      "photographyStatus": "original-reframed",
+      "imageBackgrounds": {
+        "/products/7918/optimized/framed-original-v1-1200.webp": "#f9f9fb",
+        "/products/7918/optimized/original-01-1200.webp": "#fafafe",
+        "/products/7918/optimized/original-02-1200.webp": "#fafafa",
+        "/products/7918/optimized/original-03-1200.webp": "#fafafe"
+      },
+      "sourceUpdatedAt": "2026-03-25T15:37:21.720Z"
     },
     {
       "sku": "6411",
       "department": "Shoes",
+      "slug": "shoes",
+      "type": "Loafers",
+      "edit": "The everyday signature",
+      "editorial": "Brown monogram canvas and warm leather trim, in an easy slip-on shape.",
+      "specs": {
+        "Style": "Men's loafer",
+        "Upper": "Monogram canvas and leather",
+        "Colour": "Brown monogram",
+        "Made in": "Portugal"
+      },
       "departmentSlug": "shoes",
       "name": "Avery Loafer - Brown Monogram",
       "brand": "FERI",
-      "editorial": "A polished monogram loafer shaped for quiet, everyday distinction.",
       "description": "- Men’s Monogram Collection Loafer\n- Made in Portugal\n- Made with signature monogram canvas\n- Embellished with genuine vegetable leather\n- Custom FERI hardware\n- Genuine leather upper and interior\n- Custom sole imprint with FERI design \n- Colour: Brown monogram\n- FERI shoes are handcrafted in Portugal*\n\nFERI - Exclusive Luxury!",
       "stock": 45,
-      "stockState": "In atelier",
       "country": "PT",
       "sizes": [
+        {
+          "label": "7",
+          "quantity": 0
+        },
+        {
+          "label": "7.5",
+          "quantity": 0
+        },
+        {
+          "label": "8",
+          "quantity": 0
+        },
+        {
+          "label": "8.5",
+          "quantity": 0
+        },
+        {
+          "label": "9",
+          "quantity": 0
+        },
         {
           "label": "9.5",
           "quantity": 5
@@ -147,30 +321,286 @@
         {
           "label": "13",
           "quantity": 2
+        },
+        {
+          "label": "13.5",
+          "quantity": 0
+        },
+        {
+          "label": "14",
+          "quantity": 0
+        },
+        {
+          "label": "14.5",
+          "quantity": 0
+        },
+        {
+          "label": "15",
+          "quantity": 0
+        },
+        {
+          "label": "16",
+          "quantity": 0
+        },
+        {
+          "label": "17",
+          "quantity": 0
+        },
+        {
+          "label": "18",
+          "quantity": 0
         }
       ],
       "usdCents": 46451,
-      "exitTenThousandths": 11612750,
       "images": [
-        "/products/6411/01.webp",
-        "/products/6411/02.jpg",
-        "/products/6411/03.jpg",
-        "/products/6411/04.jpg",
-        "/products/6411/05.jpg",
-        "/products/6411/06.jpg"
+        "/products/6411/optimized/framed-original-v1-1200.webp",
+        "/products/6411/optimized/original-01-1200.webp",
+        "/products/6411/optimized/original-02-1200.webp",
+        "/products/6411/optimized/original-03-1200.webp",
+        "/products/6411/optimized/original-04-1200.webp",
+        "/products/6411/optimized/original-05-1200.webp",
+        "/products/6411/optimized/original-06-1200.webp"
       ],
+      "imageVariants": {
+        "/products/6411/optimized/original-01-1200.webp": "/products/6411/optimized/original-01-480.webp 480w, /products/6411/optimized/original-01-800.webp 800w, /products/6411/optimized/original-01-1200.webp 1200w",
+        "/products/6411/optimized/original-02-1200.webp": "/products/6411/optimized/original-02-480.webp 480w, /products/6411/optimized/original-02-800.webp 800w, /products/6411/optimized/original-02-1200.webp 1200w",
+        "/products/6411/optimized/original-03-1200.webp": "/products/6411/optimized/original-03-480.webp 480w, /products/6411/optimized/original-03-800.webp 800w, /products/6411/optimized/original-03-1200.webp 1200w",
+        "/products/6411/optimized/original-04-1200.webp": "/products/6411/optimized/original-04-480.webp 480w, /products/6411/optimized/original-04-800.webp 800w, /products/6411/optimized/original-04-1200.webp 1200w",
+        "/products/6411/optimized/original-05-1200.webp": "/products/6411/optimized/original-05-480.webp 480w, /products/6411/optimized/original-05-800.webp 800w, /products/6411/optimized/original-05-1200.webp 1200w",
+        "/products/6411/optimized/original-06-1200.webp": "/products/6411/optimized/original-06-480.webp 480w, /products/6411/optimized/original-06-800.webp 800w, /products/6411/optimized/original-06-1200.webp 1200w",
+        "/products/6411/optimized/framed-original-v1-1200.webp": "/products/6411/optimized/framed-original-v1-480.webp 480w, /products/6411/optimized/framed-original-v1-800.webp 800w, /products/6411/optimized/framed-original-v1-1200.webp 1200w"
+      },
+      "retouchedImages": [],
+      "photographyStatus": "original-reframed",
+      "imageBackgrounds": {
+        "/products/6411/optimized/framed-original-v1-1200.webp": "#f9f9fb",
+        "/products/6411/optimized/original-01-1200.webp": "#fafafa",
+        "/products/6411/optimized/original-02-1200.webp": "#fafafe",
+        "/products/6411/optimized/original-03-1200.webp": "#fafafa",
+        "/products/6411/optimized/original-04-1200.webp": "#fafafa",
+        "/products/6411/optimized/original-05-1200.webp": "#fafafe",
+        "/products/6411/optimized/original-06-1200.webp": "#fafafa"
+      },
       "sourceUpdatedAt": "2026-03-25T15:33:46.240Z"
+    },
+    {
+      "sku": "7388",
+      "department": "Shoes",
+      "slug": "shoes",
+      "type": "Flats",
+      "edit": "Off-duty polish",
+      "editorial": "Black croc-embossed patent leather, softened by a braided raffia sole.",
+      "specs": {
+        "Style": "Women's espadrille",
+        "Upper": "Croc-embossed patent leather",
+        "Sole": "Braided raffia",
+        "Toe": "Almond"
+      },
+      "departmentSlug": "shoes",
+      "name": "Emma Espadrilles - Black",
+      "brand": "FERI",
+      "description": "- Ladies genuine leather loafer\n- Croc-embossed patent leather \n- Braided raffia sole\n- Almond toe\n- Slip-on style\n- Custom FERI hardware\n- Custom sole imprint with FERI design \n- Colour: Black\n\nFERI - Exclusive Luxury!",
+      "stock": 69,
+      "country": "PT",
+      "sizes": [
+        {
+          "label": "35",
+          "quantity": 5
+        },
+        {
+          "label": "35.5",
+          "quantity": 5
+        },
+        {
+          "label": "36",
+          "quantity": 5
+        },
+        {
+          "label": "36.5",
+          "quantity": 5
+        },
+        {
+          "label": "37",
+          "quantity": 6
+        },
+        {
+          "label": "37.5",
+          "quantity": 6
+        },
+        {
+          "label": "38",
+          "quantity": 4
+        },
+        {
+          "label": "38.5",
+          "quantity": 6
+        },
+        {
+          "label": "39",
+          "quantity": 5
+        },
+        {
+          "label": "39.5",
+          "quantity": 5
+        },
+        {
+          "label": "40",
+          "quantity": 4
+        },
+        {
+          "label": "40.5",
+          "quantity": 4
+        },
+        {
+          "label": "41",
+          "quantity": 4
+        },
+        {
+          "label": "41.5",
+          "quantity": 5
+        },
+        {
+          "label": "42",
+          "quantity": 0
+        }
+      ],
+      "usdCents": 82200,
+      "images": [
+        "/products/7388/optimized/framed-original-v1-1200.webp",
+        "/products/7388/optimized/original-01-1200.webp",
+        "/products/7388/optimized/original-02-1200.webp",
+        "/products/7388/optimized/original-03-1200.webp",
+        "/products/7388/optimized/original-04-1200.webp"
+      ],
+      "imageVariants": {
+        "/products/7388/optimized/original-01-1200.webp": "/products/7388/optimized/original-01-480.webp 480w, /products/7388/optimized/original-01-800.webp 800w, /products/7388/optimized/original-01-1200.webp 1200w",
+        "/products/7388/optimized/original-02-1200.webp": "/products/7388/optimized/original-02-480.webp 480w, /products/7388/optimized/original-02-800.webp 800w, /products/7388/optimized/original-02-1200.webp 1200w",
+        "/products/7388/optimized/original-03-1200.webp": "/products/7388/optimized/original-03-480.webp 480w, /products/7388/optimized/original-03-800.webp 800w, /products/7388/optimized/original-03-1200.webp 1200w",
+        "/products/7388/optimized/original-04-1200.webp": "/products/7388/optimized/original-04-480.webp 480w, /products/7388/optimized/original-04-800.webp 800w, /products/7388/optimized/original-04-1200.webp 1200w",
+        "/products/7388/optimized/framed-original-v1-1200.webp": "/products/7388/optimized/framed-original-v1-480.webp 480w, /products/7388/optimized/framed-original-v1-800.webp 800w, /products/7388/optimized/framed-original-v1-1200.webp 1200w"
+      },
+      "retouchedImages": [],
+      "photographyStatus": "original-reframed",
+      "imageBackgrounds": {
+        "/products/7388/optimized/framed-original-v1-1200.webp": "#f9f9fb",
+        "/products/7388/optimized/original-01-1200.webp": "#fafafa",
+        "/products/7388/optimized/original-02-1200.webp": "#fafafe",
+        "/products/7388/optimized/original-03-1200.webp": "#fafafa",
+        "/products/7388/optimized/original-04-1200.webp": "#fafafa"
+      },
+      "sourceUpdatedAt": "2026-03-25T15:35:50.883Z"
+    },
+    {
+      "sku": "7638",
+      "department": "Shoes",
+      "slug": "shoes",
+      "type": "Sneakers",
+      "edit": "Colour in motion",
+      "editorial": "White leather, mirrored gold panels, and flashes of fuchsia and turquoise.",
+      "specs": {
+        "Style": "Women's sneaker",
+        "Upper": "Leather with 4F print",
+        "Lining": "Leather",
+        "Made in": "Portugal"
+      },
+      "departmentSlug": "shoes",
+      "name": "Flash Sneakers - White 4F",
+      "brand": "FERI",
+      "description": "- Ladies’ genuine leather sneakers\n- Smooth white leather upper with FERI 4F print\n- Specchio gold leather front panel and eyelet detailing for a luxe, mirrored finish\n- Vibrant fuchsia and turquoise accents and first row eyelets reflect iconic FERI house colours\n- Leather lining with antibacterial insole\n- NASA-inspired sole technology for enhanced comfort \n- FERI signature printed on the sidewalls with custom rubber sole\n- Colour: White/Gold\n- Designed and handcrafted in Portugal*\n\nFERI - Exclusive Luxury!",
+      "stock": 49,
+      "country": "PT",
+      "sizes": [
+        {
+          "label": "35",
+          "quantity": 2
+        },
+        {
+          "label": "36",
+          "quantity": 2
+        },
+        {
+          "label": "37",
+          "quantity": 6
+        },
+        {
+          "label": "38",
+          "quantity": 9
+        },
+        {
+          "label": "39",
+          "quantity": 8
+        },
+        {
+          "label": "40",
+          "quantity": 5
+        },
+        {
+          "label": "41",
+          "quantity": 7
+        },
+        {
+          "label": "42",
+          "quantity": 4
+        },
+        {
+          "label": "43",
+          "quantity": 3
+        },
+        {
+          "label": "44",
+          "quantity": 3
+        }
+      ],
+      "usdCents": 128193,
+      "images": [
+        "/products/7638/optimized/studio-retouched-v1-1200.webp",
+        "/products/7638/optimized/original-01-1200.webp",
+        "/products/7638/optimized/original-02-1200.webp",
+        "/products/7638/optimized/original-03-1200.webp",
+        "/products/7638/optimized/original-04-1200.webp",
+        "/products/7638/optimized/original-05-1200.webp"
+      ],
+      "imageVariants": {
+        "/products/7638/optimized/original-01-1200.webp": "/products/7638/optimized/original-01-480.webp 480w, /products/7638/optimized/original-01-800.webp 800w, /products/7638/optimized/original-01-1200.webp 1200w",
+        "/products/7638/optimized/original-02-1200.webp": "/products/7638/optimized/original-02-480.webp 480w, /products/7638/optimized/original-02-800.webp 800w, /products/7638/optimized/original-02-1200.webp 1200w",
+        "/products/7638/optimized/original-03-1200.webp": "/products/7638/optimized/original-03-480.webp 480w, /products/7638/optimized/original-03-800.webp 800w, /products/7638/optimized/original-03-1200.webp 1200w",
+        "/products/7638/optimized/original-04-1200.webp": "/products/7638/optimized/original-04-480.webp 480w, /products/7638/optimized/original-04-800.webp 800w, /products/7638/optimized/original-04-1200.webp 1200w",
+        "/products/7638/optimized/original-05-1200.webp": "/products/7638/optimized/original-05-480.webp 480w, /products/7638/optimized/original-05-800.webp 800w, /products/7638/optimized/original-05-1200.webp 1200w",
+        "/products/7638/optimized/studio-retouched-v1-1200.webp": "/products/7638/optimized/studio-retouched-v1-480.webp 480w, /products/7638/optimized/studio-retouched-v1-800.webp 800w, /products/7638/optimized/studio-retouched-v1-1200.webp 1200w"
+      },
+      "retouchedImages": [
+        "/products/7638/optimized/studio-retouched-v1-1200.webp"
+      ],
+      "photographyStatus": "studio-retouched",
+      "imageBackgrounds": {
+        "/products/7638/optimized/studio-retouched-v1-1200.webp": "#f3eee7",
+        "/products/7638/optimized/original-01-1200.webp": "#fafafe",
+        "/products/7638/optimized/original-02-1200.webp": "#fafafe",
+        "/products/7638/optimized/original-03-1200.webp": "#fafafe",
+        "/products/7638/optimized/original-04-1200.webp": "#fafafe",
+        "/products/7638/optimized/original-05-1200.webp": "#fafafa"
+      },
+      "sourceUpdatedAt": "2026-03-25T15:36:22.188Z"
     },
     {
       "sku": "7726",
       "department": "Shoes",
+      "slug": "shoes",
+      "type": "Heels",
+      "edit": "After-dark red",
+      "editorial": "Glossy red patent, a sculpted swan line, and a striking stone embellishment.",
+      "fitNote": "The supplier notes that this style fits small and recommends sizing up. Ask us to confirm your size before payment.",
+      "specs": {
+        "Style": "Women's stiletto",
+        "Upper": "Red patent leather",
+        "Heel": "9.53 cm / 3¾ in",
+        "Made in": "Portugal"
+      },
       "departmentSlug": "shoes",
       "name": "Swan Stiletto Heels - Red",
       "brand": "FERI",
-      "editorial": "A red patent stiletto with a sweeping swan line and jewellery-like hardware.",
       "description": "- Glossy Red Patent Leather Stiletto Heels\n- Made in Portugal\n- Seductive stiletto heels with a sharply sculpted pointed toe and swan-inspired curves, blending a confident edge with refined sophistication\n- Crafted from high-quality glossy red patent leather for a stunning finish that catches the eye\n- Striking stone embellishment prominently displays a laser-etched 4F logo for a touch of luxury\n- Comfortable and stylish, perfect for elevating any outfit for special occasions or a night out\n- The sleek silhouette is accentuated by a delicate gold trim that enhances the overall elegance of the shoe\n- Premium leather with FERI branding hardware\n- Fits small, recommended sizing up\n- Heel Height: 3 3/4\" (9.53cm)\n\nFERI - Exclusive Luxury!",
       "stock": 25,
-      "stockState": "In atelier",
       "country": "PT",
       "sizes": [
         {
@@ -203,132 +633,133 @@
         }
       ],
       "usdCents": 216461,
-      "exitTenThousandths": 54115250,
       "images": [
-        "/products/7726/01.jpg",
-        "/products/7726/02.jpg",
-        "/products/7726/03.jpg",
-        "/products/7726/04.jpg",
-        "/products/7726/05.jpg"
+        "/products/7726/optimized/studio-retouched-v1-1200.webp",
+        "/products/7726/optimized/original-01-1200.webp",
+        "/products/7726/optimized/original-02-1200.webp",
+        "/products/7726/optimized/original-03-1200.webp",
+        "/products/7726/optimized/original-04-1200.webp",
+        "/products/7726/optimized/original-05-1200.webp"
       ],
+      "imageVariants": {
+        "/products/7726/optimized/original-01-1200.webp": "/products/7726/optimized/original-01-480.webp 480w, /products/7726/optimized/original-01-800.webp 800w, /products/7726/optimized/original-01-1200.webp 1200w",
+        "/products/7726/optimized/original-02-1200.webp": "/products/7726/optimized/original-02-480.webp 480w, /products/7726/optimized/original-02-800.webp 800w, /products/7726/optimized/original-02-1200.webp 1200w",
+        "/products/7726/optimized/original-03-1200.webp": "/products/7726/optimized/original-03-480.webp 480w, /products/7726/optimized/original-03-800.webp 800w, /products/7726/optimized/original-03-1200.webp 1200w",
+        "/products/7726/optimized/original-04-1200.webp": "/products/7726/optimized/original-04-480.webp 480w, /products/7726/optimized/original-04-800.webp 800w, /products/7726/optimized/original-04-1200.webp 1200w",
+        "/products/7726/optimized/original-05-1200.webp": "/products/7726/optimized/original-05-480.webp 480w, /products/7726/optimized/original-05-800.webp 800w, /products/7726/optimized/original-05-1200.webp 1200w",
+        "/products/7726/optimized/studio-retouched-v1-1200.webp": "/products/7726/optimized/studio-retouched-v1-480.webp 480w, /products/7726/optimized/studio-retouched-v1-800.webp 800w, /products/7726/optimized/studio-retouched-v1-1200.webp 1200w"
+      },
+      "retouchedImages": [
+        "/products/7726/optimized/studio-retouched-v1-1200.webp"
+      ],
+      "photographyStatus": "studio-retouched",
+      "imageBackgrounds": {
+        "/products/7726/optimized/studio-retouched-v1-1200.webp": "#f0ece6",
+        "/products/7726/optimized/original-01-1200.webp": "#fafafe",
+        "/products/7726/optimized/original-02-1200.webp": "#fafafa",
+        "/products/7726/optimized/original-03-1200.webp": "#fafafa",
+        "/products/7726/optimized/original-04-1200.webp": "#fafafa",
+        "/products/7726/optimized/original-05-1200.webp": "#fafafe"
+      },
       "sourceUpdatedAt": "2026-03-25T15:36:52.420Z"
     },
     {
-      "sku": "7855",
-      "department": "Accessories",
-      "departmentSlug": "accessories",
-      "name": "Floral Monogram Scarf - Beige",
+      "sku": "7274",
+      "department": "Shoes",
+      "slug": "shoes",
+      "type": "Boots",
+      "edit": "Grounded in black",
+      "editorial": "Hand-polished black calf leather with a light, treaded rubber sole.",
+      "specs": {
+        "Style": "Men's ankle boot",
+        "Upper": "Italian box calf leather",
+        "Heel": "3.1 cm",
+        "Made in": "Portugal"
+      },
+      "departmentSlug": "shoes",
+      "name": "Chelsea Boots - Black",
       "brand": "FERI",
-      "editorial": "Italian silk twill framed by florals, hand-rolled edges, and the house monogram.",
-      "description": "- Iconic FERI monogram with elegant floral accents\n- Made in Italy from 100% premium silk twill\n- Hand-rolled edges for an exquisite finish\n- Versatile styling:\n     - Draped around the neck as a classic scarf or shawl\n     - Styled as a headscarf or turban for chic sophistication\n     - Worn as a stylish bandeau or halter top\n     - Wrapped around the shoulders for a graceful touch\n     - Tied to a handbag for a luxurious accent\n     - Styled as a belt or sarong for an effortless statement\n- The finishing touch to any outfit, blending luxury and artistry\n\nDimensions:\n- 90cm x 90cm (35\" x 35\")\n\nDue to the hand-rolled finishing, dimensions may vary slightly.\n\nFERI - Exclusive Luxury!",
-      "stock": 19,
-      "stockState": "In atelier",
-      "country": "IT",
-      "sizes": [],
-      "usdCents": 62628,
-      "exitTenThousandths": 15657000,
-      "images": [
-        "/products/7855/01.jpg",
-        "/products/7855/02.jpg",
-        "/products/7855/03.jpg"
-      ],
-      "sourceUpdatedAt": "2026-03-25T15:36:57.082Z"
-    },
-    {
-      "sku": "7670",
-      "department": "Accessories",
-      "departmentSlug": "accessories",
-      "name": "Elliot Belt - Black Tweed",
-      "brand": "FERI",
-      "editorial": "Hand-finished black tweed leather with a restrained gunmetal buckle.",
-      "description": "- Glossy black tweed leather\n- Handmade and hand dyed \n- Gunmetal-toned metal buckle\n- 1.375\" (3.5cm) belt width\n- Made in Italy\n\nFERI - Exclusive Luxury!",
-      "stock": 34,
-      "stockState": "In atelier",
-      "country": "IT",
+      "description": "- Men’s genuine leather ankle boots\n- Made in Portugal\n- Italian premium box calf leather upper\n- Lamb lining mixed with calf lining\n- High-density extra light treaded rubber out-sole\n- Handmade ’patina’ finishing\n- Hand polished\n- FERI label insole\n- Colour: Black\n- FERI shoes are handcrafted in Portugal*\n\nDimension:\n- Heel height: 1 3/16” (3.1cm)\n\nFERI - Exclusive Luxury!",
+      "stock": 72,
+      "country": "PT",
       "sizes": [
         {
-          "label": "90",
+          "label": "8",
           "quantity": 2
         },
         {
-          "label": "95",
-          "quantity": 6
+          "label": "8.5",
+          "quantity": 2
         },
         {
-          "label": "100",
-          "quantity": 6
+          "label": "9",
+          "quantity": 10
         },
         {
-          "label": "105",
-          "quantity": 6
+          "label": "9.5",
+          "quantity": 12
         },
         {
-          "label": "110",
-          "quantity": 7
+          "label": "10",
+          "quantity": 9
         },
         {
-          "label": "115",
+          "label": "10.5",
+          "quantity": 9
+        },
+        {
+          "label": "11",
+          "quantity": 8
+        },
+        {
+          "label": "11.5",
+          "quantity": 5
+        },
+        {
+          "label": "12",
           "quantity": 4
         },
         {
-          "label": "120",
+          "label": "12.5",
           "quantity": 3
+        },
+        {
+          "label": "13",
+          "quantity": 2
+        },
+        {
+          "label": "13.5",
+          "quantity": 2
+        },
+        {
+          "label": "14",
+          "quantity": 4
         }
       ],
-      "usdCents": 117429,
-      "exitTenThousandths": 29357250,
+      "usdCents": 157061,
       "images": [
-        "/products/7670/01.jpg",
-        "/products/7670/02.jpg",
-        "/products/7670/03.jpg",
-        "/products/7670/04.jpg",
-        "/products/7670/05.jpg",
-        "/products/7670/06.jpg"
+        "/products/7274/optimized/studio-retouched-v1-1200.webp",
+        "/products/7274/optimized/original-01-1200.webp",
+        "/products/7274/optimized/original-02-1200.webp",
+        "/products/7274/optimized/original-03-1200.webp"
       ],
-      "sourceUpdatedAt": "2026-03-25T15:36:27.950Z"
-    },
-    {
-      "sku": "4642",
-      "department": "Care & Maintenance",
-      "departmentSlug": "care-maintenance",
-      "name": "Silver Cleaner",
-      "brand": "FERI",
-      "editorial": "A complete silver-care ritual with spray, suede pouch, and detailing brushes.",
-      "description": "Revitalize your jewellery with this cleaning solution.\n\nThe kit includes:\n- 1 Suede pouch\n- 1 Silver spray cleaner\n- 2 Blue cleaning brushes\n- 1 Pink cleaning brush",
-      "stock": 38,
-      "stockState": "In atelier",
-      "country": "CN",
-      "sizes": [],
-      "usdCents": 4618,
-      "exitTenThousandths": 1154500,
-      "images": [
-        "/products/4642/cleaner-silver-editorial.png",
-        "/products/4642/01.webp",
-        "/products/4642/cleaner-repair.png"
+      "imageVariants": {
+        "/products/7274/optimized/original-01-1200.webp": "/products/7274/optimized/original-01-480.webp 480w, /products/7274/optimized/original-01-800.webp 800w, /products/7274/optimized/original-01-1200.webp 1200w",
+        "/products/7274/optimized/original-02-1200.webp": "/products/7274/optimized/original-02-480.webp 480w, /products/7274/optimized/original-02-800.webp 800w, /products/7274/optimized/original-02-1200.webp 1200w",
+        "/products/7274/optimized/original-03-1200.webp": "/products/7274/optimized/original-03-480.webp 480w, /products/7274/optimized/original-03-800.webp 800w, /products/7274/optimized/original-03-1200.webp 1200w",
+        "/products/7274/optimized/studio-retouched-v1-1200.webp": "/products/7274/optimized/studio-retouched-v1-480.webp 480w, /products/7274/optimized/studio-retouched-v1-800.webp 800w, /products/7274/optimized/studio-retouched-v1-1200.webp 1200w"
+      },
+      "retouchedImages": [
+        "/products/7274/optimized/studio-retouched-v1-1200.webp"
       ],
-      "sourceUpdatedAt": "2026-03-25T15:29:40.872Z"
-    },
-    {
-      "sku": "4643",
-      "department": "Care & Maintenance",
-      "departmentSlug": "care-maintenance",
-      "name": "Gold Cleaner",
-      "brand": "FERI",
-      "editorial": "A considered gold-care kit designed for precise at-home maintenance.",
-      "description": "Revitalize your jewellery with this cleaning solution.\n\nThe kit includes:\n- 1 Suede pouch\n- 1 Gold spray cleaner\n- 2 Blue cleaning brushes\n- 1 Pink cleaning brush",
-      "stock": 49,
-      "stockState": "In atelier",
-      "country": "CN",
-      "sizes": [],
-      "usdCents": 4618,
-      "exitTenThousandths": 1154500,
-      "images": [
-        "/products/4643/cleaner-gold-editorial.png",
-        "/products/4643/01.jpg",
-        "/products/4643/02.jpg",
-        "/products/4643/cleaner-repair.png"
-      ],
-      "sourceUpdatedAt": "2026-03-25T15:29:41.399Z"
+      "photographyStatus": "studio-retouched",
+      "imageBackgrounds": {
+        "/products/7274/optimized/studio-retouched-v1-1200.webp": "#f2ede5",
+        "/products/7274/optimized/original-01-1200.webp": "#fafafa",
+        "/products/7274/optimized/original-02-1200.webp": "#fafafe",
+        "/products/7274/optimized/original-03-1200.webp": "#fafafa"
+      },
+      "sourceUpdatedAt": "2026-03-25T15:35:38.661Z"
     }
   ]
 }

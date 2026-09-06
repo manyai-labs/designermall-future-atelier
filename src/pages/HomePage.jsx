@@ -1,204 +1,28 @@
-import { useState } from "react";
-import {
-  ArrowRight,
-  EnvelopeSimple,
-  SealCheck,
-  Sparkle,
-} from "@phosphor-icons/react";
+import { ArrowRight, EnvelopeSimple, SealCheck } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
-import { groupedProducts, getProduct } from "../catalogue/catalogue";
-import { ProductCard } from "../components/ProductElements";
-import { CryptoSteps, TrustRail } from "../components/TrustSections";
-
-const editorialPanels = [
-  {
-    kicker: "Bags & wallets",
-    title: "Modern heirlooms.",
-    text: "Timeless silhouettes crafted to endure.",
-    image: "/campaign/editorial-bag.png",
-    href: "/shop?department=bags-wallets",
-  },
-  {
-    kicker: "Shoes",
-    title: "Step into statement.",
-    text: "Iconic design. Unmistakable presence.",
-    image: "/campaign/editorial-shoe.png",
-    href: "/shop?department=shoes",
-  },
-  {
-    kicker: "Accessories",
-    title: "The art of detail.",
-    text: "Finishing touches that define you.",
-    image: "/campaign/editorial-scarf.png",
-    href: "/shop?department=accessories",
-  },
-];
-
-const journal = [
-  {
-    date: "May 10, 2026",
-    title: "The new language of luxury",
-    image: "/products/7915/04.jpg",
-  },
-  {
-    date: "April 26, 2026",
-    title: "Why provenance matters",
-    image: "/products/6161/04.jpg",
-  },
-  {
-    date: "April 12, 2026",
-    title: "Beyond trends: timeless design",
-    image: "/products/7855/03.jpg",
-  },
-];
-
-function Newsletter() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  function submit(event) {
-    event.preventDefault();
-    if (!event.currentTarget.checkValidity()) return;
-    setSubmitted(true);
-  }
-
-  return (
-    <section className="newsletter" aria-labelledby="newsletter-title">
-      <EnvelopeSimple aria-hidden="true" weight="light" />
-      <div>
-        <p className="eyebrow">Stay exclusive</p>
-        <h2 id="newsletter-title">Curated drops. Private access.</h2>
-      </div>
-      {submitted ? (
-        <p className="newsletter__success" role="status">
-          You’re on the private list. Watch your inbox for the next edit.
-        </p>
-      ) : (
-        <form onSubmit={submit}>
-          <label className="sr-only" htmlFor="newsletter-email">Email address</label>
-          <input
-            id="newsletter-email"
-            type="email"
-            required
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="Enter your email address"
-          />
-          <button className="button button--pearl" type="submit">Subscribe</button>
-        </form>
-      )}
-    </section>
-  );
-}
-
+import { useCatalogue } from "../catalogue/LiveCatalogue";
+import { ProductCard, ProductStage } from "../components/ProductElements";
+import { OrderSteps, TrustRail } from "../components/TrustSections";
+import store from "../data/store.json";
 export function HomePage() {
+  const {getProduct,products} = useCatalogue();
   const heroProduct = getProduct("6161");
-  return (
-    <main id="main-content" tabIndex="-1">
-      <section className="hero" aria-labelledby="hero-title">
-        <img className="hero__art" src="/campaign/hero-campaign-wow.png" alt="" />
-        <div className="hero__shade" aria-hidden="true" />
-        <div className="hero__copy">
-          <p className="eyebrow eyebrow--gold">Future Atelier</p>
-          <h1 id="hero-title">Rare design.<br />Borderless<br />ownership.</h1>
-          <p className="hero__lede">Authenticated luxury. Insured worldwide delivery. Seamless crypto checkout.</p>
-          <div className="hero__actions">
-            <Link className="button button--gold" to="/shop">Enter the collection</Link>
-            <Link className="button button--ghost" to={`/product/${heroProduct.sku}`}>Discover the timepiece</Link>
-          </div>
-          <div className="hero__assurance">
-            <SealCheck aria-hidden="true" weight="light" />
-            <span>Expert verified · archive-backed imagery</span>
-          </div>
-        </div>
-        <div className="hero__product-label">
-          <span>Campaign piece · SKU {heroProduct.sku}</span>
-          <strong>{heroProduct.name}</strong>
-        </div>
-      </section>
-
-      <TrustRail />
-
-      <section className="curated" aria-labelledby="curated-title">
-        <header className="section-heading section-heading--center section-heading--ruled">
-          <p className="eyebrow">Ten exceptional pieces · five departments</p>
-          <h2 id="curated-title">The Curated Ten</h2>
-          <p>Considered for collectors who value provenance, proportion, and presence.</p>
-        </header>
-        <div className="curated__groups">
-          {groupedProducts.map((group, groupIndex) => (
-            <section className="collection-group" key={group.slug} aria-labelledby={`group-${group.slug}`}>
-              <h3 id={`group-${group.slug}`}>{group.name}</h3>
-              <div className="collection-group__pair">
-                {group.products.map((product, productIndex) => {
-                  const dark = (groupIndex + productIndex) % 2 === 0;
-                  return <ProductCard key={product.sku} product={product} tone={dark ? "dark" : "pearl"} editorial />;
-                })}
-              </div>
-            </section>
-          ))}
-        </div>
-        <Link className="button button--outline curated__all" to="/shop">
-          View the complete edit <ArrowRight aria-hidden="true" />
-        </Link>
-      </section>
-
-      <section className="editorial-panels" aria-label="Explore departments">
-        {editorialPanels.map((panel) => (
-          <Link className="editorial-panel" to={panel.href} key={panel.title}>
-            <img src={panel.image} alt="" loading="lazy" />
-            <span className="editorial-panel__veil" aria-hidden="true" />
-            <div>
-              <p className="eyebrow">{panel.kicker}</p>
-              <h2>{panel.title}</h2>
-              <p>{panel.text}</p>
-              <span className="text-link">Explore <ArrowRight aria-hidden="true" /></span>
-            </div>
-          </Link>
-        ))}
-      </section>
-
-      <CryptoSteps />
-
-      <section className="private-client" aria-label="Private client and journal">
-        <article className="concierge">
-          <img src="/campaign/concierge-presentation.png" alt="" loading="lazy" />
-          <span className="concierge__veil" aria-hidden="true" />
-          <div className="concierge__copy">
-            <p className="eyebrow eyebrow--gold">Private client concierge</p>
-            <h2>Personalized acquisition.<br />Discreetly delivered.</h2>
-            <p>Our specialists curate, source, and secure rare pieces tailored to you.</p>
-            <button className="button button--ghost" type="button" onClick={() => document.getElementById("newsletter-email")?.focus()}>
-              Connect with concierge
-            </button>
-          </div>
-        </article>
-        <section className="journal" aria-labelledby="journal-title">
-          <header>
-            <div>
-              <p className="eyebrow">Journal</p>
-              <h2 id="journal-title">Insights. Stories. Craft.</h2>
-            </div>
-            <Link className="text-link" to="/unavailable">View all articles <ArrowRight aria-hidden="true" /></Link>
-          </header>
-          <div className="journal__grid">
-            {journal.map((story) => (
-              <article key={story.title}>
-                <img src={story.image} alt="" loading="lazy" />
-                <p className="eyebrow">{story.date}</p>
-                <h3>{story.title}</h3>
-                <Link className="text-link" to="/unavailable">Read more <ArrowRight aria-hidden="true" /></Link>
-              </article>
-            ))}
-          </div>
-        </section>
-      </section>
-
-      <section className="atelier-signature" aria-label="Atelier signature">
-        <Sparkle aria-hidden="true" weight="light" />
-        <span>Authenticated objects. Considered rituals. A borderless private collection.</span>
-      </section>
-      <Newsletter />
-    </main>
-  );
+  return <main id="main-content" tabIndex="-1">
+    <section className="hero" aria-labelledby="hero-title">
+      <img className="hero__art" src="/campaign/hero-1440.webp" srcSet="/campaign/hero-800.webp 800w, /campaign/hero-1440.webp 1440w, /campaign/hero-1920.webp 1920w" sizes="100vw" alt="" fetchPriority="high" width="1920" height="1080" />
+      <div className="hero__shade" aria-hidden="true" /><div className="hero__copy"><p className="eyebrow eyebrow--gold">The watch & shoe edit · No. 01</p>
+      <h1 id="hero-title">Rare design.<br />Everyday<br /><em>expression.</em></h1>
+      <p className="hero__lede">Watches with presence. Shoes with personality.<br />Ten distinctive pieces, thoughtfully brought together.</p>
+      <div className="hero__actions"><Link className="button button--gold" to="/shop">Explore the collection</Link><Link className="button button--ghost" to="/product/6161">Discover the timepiece</Link></div>
+      <div className="hero__assurance"><SealCheck aria-hidden="true" weight="light" /><span>Independent, approved DesignerMall reseller</span></div></div>
+      <div className="hero__product-label"><span>Styled campaign · The Conquest</span><strong>{heroProduct.brand} · Automatic · Black & gunmetal</strong></div>
+    </section><TrustRail />
+    <section className="curated" aria-labelledby="curated-title"><header className="section-heading section-heading--center section-heading--ruled"><p className="eyebrow">Five watches. Five pairs. Your point of view.</p><h2 id="curated-title">The Curated Ten</h2><p>A little less searching. A little more finding yourself.</p></header>
+    <div className="curated__groups">{Array.from({length:5},(_,i) => <section className="collection-group" key={i} aria-label={["The signatures","Colour & character","Everyday expression","After-dark details","Finishing touches"][i]}><h3>{["The signatures","Colour & character","Everyday expression","After-dark details","Finishing touches"][i]}</h3><div className="collection-group__pair"><ProductCard product={products[i]} tone={i%2 ? "pearl":"dark"} editorial /><ProductCard product={products[i+5]} tone={i%2 ? "dark":"pearl"} editorial /></div></section>)}</div>
+    <Link className="button button--outline curated__all" to="/shop">Find your next piece <ArrowRight aria-hidden="true" /></Link></section>
+    <section className="edit-duo" aria-label="Explore the edits">{[{sku:"7918",slug:"watches",kicker:"The watch edit",title:"Make time yours.",text:"From quiet quartz to a sculptural automatic."},{sku:"7726",slug:"shoes",kicker:"The shoe edit",title:"A signature step.",text:"Loafers, sneakers and a little after-dark red."}].map((p) => <Link className="edit-feature" to={"/shop/"+p.slug} key={p.sku}><div><p className="eyebrow eyebrow--gold">{p.kicker}</p><h2>{p.title}</h2><p>{p.text}</p><span className="text-link">Explore {p.slug} <ArrowRight aria-hidden="true" /></span></div><ProductStage product={getProduct(p.sku)} /></Link>)}</section>
+    <OrderSteps />
+    <section className="journal-preview" aria-labelledby="journal-title"><header className="section-heading"><div><p className="eyebrow eyebrow--gold">Notes from the atelier</p><h2 id="journal-title">Good choices begin<br />with a closer look.</h2></div><Link className="text-link" to="/journal">Read the journal <ArrowRight aria-hidden="true" /></Link></header><div className="guide-grid">{[{sku:"6161",slug:"choosing-your-watch",title:"A watch that feels like you.",text:"Compare case sizes, movements and straps across our five-watch edit."},{sku:"6411",slug:"choosing-your-fit",title:"The right pair. The right fit.",text:"A practical checklist before you choose your next pair."}].map((p) => <Link to={"/journal/"+p.slug} className="guide-card" key={p.sku}><ProductStage product={getProduct(p.sku)} /><div><p className="eyebrow">The buying notes · 3 min read</p><h3>{p.title}</h3><p>{p.text}</p><span className="text-link">Read the guide <ArrowRight aria-hidden="true" /></span></div></Link>)}</div></section>
+    <section className="newsletter contact-band"><EnvelopeSimple aria-hidden="true" weight="light" /><div><p className="eyebrow">Personal, from the start</p><h2>Let’s find your next signature.</h2><p>A question about a piece, your size, or placing an order?</p></div><a className="button button--pearl" href={"mailto:"+store.email+"?subject=Future%20Atelier%20enquiry"}>Email the atelier <ArrowRight aria-hidden="true" /></a></section>
+  </main>;
 }

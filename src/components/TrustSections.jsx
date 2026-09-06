@@ -1,93 +1,14 @@
-import {
-  ArrowCounterClockwise,
-  GlobeHemisphereWest,
-  LockKey,
-  Package,
-  SealCheck,
-  Truck,
-  Wallet,
-} from "@phosphor-icons/react";
-
-const trustItems = [
-  {
-    icon: SealCheck,
-    title: "Expert authenticated",
-    text: "Multi-point verification",
-  },
-  {
-    icon: Truck,
-    title: "Insured delivery",
-    text: "Worldwide, door-to-door",
-  },
-  {
-    icon: LockKey,
-    title: "Encrypted payment",
-    text: "Secure crypto checkout",
-  },
-  {
-    icon: ArrowCounterClockwise,
-    title: "Returns accepted",
-    text: "14-day returns window",
-  },
+import { SealCheck, CurrencyDollar, NotePencil, EnvelopeSimple, Bag, ListChecks, ChatCircleText } from "@phosphor-icons/react";
+const trust = [
+  [SealCheck, "Independent reseller", "An approved DesignerMall partner"],
+  [CurrencyDollar, "Considered pricing", "Supplier catalogue prices in USD"],
+  [NotePencil, "Confirmed before payment", "Stock, delivery and final total"],
+  [EnvelopeSimple, "A human conversation", "Personal assistance by email"],
 ];
-
 export function TrustRail() {
-  return (
-    <section className="trust-rail" aria-label="DesignerMall service promises">
-      {trustItems.map(({ icon: Icon, title, text }) => (
-        <article key={title} className="trust-rail__item">
-          <Icon aria-hidden="true" weight="light" />
-          <div>
-            <h2>{title}</h2>
-            <p>{text}</p>
-          </div>
-        </article>
-      ))}
-    </section>
-  );
+  return <section className="trust-rail" aria-label="Shopping with Future Atelier">{trust.map(([Icon,title,text]) => <article className="trust-rail__item" key={title}><Icon aria-hidden="true" weight="light" /><div><h2>{title}</h2><p>{text}</p></div></article>)}</section>;
 }
-
-const steps = [
-  {
-    number: "01",
-    icon: GlobeHemisphereWest,
-    title: "Select",
-    text: "Discover authenticated pieces from our private collection.",
-  },
-  {
-    number: "02",
-    icon: Wallet,
-    title: "Pay securely",
-    text: "Choose your preferred currency and review every detail.",
-  },
-  {
-    number: "03",
-    icon: Package,
-    title: "Receive & enjoy",
-    text: "Insured delivery, handled with confidence from atelier to door.",
-  },
-];
-
-export function CryptoSteps() {
-  return (
-    <section className="crypto-section" aria-labelledby="crypto-title">
-      <header className="section-heading section-heading--center">
-        <p className="eyebrow">Private. Secure. Borderless.</p>
-        <h2 id="crypto-title">Acquire with crypto</h2>
-      </header>
-      <div className="crypto-steps">
-        {steps.map(({ number, icon: Icon, title, text }) => (
-          <article key={number} className="crypto-step">
-            <p className="crypto-step__number">{number}</p>
-            <Icon aria-hidden="true" weight="light" />
-            <div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <p className="crypto-section__disclaimer">Demo checkout — no funds will be transferred.</p>
-    </section>
-  );
+export function OrderSteps() {
+  const steps = [[Bag,"Make your edit","Choose your pieces and sizes. Your bag stays on this device."],[ListChecks,"Send your request","Review your selection and submit it here. We receive your request automatically."],[ChatCircleText,"Confirm together","We confirm stock, delivery, taxes and payment details before you decide."]];
+  return <section className="crypto-section" id="how-to-order" aria-labelledby="order-title"><header className="section-heading section-heading--center"><p className="eyebrow">Thoughtful from the first step</p><h2 id="order-title">A more personal way to shop.</h2></header><div className="crypto-steps">{steps.map(([Icon,title,text],i) => <article key={title} className="crypto-step"><p className="crypto-step__number">0{i+1}</p><Icon aria-hidden="true" weight="light" /><div><h3>{title}</h3><p>{text}</p></div></article>)}</div><p className="crypto-section__disclaimer">An order request is not a purchase or reservation. No payment is collected on this website.</p></section>;
 }
