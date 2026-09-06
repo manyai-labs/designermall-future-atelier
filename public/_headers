@@ -1,0 +1,9 @@
+# Asset-first hosting serves these files before the application Worker.
+/*.webp
+  Content-Type: image/webp
+
+/atelier*
+  X-Robots-Tag: noindex, nofollow
+
+/checkout*
+  X-Robots-Tag: noindex, nofollow
