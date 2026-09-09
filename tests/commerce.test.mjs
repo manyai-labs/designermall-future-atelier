@@ -169,3 +169,48 @@ test("hosted WebP assets get their proper MIME type without changing errors or H
  env.ASSETS.fetch=async()=>new Response("<html></html>",{headers:{"content-type":"text/html"}});
  assert.equal((await request("/products/not-an-image.webp")).headers.get("content-type"),"text/html");
 });
+
+
+test("owner can resend accepted alerts once per observed attempt, without automatic duplicates", async t => {
+ let calls=0; const {order,request,pending,env}=setup(t,{FORMSPREE_ENDPOINT:"https://formspree.io/f/testform",NOTIFICATION_FETCH:async()=>{calls++;return Response.json({ok:true});}});
+ await order(); await Promise.all(pending);
+ const saved=(await (await request("/api/admin/orders",{owner:true})).json()).orders[0];
+ const path="/api/admin/orders/"+saved.id+"/notify", body={resendAccepted:true,expectedAttempts:saved.notification.attempts};
+ assert.equal((await request(path,{method:"POST",body})).status,401);
+ assert.equal((await request(path,{method:"POST",body,headers:{"oai-authenticated-user-id":"other"}})).status,403);
+ assert.equal((await request(path,{method:"POST",body,owner:true,headers:{origin:"https://evil.test"}})).status,403);
+ assert.equal((await request(path,{method:"POST",body:{resendAccepted:true},owner:true})).status,400);
+ const results=await Promise.all([request(path,{method:"POST",body,owner:true}),request(path,{method:"POST",body,owner:true})]);
+ const outputs=await Promise.all(results.map(r=>r.json())); assert.equal(outputs.filter(r=>r.sent).length,1); assert.equal(calls,2);
+ assert.equal((await (await request(path,{method:"POST",body,owner:true})).json()).sent,false);
+ await notifyOrder(env,saved.id); assert.equal(calls,2);
+ const detail=await (await request("/api/admin/orders/"+saved.id,{owner:true})).json(); assert(detail.history.some(e=>e.detail.includes("another email alert")));
+});
+
+test("drafts persist privately, check revisions, and never send or update order status", async t => {
+ let calls=0;const {order,request,env}=setup(t);await order();
+ env.NOTIFICATION_FETCH=async()=>{calls++;return Response.json({ok:true});};
+ const saved=(await (await request("/api/admin/orders",{owner:true})).json()).orders[0];
+ const path="/api/admin/orders/"+saved.id+"/drafts";
+ const body={kind:"quote",subject:"Quote for review",body:"PRIVATE DRAFT",revision:0,orderRevision:saved.revision};
+ for(const method of ["GET","POST"]){assert.equal((await request(path,{method,...(method==="POST"?{body}:{})})).status,401);assert.equal((await request(path,{method,headers:{"oai-authenticated-user-id":"other"},...(method==="POST"?{body}:{})})).status,403);}
+ assert.equal((await request(path,{method:"POST",body,owner:true,headers:{origin:"https://evil.test"}})).status,403);
+ const r=await request(path,{method:"POST",body,owner:true});assert.equal(r.status,200);assert.equal(r.headers.get("cache-control"),"no-store");
+ assert.equal((await r.json()).drafts[0].revision,1);
+ assert.equal((await request(path,{method:"POST",body,owner:true})).status,409);
+ assert.equal((await request(path,{method:"POST",body:{...body,revision:1,subject:"Bad\nBcc: other"},owner:true})).status,400);
+ assert.equal((await request(path,{method:"POST",body:{...body,revision:1,orderRevision:99},owner:true})).status,409);
+ assert.equal((await request(path,{method:"POST",body:{...body,revision:1,body:"Updated"},owner:true})).status,200);
+ assert.equal((await (await request(path,{owner:true})).json()).drafts[0].body,"Updated");
+ const detail=await (await request("/api/admin/orders/"+saved.id,{owner:true})).json(); assert.equal(detail.status,"requested");assert.equal(detail.revision,saved.revision);assert.equal(calls,0);
+ assert(!(await (await request("/api/catalogue")).text()).includes("PRIVATE DRAFT"));
+});
+
+test("media route sets WebP MIME, supports HEAD and refuses unrelated assets and HTML", async t => {
+ const {request,env}=setup(t,{ASSETS:{fetch:async req=>{assert.equal(new URL(req.url).pathname,"/products/6161/test.webp");return new Response(req.method==="HEAD"?null:"WEBP",{headers:{"content-type":"application/octet-stream"}});}}});
+ const path="/api/media/products/6161/test.webp";
+ let r=await request(path);assert.equal(r.status,200);assert.equal(r.headers.get("content-type"),"image/webp");assert.equal(await r.text(),"WEBP");
+ r=await request(path,{method:"HEAD"});assert.equal(r.status,200);assert.equal(await r.text(),"");
+ assert.equal((await request("/api/media/assets/private.json")).status,404);assert.equal((await request(path,{method:"POST",body:{}})).status,405);
+ env.ASSETS.fetch=async()=>new Response("<html>",{headers:{"content-type":"text/html"}});assert.equal((await request(path)).status,404);
+});

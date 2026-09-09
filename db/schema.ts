@@ -42,6 +42,17 @@ export const orderEvents = sqliteTable("order_events", {
   createdAt: text("created_at").notNull(),
 }, (table) => [index("order_events_order_idx").on(table.orderId)]);
 
+export const customerDrafts = sqliteTable("customer_drafts", {
+  id: text("id").primaryKey(),
+  orderId: text("order_id").notNull().references(() => orderRequests.id),
+  kind: text("kind").notNull(),
+  subject: text("subject").notNull(),
+  body: text("body").notNull(),
+  revision: integer("revision").notNull().default(1),
+  orderRevision: integer("order_revision").notNull(),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [uniqueIndex("customer_drafts_order_kind_idx").on(table.orderId, table.kind)]);
+
 export const settings = sqliteTable("commerce_settings", {
   key: text("key").primaryKey(),
   value: text("value").notNull(),

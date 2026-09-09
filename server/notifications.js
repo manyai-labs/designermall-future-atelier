@@ -9,12 +9,14 @@ export async function notificationEndpoint(env) {
   // A saved empty value is an intentional disconnect, not a fallback to old hosting settings.
   return validateNotificationEndpoint(await getSetting(env, "formspree_endpoint") ?? env.FORMSPREE_ENDPOINT ?? "");
 }
-export async function notifyOrder(env, id, { force = false } = {}) {
+export async function notifyOrder(env, id, { force = false, resendAccepted = false, expectedAttempts, actorId } = {}) {
   const endpoint = await notificationEndpoint(env);
   if (!endpoint) return { sent: false, configured: false };
   const database = db(env), time = Date.now();
-  const claim = await database.prepare("UPDATE order_requests SET notification_lease_until = ?, notification_attempts = notification_attempts + 1 WHERE id = ? AND archived = 0 AND status NOT IN ('cancelled', 'refunded') AND notification_status != 'sent' AND notification_lease_until <= ? AND (? = 1 OR notification_next_attempt <= ?)").bind(time + 60000, id, time, force ? 1 : 0, time).run();
-  if (!claim.meta.changes) return { sent: false, configured: true };
+  if (resendAccepted && (!Number.isSafeInteger(expectedAttempts) || expectedAttempts < 0 || !actorId)) throw new HttpError(400, "invalid_resend", "Reload the request before resending its alert.");
+  const claim = await database.prepare("UPDATE order_requests SET notification_lease_until = ?, notification_attempts = notification_attempts + 1 WHERE id = ? AND archived = 0 AND status NOT IN ('cancelled', 'refunded') AND (notification_status != 'sent' OR ? = 1) AND notification_lease_until <= ? AND (? = 1 OR notification_next_attempt <= ?) AND (? = 0 OR notification_attempts = ?)").bind(time + 60000, id, resendAccepted ? 1 : 0, time, force ? 1 : 0, time, resendAccepted ? 1 : 0, expectedAttempts ?? -1).run();
+  if (!claim.meta.changes) return { sent: false, configured: true, reason: "not_eligible_or_changed" };
+  if (actorId) await database.prepare("INSERT INTO order_events (id, order_id, actor_id, detail, created_at) VALUES (?, ?, ?, ?, ?)").bind(crypto.randomUUID(), id, actorId, resendAccepted ? "Owner requested another email alert. Provider acceptance does not confirm inbox delivery." : "Owner requested an email retry.", nowIso()).run();
   const order = await database.prepare("SELECT * FROM order_requests WHERE id = ?").bind(id).first();
   const customer = JSON.parse(order.customer_json), lines = JSON.parse(order.lines_json);
   const money = (cents) => "$" + (cents / 100).toFixed(2) + " USD";

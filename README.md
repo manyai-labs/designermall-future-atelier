@@ -56,7 +56,7 @@ The ten launch products are selected in [src/data/launch-selection.json](src/dat
 
 `https://api.designermall.io/olp/bep-20/api/v1/products`
 
-The verified snapshot was captured at **2026-09-06 14:41:52 UTC**. Refresh intentionally, review the resulting diff, then rebuild:
+The verified snapshot was captured at **2026-09-09 00:05:05 UTC**. Refresh intentionally, review the resulting diff, then rebuild:
 
 ```powershell
 npm run refresh:catalogue
@@ -119,3 +119,11 @@ This is an independent reseller request storefront with a persistent order backe
 - Rebuild and republish after public store email changes; also update the receiving email in Formspree. No customer marketing, advertising trackers or payment secrets are stored.
 
 Deployment packaging prunes unused copies from dist/client/products and dist/client/campaign only. All source originals and reviewed assets remain in public and in the private archive. The shipping build asserts every referenced product image and responsive variant exists.
+
+## Owner alerts and customer drafts
+
+Provider acceptance is labelled **inbox unverified**. An owner can deliberately resend an accepted alert after acknowledging the duplicate-email risk. The server checks the observed attempt count and holds an exclusive lease, so double clicks or replayed requests do not produce another resend. Archived, cancelled and refunded requests remain excluded. Explicit attempts appear in request history. A failed resend uses the existing retry queue; provider acceptance still cannot establish inbox delivery.
+
+Each request has separate, private **Final quote** and **Shipping update** drafts. Edit and save them in the tracker; they persist in D1 with conflict protection. Templates use the saved products, quote and tracking only. They exclude private fulfilment notes and commission, and leave unknown terms in brackets. Complete those details, save, and check the review box before opening the draft in your email app. The app never sends customer email or changes order status from a draft action. Saving an order after drafting makes the draft visibly stale until reviewed and saved again.
+
+Images displayed by the storefront use the bounded `/api/media/products/...` and `/api/media/campaign/...` routes, which serve the original optimized bytes as `image/webp`. Original `/products` assets remain packaged; their host-controlled MIME headers are outside the application route. No new external image service is used.

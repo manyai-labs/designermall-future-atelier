@@ -5,12 +5,13 @@ import { formatSnapshotDate, formatUsd } from "../catalogue/catalogue";
 import { useCatalogue } from "../catalogue/LiveCatalogue";
 import { useCart } from "../cart/CartProvider";
 import { availableQuantity } from "../cart/cart";
+import { mediaUrl, mediaSrcSet } from "../catalogue/media";
 function StageImage({ product, images, imageIndex, priority }) {
   const [failed, setFailed] = useState([]);
   const candidates = [...images.slice(imageIndex), ...images.slice(0, imageIndex)];
   const source = candidates.find((url) => !failed.includes(url));
   if (!source) return <p className="product-stage__unavailable" role="status">Image temporarily unavailable</p>;
-  return <img src={source} srcSet={product.imageVariants?.[source]} style={{padding:0,mixBlendMode:"normal",backgroundColor:product.imageBackgrounds?.[source]}} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 50vw, 40vw"
+  return <img src={mediaUrl(source)} srcSet={mediaSrcSet(product.imageVariants?.[source])} style={{padding:0,mixBlendMode:"normal",backgroundColor:product.imageBackgrounds?.[source]}} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 50vw, 40vw"
     width="1200" height="1200" alt={product.name} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"}
     onError={() => setFailed((current) => [...current, source])} />;
 }

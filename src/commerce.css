@@ -12,3 +12,5 @@
 @media(prefers-reduced-motion:reduce){.atelier-order{scroll-behavior:auto}}
 
 .atelier-page .eyebrow--gold,.atelier-page .text-link,.atelier-page .text-button,.atelier-page .inline-link{color:#705523}.atelier-page .button--outline{color:#242321;border-color:#978870}.atelier-page .button--outline:hover{background:#e3daca;color:#242321}.atelier-page .request-field,.atelier-page .request-field>span,.atelier-page .request-field input,.atelier-page .request-field select,.atelier-page .request-field textarea{color:#242321}.atelier-page .request-field input::placeholder,.atelier-page .request-field textarea::placeholder{color:#686258;opacity:1}.atelier-page .icon-button{color:#242321}
+
+.customer-drafts{border-top:1px solid var(--gold);margin-top:2rem;padding-top:2rem;max-width:900px}.customer-drafts form{display:grid;gap:1rem}.customer-drafts textarea{font:inherit;font-size:1rem;line-height:1.6;resize:vertical}.customer-drafts p,.atelier-email p{overflow-wrap:anywhere}

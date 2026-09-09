@@ -15,5 +15,13 @@ export default defineConfig({
       clientFiles: ["./src/main.jsx"],
     },
   },
-  plugins: [react()],
+  plugins: [react(), {
+    name: "local-media-route",
+    configureServer(server) {
+      server.middlewares.use((request, _response, next) => {
+        if (/^\/api\/media\/(products|campaign)\/[a-zA-Z0-9/_-]+\.webp(?:\?.*)?$/.test(request.url || "")) request.url = request.url.slice("/api/media".length);
+        next();
+      });
+    },
+  }],
 });

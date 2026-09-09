@@ -1,3 +1,4 @@
+import { mediaUrl } from "../catalogue/media";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, MagnifyingGlassPlus, X, EnvelopeSimple, NotePencil } from "@phosphor-icons/react";
 import { Link, useParams } from "react-router-dom";
@@ -31,7 +32,7 @@ function ProductDetail({product}) {
         <div className="product-gallery__arrows"><button onClick={() => move(-1)} aria-label="Previous product image"><ArrowLeft aria-hidden="true" /></button><span>{String(imageIndex+1).padStart(2,"0")} / {String(product.images.length).padStart(2,"0")}</span><button onClick={() => move(1)} aria-label="Next product image"><ArrowRight aria-hidden="true" /></button></div>
       </div>
       <p className="gallery-caption">{retouched ? "Studio-retouched view · original detail photos follow." : "Supplier original · colour may vary by screen."}</p>
-      <div className="product-gallery__thumbs" role="group" aria-label="Choose product image">{product.images.map((image,i) => <button key={image} className={i===imageIndex?"is-active":""} aria-pressed={i===imageIndex} onClick={()=>setImageIndex(i)} aria-label={`Show image ${i+1}`}><img src={image.replace("-1200.webp","-480.webp")} alt="" loading="lazy" width="100" height="100" /></button>)}</div>
+      <div className="product-gallery__thumbs" role="group" aria-label="Choose product image">{product.images.map((image,i) => <button key={image} className={i===imageIndex?"is-active":""} aria-pressed={i===imageIndex} onClick={()=>setImageIndex(i)} aria-label={`Show image ${i+1}`}><img src={mediaUrl(image.replace("-1200.webp","-480.webp"))} alt="" loading="lazy" width="100" height="100" /></button>)}</div>
       <dialog ref={zoom} className="image-lightbox" aria-label={"Larger image of "+product.name}><form method="dialog"><button className="icon-button" aria-label="Close larger image"><X aria-hidden="true" /></button></form><ProductStage product={product} imageIndex={imageIndex} priority /><p>{retouched ? "Studio-retouched view" : "Supplier original"} · {product.name}</p></dialog>
     </div><div className="product-info"><p className="eyebrow eyebrow--gold">{product.brand} · {product.edit}</p><h1 id="product-title">{product.name}</h1><p className="product-info__editorial">{product.editorial}</p><PriceDisplay product={product} />
       <div className="product-info__availability"><span>{product.stock > 0 ? "Available to request" : "Currently unavailable"}</span><span>SKU {product.sku}</span></div>

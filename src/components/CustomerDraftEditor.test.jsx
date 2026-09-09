@@ -1,0 +1,30 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, it, vi } from "vitest";
+import { CustomerDraftEditor } from "./CustomerDraftEditor";
+import { api } from "../commerce/api";
+vi.mock("../commerce/api", () => ({ api: vi.fn() }));
+const order={id:"order-1",reference:"FA-TEST",revision:2,customer:{name:"Customer",email:"customer@example.com"},lines:[{sku:"6161",name:"Watch",quantity:1,size:""}],quotedTotalCents:50000,tracking:""};
+
+it("keeps conflicted edits, protects unsaved text and requires review before opening mail", async () => {
+  const user=userEvent.setup(), dirty=vi.fn();
+  api.mockResolvedValueOnce({drafts:[]});
+  render(<CustomerDraftEditor order={order} onDirtyChange={dirty} />);
+  const message=await screen.findByLabelText("Customer message");
+  expect(screen.queryByRole("link",{name:"Open in email app"})).not.toBeInTheDocument();
+  await user.clear(message); await user.type(message,"A reviewed quote for the selected watch.");
+  expect(screen.getByLabelText("Message type")).toBeDisabled();
+  await waitFor(()=>expect(dirty).toHaveBeenLastCalledWith(true));
+  api.mockRejectedValueOnce(new Error("Draft changed in another window"));
+  await user.click(screen.getByRole("button",{name:"Save draft"}));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Draft changed");
+  expect(message).toHaveValue("A reviewed quote for the selected watch.");
+  api.mockResolvedValueOnce({drafts:[{kind:"quote",subject:"Reviewed quote",body:"A reviewed quote for the selected watch.",revision:1,orderRevision:2}]});
+  await user.click(screen.getByRole("button",{name:"Save draft"}));
+  expect(await screen.findByRole("status")).toHaveTextContent("No customer email has been sent");
+  await user.click(screen.getByRole("checkbox"));
+  expect(screen.getByRole("link",{name:"Open in email app"})).toHaveAttribute("href",expect.stringContaining("mailto:customer%40example.com?subject=Reviewed%20quote"));
+  await user.selectOptions(screen.getByLabelText("Message type"),"shipping");
+  expect(screen.getByLabelText("Customer message").value).toContain("[Add carrier and tracking reference]");
+  expect(screen.queryByRole("link",{name:"Open in email app"})).not.toBeInTheDocument();
+});

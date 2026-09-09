@@ -4,9 +4,22 @@ import { db, digest, getSetting, HttpError, identity, json, nowIso, readJson, re
 import { getCatalogue } from "../server/catalogue.js";
 import { createOrder, exportOrders, getOrder, listOrders, updateOrder } from "../server/orders.js";
 import { notificationEndpoint, notifyOrder, retryNotifications, validateNotificationEndpoint } from "../server/notifications.js";
+import { listDrafts, saveDraft } from "../server/drafts.js";
 
 async function api(request, env, ctx) {
   const url = new URL(request.url), path = url.pathname.replace(/\/+$/, "");
+  if (path.startsWith("/api/media/")) {
+    if (!["GET", "HEAD"].includes(request.method)) throw new HttpError(405, "method_not_allowed", "This action is not available.");
+    const asset = path.slice("/api/media".length);
+    if (!/^\/(products|campaign)\/[a-zA-Z0-9/_-]+\.webp$/.test(asset) || !env.ASSETS) throw new HttpError(404, "not_found", "Image not found.");
+    const upstream = await env.ASSETS.fetch(new Request(new URL(asset, url.origin), { method: request.method }));
+    if (upstream.status !== 200 || !["image/webp", "application/octet-stream"].includes(upstream.headers.get("content-type")?.split(";")[0])) return new Response(null, {status:404});
+    const headers = new Headers(upstream.headers);
+    headers.set("content-type", "image/webp");
+    headers.set("cache-control", "public, max-age=86400");
+    headers.delete("content-disposition");
+    return new Response(request.method === "HEAD" ? null : upstream.body, { headers });
+  }
   if (!["GET", "POST", "PATCH"].includes(request.method)) throw new HttpError(405, "method_not_allowed", "This action is not available.");
   if (request.method !== "GET") requireSameOrigin(request);
   if (path === "/api/health" && request.method === "GET") {
@@ -53,10 +66,17 @@ async function api(request, env, ctx) {
       const endpoint = await notificationEndpoint(env);
       return json({ notificationConfigured: Boolean(endpoint), formspreeEndpoint: endpoint, notificationProvider: "Formspree", recipient: store.email, commissionPercent: 30 });
     }
+    const draftPath = /^\/api\/admin\/orders\/([a-f0-9-]{36})\/drafts$/.exec(path);
+    if (draftPath && request.method === "GET") return json(await listDrafts(env, draftPath[1]));
+    if (draftPath && request.method === "POST") return json(await saveDraft(env, draftPath[1], await readJson(request, 60000)));
     const orderPath = /^\/api\/admin\/orders\/([a-f0-9-]{36})(\/notify)?$/.exec(path);
     if (orderPath) {
       const id = orderPath[1];
-      if (orderPath[2] && request.method === "POST") { await getOrder(env, id); return json(await notifyOrder(env, id, { force: true })); }
+      if (orderPath[2] && request.method === "POST") {
+        await getOrder(env, id);
+        const body = await readJson(request, 2000);
+        return json(await notifyOrder(env, id, { force: true, resendAccepted: body.resendAccepted === true, expectedAttempts: body.expectedAttempts, actorId: user.id }));
+      }
       if (!orderPath[2] && request.method === "GET") return json(await getOrder(env, id));
       if (!orderPath[2] && request.method === "PATCH") return json(await updateOrder(env, id, await readJson(request, 12000), user));
     }

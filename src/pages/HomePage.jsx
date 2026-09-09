@@ -9,7 +9,7 @@ export function HomePage() {
   const heroProduct = getProduct("6161");
   return <main id="main-content" tabIndex="-1">
     <section className="hero" aria-labelledby="hero-title">
-      <img className="hero__art" src="/campaign/hero-1440.webp" srcSet="/campaign/hero-800.webp 800w, /campaign/hero-1440.webp 1440w, /campaign/hero-1920.webp 1920w" sizes="100vw" alt="" fetchPriority="high" width="1920" height="1080" />
+      <img className="hero__art" src="/api/media/campaign/hero-1440.webp" srcSet="/api/media/campaign/hero-800.webp 800w, /api/media/campaign/hero-1440.webp 1440w, /api/media/campaign/hero-1920.webp 1920w" sizes="100vw" alt="" fetchPriority="high" width="1920" height="1080" />
       <div className="hero__shade" aria-hidden="true" /><div className="hero__copy"><p className="eyebrow eyebrow--gold">The watch & shoe edit · No. 01</p>
       <h1 id="hero-title">Rare design.<br />Everyday<br /><em>expression.</em></h1>
       <p className="hero__lede">Watches with presence. Shoes with personality.<br />Ten distinctive pieces, thoughtfully brought together.</p>

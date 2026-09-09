@@ -34,3 +34,13 @@ The storefront now supports a durable on-site request flow and private order man
 - Hosted payment checkout and reliable stock/order integration only when the operating process is confirmed.
 
 No paid upgrades, payment collection or promotional messages are part of this release. Local commerce QA uses synthetic records and archives them after verification. Track provider notification limits separately from durable stored requests.
+
+## September 8, 2026 implementation verification
+
+- Added explicit owner-alert resends with attempt-count replay protection and audit history. Provider-accepted alerts are labelled inbox unverified.
+- Added private, revision-protected quote and shipping drafts. Copy/open-email actions prepare correspondence only; no customer message is sent by the application.
+- Added bounded media routes; all 168 referenced image variants returned image/webp and decoded successfully in the production preview.
+- Refreshed all ten products at 2026-09-09 00:05:05 UTC. Prices, sizes and stock were unchanged from the committed snapshot.
+- Passed 31 UI/unit tests, 22 commerce tests, four Sites tests, lint and production build. Browser check confirmed draft save and reload persistence.
+- Live baseline: health and storage ready, anonymous admin requests denied, signed-in owner tracker accessible. The known September 6 spam-classified test alert was corrected individually in Formspree and verified in the owner's Gmail inbox. Global spam filters remain enabled.
+- Public publication of this release and final hosted smoke checks remain pending approval; the existing public site is unchanged by the local build. A fresh hosted verification checkout is prepared for the owner because Chrome blocks its automated Submit click.
