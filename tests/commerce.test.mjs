@@ -83,7 +83,7 @@ test("owner bootstrap is authenticated, secret-protected and cannot replace an o
 test("email failure never loses an order; explicit retry sends once and stores provider result",async t=>{
  let calls=0;
  const {order,request,env,pending}=setup(t,{FORMSPREE_ENDPOINT:"https://formspree.io/f/testform",NOTIFICATION_FETCH:async(_url,options)=>{
-  calls++;const payload=JSON.parse(options.body);assert.match(payload.message,/SKU 6161/);assert.match(payload.message,/Expected commission/);
+  calls++;const payload=JSON.parse(options.body);assert.match(payload.message,/SKU 6161/);assert.match(payload.message,/Expected commission/);assert.equal(options.headers.referer,"https://future-atelier.info375412.chatgpt.site/checkout");assert.equal(options.headers.origin,"https://future-atelier.info375412.chatgpt.site");
   return calls===1?new Response("",{status:503}):Response.json({ok:true});
  }});
  assert.equal((await order()).status,201);await Promise.all(pending);

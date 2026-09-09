@@ -33,7 +33,8 @@ export async function notifyOrder(env, id, { force = false, resendAccepted = fal
     "Received: " + order.created_at,
   ].join("\n");
   try {
-    const response = await (env.NOTIFICATION_FETCH || fetch)(endpoint, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ email: customer.email, name: customer.name, _subject: "Future Atelier request " + order.reference, message }), signal: AbortSignal.timeout(20000) });
+    const source = new URL("/checkout", env.PUBLIC_URL || store.publicUrl);
+    const response = await (env.NOTIFICATION_FETCH || fetch)(endpoint, { method: "POST", headers: { "content-type": "application/json", accept: "application/json", referer: source.href, origin: source.origin }, body: JSON.stringify({ email: customer.email, name: customer.name, _subject: "Future Atelier request " + order.reference, message }), signal: AbortSignal.timeout(20000) });
     if (!response.ok) throw new Error("email_service_http_" + response.status);
     const result = await response.json();
     if (result.ok !== true) throw new Error("email_service_rejected");

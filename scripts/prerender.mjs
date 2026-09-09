@@ -29,7 +29,7 @@ try{
     const dir=route==="/"?output:path.join(output,route.slice(1));
     await mkdir(dir,{recursive:true});await writeFile(path.join(dir,"index.html"),page);
   }
-  await writeFile(path.join(output,"robots.txt"),store.publicUrl?"User-agent: *\nAllow: /\nDisallow: /checkout\nDisallow: /atelier\nDisallow: /api/\nSitemap: "+store.publicUrl.replace(/\/$/,"")+"/sitemap.xml\n":"User-agent: *\nDisallow: /\n");
+  await writeFile(path.join(output,"robots.txt"),store.publicUrl?"User-agent: *\nAllow: /\nDisallow: /checkout\nDisallow: /atelier\nDisallow: /api/\nAllow: /api/media/\nSitemap: "+store.publicUrl.replace(/\/$/,"")+"/sitemap.xml\n":"User-agent: *\nDisallow: /\n");
   if(store.publicUrl) await writeFile(path.join(output,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.filter((r)=>r!=="/checkout" && r!=="/atelier").map((r)=>"<url><loc>"+escape(store.publicUrl.replace(/\/$/,"")+r)+"</loc></url>").join("")+"</urlset>");
   console.log("Prerendered "+routes.length+" routes. "+(!store.publicUrl?"Preview indexing disabled until publicUrl is configured.":"Canonical URLs and sitemap enabled."));
 }finally{await server.close();}
