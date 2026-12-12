@@ -2,64 +2,58 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Bag,
-  Heart,
+  CurrencyDollar,
+  EnvelopeSimple,
   List,
-  LockKey,
   MagnifyingGlass,
-  SealCheck,
-  Truck,
-  User,
-  X,
   Minus,
   Plus,
+  Ruler,
+  Scales,
+  SealCheck,
+  Sparkle,
   Trash,
+  X,
 } from "@phosphor-icons/react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { departments } from "../data/departments";
+import store from "../data/store.json";
 import { useCart } from "../cart/CartProvider";
+import { useCompare } from "../horology/CompareProvider";
+import { availableQuantity } from "../cart/cart";
 import { PriceDisplay, ProductStage } from "./ProductElements";
+import { CompareTray } from "./CompareTray";
 
-const FOCUSABLE_SELECTOR = [
-  "a[href]",
-  "button:not([disabled])",
-  "input:not([disabled])",
-  "select:not([disabled])",
-  "textarea:not([disabled])",
-  "[tabindex]:not([tabindex='-1'])",
-].join(",");
+const FOCUSABLE =
+  "a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex='-1'])";
 
-function useDialogFocus(dialogRef, onClose, active = true) {
-  const onCloseRef = useRef(onClose);
-
+function useDialogFocus(ref, close, active) {
+  const closeRef = useRef(close);
   useEffect(() => {
-    onCloseRef.current = onClose;
-  }, [onClose]);
-
+    closeRef.current = close;
+  }, [close]);
   useEffect(() => {
-    if (!active) return undefined;
-
-    const previouslyFocused = document.activeElement;
-    const dialog = dialogRef.current;
-    const focusableElements = () => [...(dialog?.querySelectorAll(FOCUSABLE_SELECTOR) ?? [])];
-    focusableElements()[0]?.focus();
-
-    const handleKey = (event) => {
+    if (!active) return;
+    const previous = document.activeElement;
+    const dialog = ref.current;
+    const elements = () => [...dialog.querySelectorAll(FOCUSABLE)];
+    elements()[0]?.focus();
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handler = (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onCloseRef.current();
-        return;
+        closeRef.current();
       }
-
       if (event.key !== "Tab") return;
-      const elements = focusableElements();
-      if (!elements.length) {
+      const all = elements();
+      const first = all[0];
+      const last = all.at(-1);
+      if (!all.length) {
         event.preventDefault();
         return;
       }
-
-      const first = elements[0];
-      const last = elements.at(-1);
-      if (event.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -67,76 +61,69 @@ function useDialogFocus(dialogRef, onClose, active = true) {
         first.focus();
       }
     };
-
-    window.addEventListener("keydown", handleKey);
+    window.addEventListener("keydown", handler);
     return () => {
-      window.removeEventListener("keydown", handleKey);
-      previouslyFocused?.focus?.();
+      window.removeEventListener("keydown", handler);
+      document.body.style.overflow = oldOverflow;
+      previous?.focus?.();
     };
-  }, [active, dialogRef]);
+  }, [active, ref]);
+}
+
+function TenpastMark() {
+  return (
+    <svg className="tenpast-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true" width="32" height="32">
+      <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="2.4" />
+      <line x1="32" y1="8.5" x2="32" y2="14.5" stroke="currentColor" strokeWidth="2.2" />
+      <line x1="55.5" y1="32" x2="49.5" y2="32" stroke="currentColor" strokeWidth="2.2" />
+      <line x1="32" y1="55.5" x2="32" y2="49.5" stroke="currentColor" strokeWidth="2.2" />
+      <line x1="8.5" y1="32" x2="14.5" y2="32" stroke="currentColor" strokeWidth="2.2" />
+      <polygon points="30.2,30.7 19.2,23.2 28.4,32.7" fill="currentColor" />
+      <polygon points="33.8,30.7 49.4,20.8 35.4,32.9" fill="currentColor" />
+      <circle cx="32" cy="32" r="3.4" fill="#090A0A" stroke="currentColor" strokeWidth="2.2" />
+    </svg>
+  );
 }
 
 function Brand() {
   return (
-    <Link className="brand" to="/" aria-label="DesignerMall Future Atelier home">
-      <img src="/brand/designermall-wordmark.svg" alt="" width="177" height="78" />
+    <Link className="brand atelier-brand tenpast-brand" to="/" aria-label="tenpast home">
+      <TenpastMark />
+      <span className="tenpast-brand__text">
+        <span>tenpast</span>
+        <small>PRIVATE WATCH VAULT</small>
+      </span>
     </Link>
-  );
-}
-
-function ServiceBar() {
-  return (
-    <section className="service-bar" aria-label="Service highlights">
-      <span><Truck aria-hidden="true" /> Insured worldwide delivery</span>
-      <span><LockKey aria-hidden="true" /> Secure crypto checkout</span>
-      <span><SealCheck aria-hidden="true" /> Expert authenticated</span>
-    </section>
-  );
-}
-
-function PrototypeModal({ title, children, onClose }) {
-  const dialogRef = useRef(null);
-  useDialogFocus(dialogRef, onClose);
-
-  return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
-      <section
-        ref={dialogRef}
-        className="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="prototype-modal-title"
-        onMouseDown={(event) => event.stopPropagation()}
-      >
-        <button className="icon-button modal__close" type="button" onClick={onClose} aria-label="Close">
-          <X aria-hidden="true" />
-        </button>
-        <p className="eyebrow">Prototype phase</p>
-        <h2 id="prototype-modal-title">{title}</h2>
-        <p>{children}</p>
-        <button className="button button--gold" type="button" onClick={onClose}>Return to the atelier</button>
-      </section>
-    </div>
   );
 }
 
 function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const [prototypeState, setPrototypeState] = useState(null);
   const navigate = useNavigate();
+  const location = useLocation();
   const cart = useCart();
+  const compare = useCompare();
 
   function submitSearch(event) {
     event.preventDefault();
-    const query = search.trim();
-    navigate(query ? `/shop?q=${encodeURIComponent(query)}` : "/shop");
+    navigate(search.trim() ? "/shop?q=" + encodeURIComponent(search.trim()) : "/shop");
     setMobileOpen(false);
   }
 
   return (
     <>
-      <ServiceBar />
+      <section className="service-bar" aria-label="Service highlights">
+        <span>
+          <SealCheck aria-hidden="true" /> Authentic in-hand watch collection
+        </span>
+        <span>
+          <CurrencyDollar aria-hidden="true" /> Exact catalogue pricing · USD
+        </span>
+        <span>
+          <Ruler aria-hidden="true" /> True-to-wrist sizing &amp; direct reservation
+        </span>
+      </section>
       <header className="site-header">
         <div className="site-header__inner">
           <button
@@ -144,43 +131,85 @@ function Header() {
             type="button"
             aria-expanded={mobileOpen}
             aria-controls="primary-navigation"
-            onClick={() => setMobileOpen((open) => !open)}
+            onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close collection menu" : "Open collection menu"}
           >
             {mobileOpen ? <X aria-hidden="true" /> : <List aria-hidden="true" />}
           </button>
           <Brand />
-          <nav id="primary-navigation" className={`primary-nav ${mobileOpen ? "is-open" : ""}`} aria-label="Primary navigation">
-            {departments.map((department) => (
-              <NavLink
-                key={department.slug}
-                to={`/shop?department=${department.slug}`}
+          <nav
+            id="primary-navigation"
+            className={"primary-nav " + (mobileOpen ? "is-open" : "")}
+            aria-label="Primary navigation"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setMobileOpen(false);
+            }}
+          >
+            <Link
+              to="/shop"
+              className={location.pathname === "/shop" ? "active" : ""}
+              onClick={() => setMobileOpen(false)}
+            >
+              Collection
+            </Link>
+            {departments.map((d) => (
+              <Link
+                key={d.slug}
+                to={"/shop/" + d.slug}
+                className={location.pathname === "/shop/" + d.slug ? "active" : ""}
                 onClick={() => setMobileOpen(false)}
               >
-                {department.short}
-              </NavLink>
+                {d.short}
+              </Link>
             ))}
+            <Link
+              to="/matcher"
+              className={location.pathname === "/matcher" ? "active" : ""}
+              onClick={() => setMobileOpen(false)}
+            >
+              <Sparkle aria-hidden="true" size={14} /> Matcher
+            </Link>
+            <Link
+              to="/compare"
+              className={location.pathname === "/compare" ? "active" : ""}
+              onClick={() => setMobileOpen(false)}
+            >
+              <Scales aria-hidden="true" size={14} /> Compare{compare.skus.length > 0 ? ` (${compare.skus.length})` : ""}
+            </Link>
+            <Link
+              to="/journal"
+              className={location.pathname.startsWith("/journal") ? "active" : ""}
+              onClick={() => setMobileOpen(false)}
+            >
+              Journal
+            </Link>
+            <Link className="mobile-care-link" to="/client-care" onClick={() => setMobileOpen(false)}>
+              Client care
+            </Link>
           </nav>
           <form className="header-search" role="search" onSubmit={submitSearch}>
             <MagnifyingGlass aria-hidden="true" />
-            <label className="sr-only" htmlFor="header-search">Search the collection</label>
+            <label className="sr-only" htmlFor="header-search">
+              Search watches by model, brand, colour, or SKU
+            </label>
             <input
               id="header-search"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search rare finds"
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Model, brand or SKU"
             />
           </form>
           <div className="header-actions">
-            <button className="header-action" type="button" onClick={() => setPrototypeState("account")}>
-              <User aria-hidden="true" />
-              <span>Account</span>
-            </button>
-            <button className="header-action" type="button" onClick={() => setPrototypeState("wishlist")}>
-              <Heart aria-hidden="true" />
-              <span>Wishlist</span>
-            </button>
-            <button className="header-action header-action--bag" type="button" onClick={cart.open} aria-label={`Open bag, ${cart.count} items`}>
+            <Link className="header-action" to="/client-care" aria-label="Client care">
+              <EnvelopeSimple aria-hidden="true" />
+              <span>Care</span>
+            </Link>
+            <button
+              className="header-action header-action--bag"
+              type="button"
+              onClick={cart.open}
+              aria-label={`Open bag, ${cart.count} items`}
+            >
               <Bag aria-hidden="true" />
               <span>Bag</span>
               {cart.count > 0 && <strong>{cart.count}</strong>}
@@ -188,75 +217,79 @@ function Header() {
           </div>
         </div>
       </header>
-      {prototypeState && (
-        <PrototypeModal
-          title={prototypeState === "account" ? "Private client accounts arrive next." : "Your private edit, in a later chapter."}
-          onClose={() => setPrototypeState(null)}
-        >
-          {prototypeState === "account"
-            ? "This local prototype does not create or persist customer accounts."
-            : "Wishlist choices are intentionally not persisted in this prototype."}
-        </PrototypeModal>
-      )}
     </>
   );
 }
 
 function CartDrawer() {
   const cart = useCart();
-  const drawerRef = useRef(null);
-  useDialogFocus(drawerRef, cart.close, cart.isOpen);
-
+  const ref = useRef(null);
+  useDialogFocus(ref, cart.close, cart.isOpen);
   if (!cart.isOpen) return null;
+
   return (
     <div className="drawer-backdrop" role="presentation" onMouseDown={cart.close}>
       <aside
-        ref={drawerRef}
+        ref={ref}
         className="cart-drawer"
         role="dialog"
         aria-modal="true"
         aria-labelledby="bag-title"
-        onMouseDown={(event) => event.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
       >
         <header className="cart-drawer__header">
           <div>
-            <p className="eyebrow">Private selection</p>
-            <h2 id="bag-title">Your bag <span>{cart.count}</span></h2>
+            <p className="eyebrow">A considered selection</p>
+            <h2 id="bag-title">
+              Your bag <span>{cart.count}</span>
+            </h2>
           </div>
-          <button className="icon-button" type="button" onClick={cart.close} aria-label="Close bag">
+          <button className="icon-button" onClick={cart.close} aria-label="Close bag">
             <X aria-hidden="true" />
           </button>
         </header>
-        {cart.lines.length === 0 ? (
+        {!cart.lines.length ? (
           <div className="cart-empty">
             <Bag aria-hidden="true" weight="light" />
             <h3>Your edit awaits.</h3>
-            <p>Choose a rare piece from the Curated Ten.</p>
-            <Link className="button button--gold" to="/shop" onClick={cart.close}>Enter the collection</Link>
+            <p>Explore 13 silhouettes across FERI collector pieces and POSH signature watches.</p>
+            <Link className="button button--gold" to="/shop" onClick={cart.close}>
+              Explore the collection
+            </Link>
           </div>
         ) : (
           <>
             <div className="cart-lines">
-              {cart.lines.map(({ product, quantity }) => (
-                <article className="cart-line" key={product.sku}>
-                  <Link to={`/product/${product.sku}`} onClick={cart.close}>
-                    <ProductStage product={product} tone="pearl" />
+              {cart.lines.map(({ key, product, size, quantity }) => (
+                <article className="cart-line" key={key}>
+                  <Link to={"/product/" + product.sku} onClick={cart.close} aria-label={"View " + product.name}>
+                    <ProductStage product={product} />
                   </Link>
                   <div className="cart-line__details">
-                    <p className="eyebrow">{product.brand} · {product.sku}</p>
+                    <p className="eyebrow">
+                      {product.brand} · {product.sku} · {product.specs.caseDisplay}
+                    </p>
                     <h3>{product.name}</h3>
                     <PriceDisplay product={product} compact />
-                    <div className="quantity-control" aria-label={`Quantity for ${product.name}`}>
-                      <button type="button" onClick={() => cart.setQuantity(product.sku, quantity - 1)} aria-label="Decrease quantity">
+                    <div className="quantity-control" role="group" aria-label={`Quantity for ${product.name}`}>
+                      <button onClick={() => cart.setQuantity(key, quantity - 1)} aria-label="Decrease quantity">
                         <Minus aria-hidden="true" />
                       </button>
                       <span aria-live="polite">{quantity}</span>
-                      <button type="button" onClick={() => cart.setQuantity(product.sku, quantity + 1)} aria-label="Increase quantity">
+                      <button
+                        onClick={() => cart.setQuantity(key, quantity + 1)}
+                        disabled={quantity >= availableQuantity(product, size)}
+                        aria-label="Increase quantity"
+                      >
                         <Plus aria-hidden="true" />
                       </button>
                     </div>
                   </div>
-                  <button className="icon-button cart-line__remove" type="button" onClick={() => cart.remove(product.sku)} aria-label={`Remove ${product.name}`}>
+                  <button
+                    className="icon-button cart-line__remove"
+                    onClick={() => cart.remove(key)}
+                    aria-label={`Remove ${product.name}`}
+                  >
                     <Trash aria-hidden="true" />
                   </button>
                 </article>
@@ -264,14 +297,16 @@ function CartDrawer() {
             </div>
             <footer className="cart-drawer__footer">
               <div className="cart-drawer__subtotal">
-                <span>Subtotal</span>
-                <PriceDisplay product={cart.lines[0].product} totals={cart.totals} compact />
+                <span>Timepiece subtotal</span>
+                <PriceDisplay totals={cart.totals} compact />
               </div>
-              <p>Insured delivery calculated after your address is reviewed.</p>
+              <p>Submitting your reservation holds on-hand stock automatically. No payment taken online.</p>
               <Link className="button button--gold button--wide" to="/checkout" onClick={cart.close}>
-                Continue to demo checkout <ArrowRight aria-hidden="true" />
+                Reserve your timepiece <ArrowRight aria-hidden="true" />
               </Link>
-              <button className="text-button" type="button" onClick={cart.clear}>Clear bag</button>
+              <button className="text-button" onClick={cart.clear}>
+                Clear bag
+              </button>
             </footer>
           </>
         )}
@@ -282,51 +317,93 @@ function CartDrawer() {
 
 function Footer() {
   const columns = [
-    { title: "Shop", links: departments.map((department) => [department.short, `/shop?department=${department.slug}`]) },
-    { title: "Client care", links: [["Help centre", "/unavailable"], ["Shipping & delivery", "/unavailable"], ["Returns & refunds", "/unavailable"], ["Authenticity", "/unavailable"]] },
-    { title: "Company", links: [["About DesignerMall", "/unavailable"], ["Our assurance", "/unavailable"], ["Journal", "/unavailable"], ["Concierge", "/unavailable"]] },
-    { title: "Legal", links: [["Terms & conditions", "/unavailable"], ["Privacy policy", "/unavailable"], ["Cookie policy", "/unavailable"], ["AML policy", "/unavailable"]] },
+    {
+      title: "Explore",
+      links: [
+        ["All 49 timepieces", "/shop"],
+        ["FERI Collector", "/shop/feri"],
+        ["POSH Signature", "/shop/posh"],
+        ["Watch & Bracelet Sets", "/shop/sets"],
+      ],
+    },
+    {
+      title: "Sizing & Tools",
+      links: [
+        ["Guided Watch Matcher", "/matcher"],
+        ["1:1 Scale Comparer", "/compare"],
+        ["Choosing Your Watch", "/journal/choosing-your-watch"],
+        ["Wrist Sizing & Care", "/journal/wrist-sizing-and-care"],
+      ],
+    },
+    {
+      title: "Client Care",
+      links: [
+        ["How reservation works", "/client-care#ordering"],
+        ["Authenticity & stock", "/client-care#about"],
+        ["Shipping & returns", "/client-care#delivery"],
+        ["Privacy & contact", "/client-care#contact"],
+      ],
+    },
   ];
+
   return (
     <footer className="site-footer">
       <div className="site-footer__grid">
         <div className="site-footer__intro">
           <Brand />
-          <p>Future atelier for rare design. Authenticated luxury. Borderless ownership.</p>
-          <p className="site-footer__note">Prototype experience · No funds transferred</p>
+          <p>
+            A private watch boutique offering 49 authentic in-hand FERI and POSH timepieces across 13 architectural
+            silhouettes—sold direct at exact USD catalogue pricing.
+          </p>
+          <p className="site-footer__note">{store.relationship}. Independent direct seller; not DesignerMall’s official website.</p>
         </div>
-        {columns.map((column) => (
-          <nav key={column.title} aria-label={column.title}>
-            <h2>{column.title}</h2>
-            {column.links.map(([label, href]) => <Link key={label} to={href}>{label}</Link>)}
+        {columns.map((c) => (
+          <nav key={c.title} aria-label={c.title}>
+            <h2>{c.title}</h2>
+            {c.links.map(([label, href]) => (
+              <Link key={label} to={href}>
+                {label}
+              </Link>
+            ))}
           </nav>
         ))}
       </div>
       <div className="site-footer__base">
-        <span>© 2026 DesignerMall. Prototype only.</span>
-        <span>Made for connoisseurs. Built for the future.</span>
+        <span>© {new Date().getFullYear()} {store.name}</span>
+        <span>The 10:10 standard · Authentic in-hand timepieces</span>
+        <a href={"mailto:" + store.email}>{store.email}</a>
       </div>
     </footer>
   );
 }
 
 function RouteReset() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-    document.querySelector("main#main-content")?.focus({ preventScroll: true });
-  }, [pathname]);
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      document.querySelector("main#main-content")?.focus({ preventScroll: true });
+    }
+  }, [pathname, hash]);
   return null;
 }
 
 export function AppShell() {
+  const cart = useCart();
   return (
     <div className="app-shell">
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header />
-      <RouteReset />
-      <Outlet />
-      <Footer />
+      <div inert={cart.isOpen}>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <Header />
+        <RouteReset />
+        <Outlet />
+        <Footer />
+        <CompareTray />
+      </div>
       <CartDrawer />
     </div>
   );

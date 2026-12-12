@@ -1,0 +1,61 @@
+{
+  "brand": {
+    "name": "tenpast",
+    "displayName": "tenpast",
+    "subtitle": "PRIVATE WATCH VAULT",
+    "tagline": "Sculptural time. Direct from our vault.",
+    "origin": "Named for 10:10 — the universal horological standard of symmetry, balance, and unobstructed clarity.",
+    "receiptPrefix": "TP",
+    "storagePrefix": "tenpast",
+    "contactEmail": "alinojoumi8@gmail.com",
+    "recommendedDomains": {
+      "primary": "tenpast.watch",
+      "comRedirect": "tenpastwatch.com",
+      "alternatives": ["tenpastwatches.com", "tenpastvault.com", "tenpast.shop", "tenpast.studio"]
+    }
+  },
+  "colors": {
+    "obsidian": "#090A0A",
+    "charcoal": "#121416",
+    "surfaceElevated": "#17191C",
+    "pearl": "#F4F0E9",
+    "pearlPaper": "#FBF9F5",
+    "ivory": "#FFFEFA",
+    "goldBright": "#D0AD6B",
+    "goldDeep": "#705523",
+    "oxblood": "#4A1118",
+    "mutedOnDark": "#A9A49A",
+    "mutedOnLight": "#59564F",
+    "statusInHandDark": "#A6E3B0",
+    "statusInHandLight": "#285430",
+    "statusReservedDark": "#F3A1A7",
+    "statusReservedLight": "#8A2836"
+  },
+  "typography": {
+    "display": {
+      "family": "Cormorant Garamond, Georgia, serif",
+      "weights": [400, 500, 600],
+      "wordmarkCasing": "lowercase",
+      "wordmarkTracking": "-0.025em"
+    },
+    "ui": {
+      "family": "Manrope, -apple-system, BlinkMacSystemFont, sans-serif",
+      "weights": [400, 500, 600, 700],
+      "tabularNumerals": true,
+      "eyebrowTracking": "0.14em"
+    }
+  },
+  "assets": {
+    "identityBoard": "docs/brand/assets/tenpast-identity-sheet.png",
+    "wordmarkDarkMaster": "docs/brand/assets/tenpast-wordmark-dark.png",
+    "wordmarkLightMaster": "docs/brand/assets/tenpast-wordmark-light.png",
+    "emblemDarkMaster": "docs/brand/assets/tenpast-emblem-1010-dark.png",
+    "packagingMaster": "docs/brand/assets/tenpast-brand-world-packaging.png",
+    "webEmblemSvg": "/brand/emblem-1010.svg",
+    "webFavicon": "/api/media/brand/favicon-64.webp",
+    "webEmblem512": "/api/media/brand/emblem-1010-512.webp",
+    "webWordmarkDark": "/api/media/brand/wordmark-dark.webp",
+    "webWordmarkLight": "/api/media/brand/wordmark-light.webp",
+    "webPackaging1200": "/api/media/brand/packaging-1200.webp"
+  }
+}

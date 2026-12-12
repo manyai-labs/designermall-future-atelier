@@ -1,139 +1,170 @@
 import { useRef, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle,
-  Coins,
-  CurrencyCircleDollar,
-  Diamond,
-  LockKey,
-  Package,
-  ShieldCheck,
-} from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Bag, CheckCircle, DownloadSimple, EnvelopeSimple } from "@phosphor-icons/react";
 import { useCart } from "../cart/CartProvider";
-import { PriceDisplay, ProductStage } from "../components/ProductElements";
-
-const initialValues = {
-  email: "",
-  firstName: "",
-  lastName: "",
-  address: "",
-  city: "",
-  province: "",
-  postal: "",
-  country: "Canada",
-};
-
-export function validateDelivery(values) {
-  const errors = {};
-  if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) errors.email = "Enter a valid email address.";
-  if (!values.firstName.trim()) errors.firstName = "Enter a first name.";
-  if (!values.lastName.trim()) errors.lastName = "Enter a last name.";
-  if (!values.address.trim()) errors.address = "Enter a delivery address.";
-  if (!values.city.trim()) errors.city = "Enter a city.";
-  if (!values.province.trim()) errors.province = "Enter a province or state.";
-  if (!values.postal.trim()) errors.postal = "Enter a postal or ZIP code.";
-  if (!values.country.trim()) errors.country = "Enter a country.";
-  return errors;
-}
-
-function Field({ id, label, value, onChange, error, type = "text", autoComplete }) {
-  return (
-    <div className={`form-field ${error ? "has-error" : ""}`}>
-      <label htmlFor={id}>{label}</label>
-      <input
-        id={id}
-        name={id}
-        type={type}
-        value={value}
-        onChange={onChange}
-        autoComplete={autoComplete}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
-      />
-      {error && <small id={`${id}-error`}>{error}</small>}
-    </div>
-  );
-}
-
-const paymentOptions = [
-  { id: "EXIT", icon: Coins, label: "EXIT", note: "Primary atelier currency" },
-  { id: "USDT", icon: CurrencyCircleDollar, label: "USDT", note: "Stable-value demo option" },
-  { id: "ETH", icon: Diamond, label: "ETH", note: "Network quote simulated" },
-];
+import { useCatalogue } from "../catalogue/LiveCatalogue";
+import { formatUsd } from "../catalogue/catalogue";
+import { ProductStage } from "../components/ProductElements";
+import { buildOrderRequest, requestEmailLink, validateRequest } from "../order";
+import { api, clearRequestKey, requestKey } from "../commerce/api";
+import store from "../data/store.json";
 
 export function CheckoutPage() {
   const cart = useCart();
-  const [step, setStep] = useState(1);
-  const [values, setValues] = useState(initialValues);
+  const catalogue = useCatalogue();
+  const [values, setValues] = useState({ name: "", email: "", country: "", city: "", postal: "", notes: "" });
   const [errors, setErrors] = useState({});
-  const [currency, setCurrency] = useState("EXIT");
-  const [confirmation, setConfirmation] = useState(null);
-  const errorSummary = useRef(null);
+  const [review, setReview] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [failure, setFailure] = useState("");
+  const [uncertainPayload, setUncertainPayload] = useState(null);
+  const [receipt, setReceipt] = useState(null);
+  const errorRef = useRef(null);
+  const reviewRef = useRef(null);
+  const submitting = useRef(false);
+  const honeypot = useRef(null);
 
-  function updateField(event) {
-    const { name, value } = event.target;
-    setValues((current) => ({ ...current, [name]: value }));
-    setErrors((current) => {
-      if (!(name in current)) return current;
-      const next = { ...current };
-      delete next[name];
-      return next;
-    });
-  }
+  const hasStockIssue = cart.lines.some((line) => line.availabilityIssue);
+  const currentCustomer = values;
+  const currentItems = cart.lines.map((line) => ({
+    sku: line.sku,
+    size: line.size,
+    quantity: line.quantity,
+    unitPriceCents: line.product.usdCents,
+  }));
+  const canRecoverUncertain = Boolean(
+    uncertainPayload &&
+      JSON.stringify(uncertainPayload.customer) === JSON.stringify(currentCustomer) &&
+      JSON.stringify(uncertainPayload.items) === JSON.stringify(currentItems),
+  );
+  const blockSubmit = hasStockIssue && !canRecoverUncertain;
+  const request = buildOrderRequest(cart.lines, values, catalogue.capturedAt);
+  const email = requestEmailLink(request);
 
-  function submitDelivery(event) {
+  function submit(event) {
     event.preventDefault();
-    const nextErrors = validateDelivery(values);
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length) {
-      queueMicrotask(() => errorSummary.current?.focus());
-      return;
+    const next = validateRequest(values);
+    setErrors(next);
+    if (Object.keys(next).length) queueMicrotask(() => errorRef.current?.focus());
+    else {
+      setReview(true);
+      setFailure("");
+      setUncertainPayload(null);
+      queueMicrotask(() => reviewRef.current?.focus());
     }
-    setStep(2);
   }
 
-  function confirmOrder() {
-    setConfirmation({
-      id: "DM-DEMO-0824",
-      lines: cart.lines,
-      totals: cart.totals,
-      currency,
-      name: values.firstName,
-    });
-    cart.clear();
-    setStep(4);
+  async function send() {
+    if (submitting.current || blockSubmit) return;
+    submitting.current = true;
+    setPending(true);
+    setFailure("");
+    const payload = canRecoverUncertain
+      ? uncertainPayload
+      : {
+          customer: currentCustomer,
+          website: honeypot.current?.value || "",
+          items: currentItems,
+        };
+    try {
+      const saved = await api("/api/orders", {
+        method: "POST",
+        headers: { "Idempotency-Key": await requestKey(payload) },
+        body: payload,
+      });
+      if (saved.status !== "received" || !saved.reference) {
+        throw new Error("We could not verify your reservation receipt. Please retry; the same reservation will not be duplicated.");
+      }
+      setReceipt(saved);
+      setUncertainPayload(null);
+      clearRequestKey();
+      cart.clear();
+      catalogue.refresh();
+      queueMicrotask(() => reviewRef.current?.focus());
+    } catch (error) {
+      if (error.code === "catalogue_changed" && error.details?.catalogue) {
+        setUncertainPayload(null);
+        catalogue.acceptCatalogue(error.details.catalogue);
+      } else if (!error.status || error.status >= 500) {
+        setUncertainPayload(payload);
+      }
+      setFailure(error.message + (error.details?.issues?.length ? " " + error.details.issues.join(" ") : ""));
+      queueMicrotask(() => errorRef.current?.focus());
+    } finally {
+      submitting.current = false;
+      setPending(false);
+    }
   }
 
-  if (step !== 4 && cart.lines.length === 0) {
+  function download(text, name) {
+    const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  if (receipt) {
     return (
-      <main id="main-content" className="checkout-empty" tabIndex="-1">
-        <Package aria-hidden="true" weight="light" />
-        <p className="eyebrow eyebrow--gold">Demo checkout</p>
-        <h1>Your private bag is empty.</h1>
-        <p>Choose a piece before entering the secure review flow.</p>
-        <Link className="button button--gold" to="/shop">Enter the collection</Link>
+      <main id="main-content" className="checkout-empty request-receipt" tabIndex="-1">
+        <div ref={reviewRef} tabIndex="-1">
+          <CheckCircle className="receipt-icon" aria-hidden="true" weight="light" />
+          <p className="eyebrow eyebrow--gold">Timepiece reserved</p>
+          <h1>
+            Held in our vault.
+            <br />
+            <em>Ready for confirmation.</em>
+          </h1>
+          <p>
+            Your reservation has been saved and your selected on-hand timepiece has been held so no one else can claim
+            it. We’ll contact you directly with insured delivery options, final total, and payment details.
+          </p>
+          <p className="receipt-reference">Request {receipt.reference}</p>
+          <p>
+            Timepiece subtotal: <strong>{formatUsd(receipt.subtotalCents)} USD</strong>
+            <br />
+            No payment collected yet · In-hand stock held pending confirmation.
+          </p>
+          <button
+            className="button button--outline"
+            onClick={() =>
+              download(
+                "tenpast — Watch Reservation Receipt\n" +
+                  receipt.reference +
+                  "\nReceived: " +
+                  receipt.receivedAt +
+                  "\nTimepiece subtotal: " +
+                  formatUsd(receipt.subtotalCents) +
+                  " USD\nOn-hand stock held pending delivery & payment confirmation.\nContact: " +
+                  store.email,
+                "tenpast-" + receipt.reference + ".txt",
+              )
+            }
+          >
+            <DownloadSimple aria-hidden="true" /> Save receipt
+          </button>
+          <Link className="button button--gold" to="/shop">
+            Back to the watch collection
+          </Link>
+          <p className="muted-copy">
+            Questions or want a quick wrist video? Email <a href={"mailto:" + store.email}>{store.email}</a> with your
+            reservation number.
+          </p>
+        </div>
       </main>
     );
   }
 
-  if (step === 4 && confirmation) {
+  if (!cart.lines.length) {
     return (
-      <main id="main-content" className="confirmation-page" tabIndex="-1">
-        <CheckCircle aria-hidden="true" weight="thin" />
-        <p className="eyebrow eyebrow--gold">Local confirmation</p>
-        <h1>Your private edit is reserved, {confirmation.name}.</h1>
-        <p>No order was created and no funds were transferred. This confirmation exists only in this browser session.</p>
-        <div className="confirmation-card">
-          <div><span>Demo reference</span><strong>{confirmation.id}</strong></div>
-          <div><span>Selected currency</span><strong>{confirmation.currency}</strong></div>
-          <div>
-            <span>Prototype total</span>
-            <PriceDisplay product={confirmation.lines[0].product} totals={confirmation.totals} compact />
-          </div>
-        </div>
-        <Link className="button button--gold" to="/">Return to Future Atelier</Link>
+      <main id="main-content" className="checkout-empty" tabIndex="-1">
+        <Bag aria-hidden="true" />
+        <h1>Your edit awaits.</h1>
+        <p>Add a timepiece to your bag before submitting a reservation.</p>
+        <Link className="button button--gold" to="/shop">
+          Explore all 49 watches
+        </Link>
       </main>
     );
   }
@@ -141,135 +172,192 @@ export function CheckoutPage() {
   return (
     <main id="main-content" className="checkout-page" tabIndex="-1">
       <header className="checkout-header">
-        <p className="eyebrow eyebrow--gold">Secure review</p>
-        <h1>Demo checkout</h1>
-        <p><LockKey aria-hidden="true" /> No wallet connection. No funds transferred. No order created.</p>
-        <ol className="checkout-steps" aria-label="Checkout progress">
-          {["Delivery", "Currency", "Review"].map((label, index) => (
-            <li key={label} className={step >= index + 1 ? "is-active" : ""} aria-current={step === index + 1 ? "step" : undefined}>
-              <span>0{index + 1}</span>{label}
-            </li>
-          ))}
-        </ol>
+        <p className="eyebrow eyebrow--gold">Direct reservation · Zero account required</p>
+        <h1>
+          Reserve your <em>timepiece.</em>
+        </h1>
+        <p>Hold your in-hand watch now. Confirm delivery, macro photos, and payment together before paying a cent.</p>
       </header>
-      <div className="checkout-layout">
-        <section className="checkout-panel" aria-live="polite">
-          {step === 1 && (
-            <form onSubmit={submitDelivery} noValidate>
-              <header className="checkout-panel__heading">
-                <p className="eyebrow">Step 01</p>
-                <h2>Where should the atelier deliver?</h2>
-                <p>Your details stay in memory and disappear when this prototype closes.</p>
-              </header>
-              {Object.keys(errors).length > 0 && (
-                <div className="error-summary" role="alert" tabIndex="-1" ref={errorSummary}>
-                  <h3>Review the highlighted details.</h3>
-                  <ul>
-                    {Object.entries(errors).map(([field, message]) => (
-                      <li key={field}><a href={`#${field}`}>{message}</a></li>
-                    ))}
-                  </ul>
+      <div className="request-layout">
+        <section className="request-panel">
+          {!review ? (
+            <>
+              <p className="eyebrow">01 / Your details</p>
+              <h2>Where should we ship your timepiece?</h2>
+              <p>Tell us your delivery area so we can confirm insured shipping options. No account or card details required.</p>
+              <form onSubmit={submit} noValidate>
+                {Object.keys(errors).length > 0 && (
+                  <div className="form-errors" role="alert" ref={errorRef} tabIndex="-1">
+                    <strong>Check your details before continuing.</strong>
+                    <ul>
+                      {Object.entries(errors).map(([key, message]) => (
+                        <li key={key}>
+                          <a href={"#request-" + key}>{message}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div className="request-fields">
+                  {[
+                    { key: "name", label: "Your name", auto: "name", max: 120 },
+                    { key: "email", label: "Email address", type: "email", auto: "email", max: 254 },
+                    { key: "country", label: "Delivery country", auto: "country-name", max: 120 },
+                    { key: "city", label: "City or region", auto: "address-level2", max: 120 },
+                    { key: "postal", label: "Postal code (optional)", auto: "postal-code", max: 32 },
+                  ].map((field) => (
+                    <label className="request-field" key={field.key}>
+                      <span id={"label-" + field.key}>{field.label}</span>
+                      <input
+                        aria-labelledby={"label-" + field.key}
+                        id={"request-" + field.key}
+                        name={field.key}
+                        type={field.type ?? "text"}
+                        autoComplete={field.auto}
+                        maxLength={field.max}
+                        required={field.key !== "postal"}
+                        value={values[field.key]}
+                        aria-invalid={!!errors[field.key]}
+                        aria-describedby={errors[field.key] ? "error-" + field.key : undefined}
+                        onChange={(e) => {
+                          setValues({ ...values, [field.key]: e.target.value });
+                          setErrors((current) => {
+                            const next = { ...current };
+                            delete next[field.key];
+                            return next;
+                          });
+                        }}
+                      />
+                      {errors[field.key] && <small id={"error-" + field.key}>{errors[field.key]}</small>}
+                    </label>
+                  ))}
+                  <label className="request-field request-field--wide">
+                    <span>Wrist sizing, live video request, or notes (optional)</span>
+                    <textarea
+                      name="notes"
+                      rows="3"
+                      maxLength={800}
+                      value={values.notes}
+                      onChange={(e) => setValues({ ...values, notes: e.target.value })}
+                      placeholder="Ask for a quick wrist video, box photo, bracelet link check, or delivery timing. Never include card details."
+                    />
+                  </label>
+                </div>
+                <p className="request-privacy">
+                  Submitting shares these details with tenpast to hold your watch and arrange delivery. Saved securely
+                  and emailed via Formspree. <Link to="/client-care#privacy">Privacy details</Link>.
+                </p>
+                <button className="button button--gold button--wide" type="submit">
+                  Review reservation <ArrowRight aria-hidden="true" />
+                </button>
+              </form>
+            </>
+          ) : (
+            <div ref={reviewRef} tabIndex="-1" aria-busy={pending}>
+              <p className="eyebrow">02 / Review &amp; hold</p>
+              <h2>
+                A considered timepiece.
+                <br />
+                <em>Ready to hold.</em>
+              </h2>
+              <p>
+                Submit here—no email app needed. Your watch will be held in our inventory immediately while we confirm
+                insured shipping and payment options with you.
+              </p>
+              <dl className="request-contact">
+                <div>
+                  <dt>Contact</dt>
+                  <dd>
+                    {values.name}
+                    <br />
+                    {values.email}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Delivery area</dt>
+                  <dd>
+                    {values.city}, {values.country}
+                    {values.postal ? " · " + values.postal : ""}
+                  </dd>
+                </div>
+                {values.notes && (
+                  <div>
+                    <dt>Your notes</dt>
+                    <dd>{values.notes}</dd>
+                  </div>
+                )}
+              </dl>
+              <div className="bot-field" aria-hidden="true">
+                <label>
+                  Leave this field empty
+                  <input ref={honeypot} name="website" tabIndex="-1" autoComplete="off" />
+                </label>
+              </div>
+              {failure && (
+                <div className="form-errors" role="alert" ref={errorRef} tabIndex="-1">
+                  <strong>Your bag and details are still here.</strong>
+                  <p>{failure}</p>
+                  <p>If a connection failed, retrying this unchanged reservation is safe.</p>
                 </div>
               )}
-              <div className="checkout-form">
-                <Field id="email" label="Email address" type="email" autoComplete="email" value={values.email} onChange={updateField} error={errors.email} />
-                <div className="form-row">
-                  <Field id="firstName" label="First name" autoComplete="given-name" value={values.firstName} onChange={updateField} error={errors.firstName} />
-                  <Field id="lastName" label="Last name" autoComplete="family-name" value={values.lastName} onChange={updateField} error={errors.lastName} />
-                </div>
-                <Field id="address" label="Address" autoComplete="street-address" value={values.address} onChange={updateField} error={errors.address} />
-                <div className="form-row form-row--three">
-                  <Field id="city" label="City" autoComplete="address-level2" value={values.city} onChange={updateField} error={errors.city} />
-                  <Field id="province" label="Province / State" autoComplete="address-level1" value={values.province} onChange={updateField} error={errors.province} />
-                  <Field id="postal" label="Postal / ZIP" autoComplete="postal-code" value={values.postal} onChange={updateField} error={errors.postal} />
-                </div>
-                <Field id="country" label="Country" autoComplete="country-name" value={values.country} onChange={updateField} error={errors.country} />
-              </div>
-              <button className="button button--gold button--wide" type="submit">
-                Continue to currency <ArrowRight aria-hidden="true" />
+              {blockSubmit && (
+                <p className="form-errors" role="alert">
+                  Availability changed—open your bag and adjust or remove the reserved item before submitting.
+                </p>
+              )}
+              <button className="button button--gold button--wide" disabled={pending || blockSubmit} onClick={send}>
+                {pending ? "Holding your timepiece…" : failure ? "Retry reservation" : "Confirm & hold timepiece"}{" "}
+                <ArrowRight aria-hidden="true" />
               </button>
-            </form>
-          )}
-
-          {step === 2 && (
-            <section>
-              <header className="checkout-panel__heading">
-                <p className="eyebrow">Step 02</p>
-                <h2>Choose a demo currency.</h2>
-                <p>Selection changes the review language only; no rate or wallet is requested.</p>
-              </header>
-              <fieldset className="payment-options">
-                <legend className="sr-only">Payment currency</legend>
-                {paymentOptions.map(({ id, icon: Icon, label, note }) => (
-                  <label key={id} className={currency === id ? "is-selected" : ""}>
-                    <input type="radio" name="currency" value={id} checked={currency === id} onChange={() => setCurrency(id)} />
-                    <Icon aria-hidden="true" weight="light" />
-                    <span><strong>{label}</strong><small>{note}</small></span>
-                    <i aria-hidden="true" />
-                  </label>
-                ))}
-              </fieldset>
-              <div className="checkout-actions">
-                <button className="button button--outline" type="button" onClick={() => setStep(1)}><ArrowLeft aria-hidden="true" /> Back</button>
-                <button className="button button--gold" type="button" onClick={() => setStep(3)}>Review selection <ArrowRight aria-hidden="true" /></button>
-              </div>
-            </section>
-          )}
-
-          {step === 3 && (
-            <section>
-              <header className="checkout-panel__heading">
-                <p className="eyebrow">Step 03</p>
-                <h2>Review before the demo confirmation.</h2>
-                <p>This is the final local step. It will clear the bag but create nothing externally.</p>
-              </header>
-              <dl className="review-details">
-                <div><dt>Private client</dt><dd>{values.firstName} {values.lastName}<br />{values.email}</dd></div>
-                <div><dt>Delivery</dt><dd>{values.address}<br />{values.city}, {values.province} {values.postal}<br />{values.country}</dd></div>
-                <div><dt>Demo currency</dt><dd>{currency}</dd></div>
-              </dl>
-              <div className="review-assurance">
-                <ShieldCheck aria-hidden="true" weight="light" />
-                <p><strong>Nothing leaves this prototype.</strong><br />No blockchain request, inventory hold, email, or production order will be made.</p>
-              </div>
-              <div className="checkout-actions">
-                <button className="button button--outline" type="button" onClick={() => setStep(2)}><ArrowLeft aria-hidden="true" /> Back</button>
-                <button className="button button--gold" type="button" onClick={confirmOrder}>Place demo order <CheckCircle aria-hidden="true" /></button>
-              </div>
-            </section>
+              <p className="muted-copy">
+                A reservation number appears only after your timepiece is saved and held in inventory. No payment is taken here.
+              </p>
+              <button className="text-button" disabled={pending} onClick={() => { setReview(false); setUncertainPayload(null); }}>
+                <ArrowLeft aria-hidden="true" /> Edit my details
+              </button>
+              {failure && (
+                <details className="request-fallback">
+                  <summary>Prefer to contact us by email?</summary>
+                  <p>Include your reservation details below so we can check your timepiece directly.</p>
+                  <textarea aria-label="Email fallback request" readOnly rows="8" value={request} />
+                  <a className="text-link" href={email.href}>
+                    <EnvelopeSimple aria-hidden="true" />{" "}
+                    {email.requiresPaste ? "Copy the details, then open email" : "Open email fallback"}
+                  </a>
+                </details>
+              )}
+            </div>
           )}
         </section>
 
-        <aside className="order-summary" aria-labelledby="order-summary-title">
-          <header>
-            <p className="eyebrow">Your edit</p>
-            <h2 id="order-summary-title">{cart.count} {cart.count === 1 ? "piece" : "pieces"}</h2>
-          </header>
-          <div className="order-summary__lines">
-            {cart.lines.map(({ product, quantity }) => (
-              <article key={product.sku}>
-                <ProductStage product={product} tone="pearl" />
-                <div>
-                  <p className="eyebrow">{product.brand} · {product.sku}</p>
-                  <h3>{product.name}</h3>
-                  <span>Quantity {quantity}</span>
-                  <PriceDisplay
-                    product={product}
-                    totals={{
-                      exitTenThousandths: product.exitTenThousandths * quantity,
-                      usdCents: product.usdCents * quantity,
-                    }}
-                    compact
-                  />
-                </div>
-              </article>
-            ))}
+        <aside className="request-summary" aria-labelledby="summary-title">
+          <p className="eyebrow">The details matter</p>
+          <h2 id="summary-title">Your selection</h2>
+          {cart.lines.map(({ key, product, quantity, availabilityIssue }) => (
+            <article className="request-summary__line" key={key}>
+              <ProductStage product={product} />
+              <div>
+                <h3>{product.name}</h3>
+                <p>
+                  SKU {product.sku} · {product.specs.caseDisplay} · Qty {quantity}
+                </p>
+                <p>{formatUsd(product.usdCents * quantity)} USD</p>
+                {availabilityIssue && <p className="stock-warning">Availability changed—please review.</p>}
+              </div>
+            </article>
+          ))}
+          <div className="request-subtotal">
+            <span>Timepiece subtotal</span>
+            <strong>{formatUsd(cart.totals.usdCents)} USD</strong>
           </div>
-          <footer>
-            <span>Prototype subtotal</span>
-            <PriceDisplay product={cart.lines[0].product} totals={cart.totals} compact />
-            <p>Approximate USD values use the captured prototype snapshot, not a live rate.</p>
-          </footer>
+          <p>Insured shipping, taxes and any duties are confirmed separately before you pay.</p>
+          <button className="text-button" disabled={pending} onClick={cart.open}>
+            Edit your bag
+          </button>
+          <div className="request-notice">
+            <strong>No card required today.</strong>
+            <p>Submitting holds your on-hand watch while we confirm shipping, macro inspection, and payment with you.</p>
+          </div>
         </aside>
       </div>
     </main>

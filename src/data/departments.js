@@ -1,11 +1,7 @@
 export const departments = [
-  { name: "Jewellery & Watches", slug: "jewellery-watches", short: "Jewellery" },
-  { name: "Bags & Wallets", slug: "bags-wallets", short: "Bags" },
-  { name: "Shoes", slug: "shoes", short: "Shoes" },
-  { name: "Accessories", slug: "accessories", short: "Accessories" },
-  { name: "Care & Maintenance", slug: "care-maintenance", short: "Care" },
+  { name: "FERI Collector", slug: "feri", short: "FERI" },
+  { name: "POSH Signature", slug: "posh", short: "POSH" },
+  { name: "Watch & Bracelet Sets", slug: "sets", short: "Gift Sets" },
 ];
 
-export const departmentBySlug = Object.fromEntries(
-  departments.map((department) => [department.slug, department]),
-);
+export const departmentBySlug = Object.fromEntries(departments.map((d) => [d.slug, d]));

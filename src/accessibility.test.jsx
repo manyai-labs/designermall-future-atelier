@@ -6,7 +6,7 @@ import { App } from "./App";
 async function expectNoStructuralViolations(container) {
   const results = await axe.run(container, {
     rules: {
-      // jsdom has no layout engine, so contrast is verified in the real browser.
+      // jsdom has no layout engine, so contrast is verified in real Chromium & WebKit browsers.
       "color-contrast": { enabled: false },
     },
   });
@@ -17,8 +17,8 @@ async function expectNoStructuralViolations(container) {
   expect(results.violations, summary).toEqual([]);
 }
 
-describe("structural accessibility", () => {
-  it.each(["/", "/product/6161", "/checkout"])(
+describe("structural accessibility across watch routes", () => {
+  it.each(["/", "/shop", "/product/6161", "/compare", "/matcher", "/checkout"])(
     "has no axe violations on %s",
     async (path) => {
       window.history.replaceState({}, "", path);

@@ -1,0 +1,333 @@
+{
+  "base": "http://127.0.0.1:4174",
+  "checkedAt": "2026-09-06T15:02:51.755Z",
+  "routes": [
+    {
+      "route": "/",
+      "title": "Watches & Shoes, Thoughtfully Curated | Future Atelier",
+      "h1": "Rare design.Everydayexpression.",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/shop",
+      "title": "The Curated Ten | Future Atelier",
+      "h1": "Ten pieces.All personality.",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/shop/watches",
+      "title": "The Five-Watch Edit | Future Atelier",
+      "h1": "Make timeyours.",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/shop/shoes",
+      "title": "The Five-Pair Shoe Edit | Future Atelier",
+      "h1": "Find yoursignature step.",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/journal",
+      "title": "The Journal | Future Atelier",
+      "h1": "A closerlook.",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/journal/choosing-your-watch",
+      "title": "Choosing a Watch That Feels Like You | Future Atelier",
+      "h1": "A watch that feels like you.",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/journal/choosing-your-fit",
+      "title": "Choosing the Right Shoes and Fit | Future Atelier",
+      "h1": "The right pair. The right fit.",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/client-care",
+      "title": "Client Care & How to Order | Future Atelier",
+      "h1": "Consider itpersonal.",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/product/6161",
+      "title": "Conquest Automatic Watch - Black and Gunmetal | Future Atelier",
+      "h1": "Conquest Automatic Watch - Black and Gunmetal",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/product/6143",
+      "title": "Helios Watch - Gold Tone with Red and Printed Strap | Future Atelier",
+      "h1": "Helios Watch - Gold Tone with Red and Printed Strap",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/product/7129",
+      "title": "Emilia Watch - Blue | Future Atelier",
+      "h1": "Emilia Watch - Blue",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/product/7134",
+      "title": "Emery Watch - Gold | Future Atelier",
+      "h1": "Emery Watch - Gold",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/product/7918",
+      "title": "Adina Watch - Mother of Pearl/Gold | Future Atelier",
+      "h1": "Adina Watch - Mother of Pearl/Gold",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/product/6411",
+      "title": "Avery Loafer - Brown Monogram | Future Atelier",
+      "h1": "Avery Loafer - Brown Monogram",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/product/7388",
+      "title": "Emma Espadrilles - Black | Future Atelier",
+      "h1": "Emma Espadrilles - Black",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/product/7638",
+      "title": "Flash Sneakers - White 4F | Future Atelier",
+      "h1": "Flash Sneakers - White 4F",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/product/7726",
+      "title": "Swan Stiletto Heels - Red | Future Atelier",
+      "h1": "Swan Stiletto Heels - Red",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    },
+    {
+      "route": "/product/7274",
+      "title": "Chelsea Boots - Black | Future Atelier",
+      "h1": "Chelsea Boots - Black",
+      "overflow": false,
+      "brokenImages": [],
+      "deadLinks": 0
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/shop/shoes",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/product/7726",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/client-care",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "route": "/shop/shoes",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "route": "/product/7726",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "route": "/client-care",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "route": "/shop/shoes",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "route": "/product/7726",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "route": "/client-care",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/shop/shoes",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/product/7726",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/client-care",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "/shop/shoes",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "/product/7726",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "/client-care",
+      "overflow": false
+    }
+  ],
+  "checks": [
+    {
+      "label": "/shop desktop",
+      "axe": "pass"
+    },
+    {
+      "label": "/journal/choosing-your-watch desktop",
+      "axe": "pass"
+    },
+    {
+      "label": "/journal/choosing-your-fit desktop",
+      "axe": "pass"
+    },
+    {
+      "label": "/client-care desktop",
+      "axe": "pass"
+    },
+    {
+      "label": "/product/7726 desktop",
+      "axe": "pass"
+    },
+    {
+      "label": "18 routes, titles, image loads and dead links",
+      "result": "pass"
+    },
+    {
+      "label": "home 1440",
+      "axe": "pass"
+    },
+    {
+      "label": "home 1024",
+      "axe": "pass"
+    },
+    {
+      "label": "home 768",
+      "axe": "pass"
+    },
+    {
+      "label": "home 390",
+      "axe": "pass"
+    },
+    {
+      "label": "home 320",
+      "axe": "pass"
+    },
+    {
+      "label": "Search, empty state, clear and price sort",
+      "result": "pass"
+    },
+    {
+      "label": "Gallery arrows, thumbnails and native zoom dialog",
+      "result": "pass"
+    },
+    {
+      "label": "size-aware bag",
+      "axe": "pass"
+    },
+    {
+      "label": "order request review",
+      "axe": "pass"
+    },
+    {
+      "label": "mobile order request review",
+      "axe": "pass"
+    },
+    {
+      "label": "Two shoe sizes, persistence, validation, direct submission review and no false order confirmation",
+      "result": "pass"
+    },
+    {
+      "label": "Mobile navigation",
+      "result": "pass"
+    },
+    {
+      "label": "Reduced motion",
+      "transitionDuration": ""
+    }
+  ],
+  "errors": [],
+  "boundary": "Direct request review validated; no payment attempted. Separate commerce QA covers persisted submission and owner management.",
+  "result": "passed"
+}

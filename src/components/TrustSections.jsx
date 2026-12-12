@@ -1,41 +1,25 @@
 import {
-  ArrowCounterClockwise,
-  GlobeHemisphereWest,
-  LockKey,
-  Package,
+  Bag,
+  ChatCircleText,
+  CurrencyDollar,
+  Eye,
+  ListChecks,
+  Ruler,
   SealCheck,
-  Truck,
-  Wallet,
 } from "@phosphor-icons/react";
 
-const trustItems = [
-  {
-    icon: SealCheck,
-    title: "Expert authenticated",
-    text: "Multi-point verification",
-  },
-  {
-    icon: Truck,
-    title: "Insured delivery",
-    text: "Worldwide, door-to-door",
-  },
-  {
-    icon: LockKey,
-    title: "Encrypted payment",
-    text: "Secure crypto checkout",
-  },
-  {
-    icon: ArrowCounterClockwise,
-    title: "Returns accepted",
-    text: "14-day returns window",
-  },
+const trust = [
+  [SealCheck, "In-hand authentic stock", "Every watch is physically held and ready to ship direct"],
+  [CurrencyDollar, "Exact USD catalogue pricing", "Zero product markup — no EXIT crypto conversion guesswork"],
+  [Ruler, "True-to-wrist sizing", "Interactive mm visualizer & 1:1 scale comparer on every reference"],
+  [Eye, "Campaign ad + raw macro", "Toggle between styled studio ads and untouched detail photos"],
 ];
 
 export function TrustRail() {
   return (
-    <section className="trust-rail" aria-label="DesignerMall service promises">
-      {trustItems.map(({ icon: Icon, title, text }) => (
-        <article key={title} className="trust-rail__item">
+    <section className="trust-rail" aria-label="Buying with tenpast">
+      {trust.map(([Icon, title, text]) => (
+        <article className="trust-rail__item" key={title}>
           <Icon aria-hidden="true" weight="light" />
           <div>
             <h2>{title}</h2>
@@ -47,38 +31,34 @@ export function TrustRail() {
   );
 }
 
-const steps = [
-  {
-    number: "01",
-    icon: GlobeHemisphereWest,
-    title: "Select",
-    text: "Discover authenticated pieces from our private collection.",
-  },
-  {
-    number: "02",
-    icon: Wallet,
-    title: "Pay securely",
-    text: "Choose your preferred currency and review every detail.",
-  },
-  {
-    number: "03",
-    icon: Package,
-    title: "Receive & enjoy",
-    text: "Insured delivery, handled with confidence from atelier to door.",
-  },
-];
-
-export function CryptoSteps() {
+export function OrderSteps() {
+  const steps = [
+    [
+      Bag,
+      "Size, compare & select",
+      "Preview real millimeter wrist coverage, switch finishes live, and add your timepiece with zero account creation.",
+    ],
+    [
+      ListChecks,
+      "Reserve & hold stock instantly",
+      "Submitting your reservation atomically holds the in-hand piece in our inventory so nobody else can claim it.",
+    ],
+    [
+      ChatCircleText,
+      "Confirm & ship direct",
+      "We confirm insured delivery, optional live box/wrist macro video on $2k+ pieces, and payment terms before you pay.",
+    ],
+  ];
   return (
-    <section className="crypto-section" aria-labelledby="crypto-title">
+    <section className="crypto-section" id="how-to-order" aria-labelledby="order-title">
       <header className="section-heading section-heading--center">
-        <p className="eyebrow">Private. Secure. Borderless.</p>
-        <h2 id="crypto-title">Acquire with crypto</h2>
+        <p className="eyebrow">Direct from private inventory</p>
+        <h2 id="order-title">High-trust watch buying, without the friction.</h2>
       </header>
       <div className="crypto-steps">
-        {steps.map(({ number, icon: Icon, title, text }) => (
-          <article key={number} className="crypto-step">
-            <p className="crypto-step__number">{number}</p>
+        {steps.map(([Icon, title, text], i) => (
+          <article key={title} className="crypto-step">
+            <p className="crypto-step__number">0{i + 1}</p>
             <Icon aria-hidden="true" weight="light" />
             <div>
               <h3>{title}</h3>
@@ -87,7 +67,9 @@ export function CryptoSteps() {
           </article>
         ))}
       </div>
-      <p className="crypto-section__disclaimer">Demo checkout — no funds will be transferred.</p>
+      <p className="crypto-section__disclaimer">
+        No card details collected on this site. Submitting a reservation holds on-hand inventory while we finalize insured delivery and payment with you personally.
+      </p>
     </section>
   );
 }

@@ -1,17 +1,12 @@
 # Prototype Instructions
 
-## Durable Future Atelier decisions
+## Durable tenpast Watch Boutique Decisions (Updated 2026-12-11)
 
-- `../design-references/future-atelier-approved.png` is the visual source of truth. Preserve its cinematic watch hero, graphite/pearl editorial rhythm, oxblood newsletter band, disciplined antique-gold accents, and long-form pacing.
-- The experience hierarchy is: first impression “private fashion house,” second “trustworthy commerce,” third “crypto capable.” Crypto language must support the luxury story rather than lead it.
-- Use Cormorant Garamond for editorial display typography and Manrope for precise interface copy. Keep product silhouettes complete at every breakpoint and never crop catalogue photography to manufacture drama.
-- The first prototype is the exact approved ten-product edit, with SKU 6161 as the hero and the full homepage → product → bag → simulated checkout journey functional.
-- Account, wishlist, payment, and order creation remain transparent prototype states. Never imply a connected wallet, transferred funds, or a live order.
-
-Run the local server yourself and open the preview in the browser available to this environment. Do not give the user server-start instructions when you can run it.
-
-Before making substantial visual changes, use the Product Design plugin's `get-context` skill when the visual source is unclear or no longer matches the current goal. When the user gives durable prototype-specific design feedback, preferences, or decisions, record them in `AGENTS.md`.
-
-When implementing from a selected generated mock, treat that image as the source of truth for layout, component anatomy, density, spacing, color, typography, visible content, and hierarchy.
-
-Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact so the same local prototype can be handed to Sites. Before a Sites handoff, run `npm run build` and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.
+- **Watches-only direct-to-buyer scope:** This storefront sells the owner's physically held, authentic **FERI** and **POSH** watch inventory directly to buyers at exact live DesignerMall USD catalogue prices (zero product markup). Shoes, multi-department copy, and reseller commission language are retired.
+- **Wave 1 Flagship Edit:** 49 unique active watch SKUs (`23` FERI + `26` POSH) grouped into **13 model silhouettes** with live colourway/finish swatches and Watch ↔ Bracelet-Set switching on Isabel & Adina. The remaining 22 active watches are tracked in `src/data/wave2-backlog.json` for Drop 02.
+- **Visual identity (`tenpast`):** Brand name is strictly lowercase **`tenpast`** (referencing the 10:10 horological standard; full brand docs in `docs/brand/TENPAST_BRAND_BOOK.md` and `docs/brand/BRAND_TOKENS.json`; Nano Banana masters in `docs/brand/assets/` and `public/brand/`). Preserve the obsidian/graphite (`#090a0a`–`#171918`), warm pearl (`#f4f0e9`), disciplined antique-gold (`#b39562` / `#d0ad6b`), and oxblood contact band with **Cormorant Garamond** editorial display typography and **Manrope** UI copy. Reservation reference prefix is `TP-`.
+- **Antigravity product-ad discipline:** Approved Antigravity dark-stone editorial ads live under `../product-images/approved/watch-ads/` (1 wide 16:9 Conquest hero + 10 square flagship ads). Never alter watch dials, hands, stones, or `FERI`/paired-`P` marks; never modify originals in `../product-images/watch-photos/`; always distinguish `Styled Campaign Ad` from `Unedited Macro` originals on product pages; exclude all `myopulence.com` spec sheets.
+- **Buyer superpowers:** Maintain the interactive **True-to-Wrist Fit Visualizer** (calibrated mm slider + 40/44 mm reference overlays + honest *"Confirmed on request"* fallback where case depth/ATM is unpublished), **1:1 Side-by-Side Scale Comparer**, and **Guided Watch Matcher**.
+- **Dynamic D1 Inventory & Offline-First Commerce:** `inventory` table in D1 (seeded from `src/data/inventory.json`, editable live in `/atelier` via `PATCH /api/admin/inventory/:sku`) is authoritative. Submitting a reservation in `POST /api/orders` atomically holds/decrements stock (`CHECK(stock >= 0)`); cancelling or refunding restores stock once (`stock_held: 1 -> 0`). Never poll `api.designermall.io` at runtime in the Worker; use CLI `npm run refresh:catalogue` for intentional USD price-parity audits.
+- **Order contact:** Direct reservations notify `alinojoumi8@gmail.com` via Formspree outbox (configurable in `/atelier`). Never claim local mock/SQLite QA proves live inbox delivery.
+- **Sites handoff compatibility:** Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact. Before handoff, run `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:commerce`, `npm run build`, and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.

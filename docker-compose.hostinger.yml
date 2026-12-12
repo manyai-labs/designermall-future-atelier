@@ -1,0 +1,30 @@
+services:
+  tenpast-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tenpast-app
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - .env
+    environment:
+      PORT: "4174"
+      HOST: "0.0.0.0"
+      DATA_DIR: "/data"
+      PUBLIC_URL: "https://tenpast.shop"
+      ADMIN_USER_ID: "tenpast-owner"
+    volumes:
+      - tenpast_data:/data
+    networks:
+      - default
+      - crux_egress
+
+volumes:
+  tenpast_data:
+
+networks:
+  crux_egress:
+    external: true
+    name: crux_crux_egress
