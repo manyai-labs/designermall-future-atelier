@@ -1,5 +1,6 @@
 import { getProduct } from "../catalogue/catalogue";
 export const CART_STORAGE_KEY = "tenpast.bag.v1";
+export const LEGACY_CART_STORAGE_KEY = "future-atelier.bag.v2";
 export const initialCartState = Object.freeze({ items: [] });
 export const lineKey = (sku, size = "") => JSON.stringify([String(sku), String(size)]);
 export function availableQuantity(product, size = "") {

@@ -13,7 +13,7 @@ export function validateRequest(values) {
 export function buildOrderRequest(lines, values, capturedAt) {
   const subtotal = lines.reduce((sum, line) => sum + line.product.usdCents * line.quantity, 0);
   return [
-    "TENPAST — WATCH RESERVATION REQUEST",
+    "tenpast — Watch Reservation Request",
     "",
     "Please confirm insured delivery, applicable taxes, payment instructions, and return terms before I proceed.",
     "",

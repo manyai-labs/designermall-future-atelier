@@ -1,12 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 const STORAGE_KEY = "tenpast.compare.v1";
+const LEGACY_STORAGE_KEY = "future-atelier.compare.v1";
 const MAX_COMPARE = 3;
 
 function loadStored() {
   if (typeof window === "undefined") return [];
   try {
-    const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]");
+    const current = window.localStorage.getItem(STORAGE_KEY);
+    const raw = current !== null ? current : window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (current === null && raw !== null) {
+      window.localStorage.setItem(STORAGE_KEY, raw);
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+    }
+    const parsed = JSON.parse(raw || "[]");
     return Array.isArray(parsed) ? parsed.filter((s) => typeof s === "string").slice(0, MAX_COMPARE) : [];
   } catch {
     return [];

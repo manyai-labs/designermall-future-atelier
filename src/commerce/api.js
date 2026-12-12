@@ -14,14 +14,28 @@ export async function api(path, options = {}) {
   return data;
 }
 const KEY = "tenpast.request-attempt.v1";
+const LEGACY_KEY = "future-atelier.request-attempt.v1";
 export async function requestKey(payload) {
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(payload))))).map(b => b.toString(16).padStart(2,"0")).join("");
   try {
-    const previous = JSON.parse(sessionStorage.getItem(KEY));
-    if (previous?.hash === hash && typeof previous.key === "string") return previous.key;
+    const raw = sessionStorage.getItem(KEY) ?? sessionStorage.getItem(LEGACY_KEY);
+    const previous = raw ? JSON.parse(raw) : null;
+    if (previous?.hash === hash && typeof previous.key === "string") {
+      sessionStorage.setItem(KEY, JSON.stringify(previous));
+      sessionStorage.removeItem(LEGACY_KEY);
+      return previous.key;
+    }
   } catch { /* Optional storage. */ }
   const key = crypto.randomUUID();
-  try { sessionStorage.setItem(KEY, JSON.stringify({hash,key})); } catch { /* The page can still submit. */ }
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify({hash,key}));
+    sessionStorage.removeItem(LEGACY_KEY);
+  } catch { /* The page can still submit. */ }
   return key;
 }
-export function clearRequestKey() { try { sessionStorage.removeItem(KEY); } catch { /* Optional storage. */ } }
+export function clearRequestKey() {
+  try {
+    sessionStorage.removeItem(KEY);
+    sessionStorage.removeItem(LEGACY_KEY);
+  } catch { /* Optional storage. */ }
+}

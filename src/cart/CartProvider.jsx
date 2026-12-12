@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react";
-import { CART_STORAGE_KEY, cartReducer, getCartCount, getCartLines, getCartTotals, initialCartState, availableQuantity } from "./cart";
+import { CART_STORAGE_KEY, LEGACY_CART_STORAGE_KEY, cartReducer, getCartCount, getCartLines, getCartTotals, initialCartState, availableQuantity } from "./cart";
 import { useCatalogue } from "../catalogue/LiveCatalogue";
 const CartContext = createContext(null);
 export function CartProvider({ children }) {
@@ -11,7 +11,12 @@ export function CartProvider({ children }) {
   useEffect(() => {
     // Restore after the server-rendered first frame; do not overwrite saved bags during hydration.
     queueMicrotask(() => {
-      try { dispatch({type: "restore", value: JSON.parse(localStorage.getItem(CART_STORAGE_KEY))}); } catch { /* Storage is optional. */ }
+      try {
+        const stored = localStorage.getItem(CART_STORAGE_KEY);
+        const raw = stored !== null ? stored : localStorage.getItem(LEGACY_CART_STORAGE_KEY);
+        if (raw) dispatch({ type: "restore", value: JSON.parse(raw) });
+        if (stored === null && raw !== null) localStorage.removeItem(LEGACY_CART_STORAGE_KEY);
+      } catch { /* Storage is optional. */ }
       setHydrated(true);
     });
   }, []);

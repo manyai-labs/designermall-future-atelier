@@ -130,7 +130,7 @@ export function CheckoutPage() {
             className="button button--outline"
             onClick={() =>
               download(
-                "TENPAST — WATCH RESERVATION RECEIPT\n" +
+                "tenpast — Watch Reservation Receipt\n" +
                   receipt.reference +
                   "\nReceived: " +
                   receipt.receivedAt +
