@@ -1,28 +1,181 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, Ruler, Scales } from "@phosphor-icons/react";
 import { formatUsd } from "../catalogue/catalogue";
+import { useCatalogue } from "../catalogue/LiveCatalogue";
 import { ProductStage } from "../components/ProductElements";
 import { UnavailablePage } from "./UnavailablePage";
+
 export const stories = [
-  {slug:"choosing-your-watch",title:"A watch that feels like you.",subtitle:"Case, movement, strap: three details worth considering before choosing a timepiece.",sku:"6161"},
-  {slug:"choosing-your-fit",title:"The right pair. The right fit.",subtitle:"A considered checklist for choosing shoes online, without guessing your size.",sku:"6411"},
+  {
+    slug: "choosing-your-watch",
+    title: "Choosing a watch that fits your wrist and life.",
+    subtitle: "Comparing all 13 silhouettes from petite 32 mm jewelry cases to the 55 mm Conquest Automatic.",
+    sku: "6161",
+  },
+  {
+    slug: "wrist-sizing-and-care",
+    title: "Wrist proportions, water ratings & everyday care.",
+    subtitle: "What 3 ATM vs. 10 ATM actually means in real life, how case shape alters wear, and how to inspect before buying.",
+    sku: "6150",
+  },
 ];
-import { useCatalogue } from "../catalogue/LiveCatalogue";
+
 export function JournalPage() {
-  const {getProduct,products} = useCatalogue();
-  const {slug}=useParams(), story=stories.find((s)=>s.slug===slug);
-  if(slug&&!story) return <UnavailablePage title="We couldn’t find that journal entry." />;
-  if(!slug) return <main id="main-content" tabIndex="-1"><header className="page-hero"><p className="eyebrow eyebrow--gold">Notes from the atelier</p><h1>A closer<br /><em>look.</em></h1><p>Original buying notes to help you compare the edit. Based on supplier specifications, not hands-on product testing.</p></header><section className="journal-index guide-grid">{stories.map((s)=><Link key={s.slug} className="guide-card" to={"/journal/"+s.slug}><ProductStage product={getProduct(s.sku)} /><div><p className="eyebrow">Buying notes · 3 min read</p><h2>{s.title}</h2><p>{s.subtitle}</p><span className="text-link">Read the guide <ArrowRight aria-hidden="true" /></span></div></Link>)}</section></main>;
-  return <main id="main-content" className="article-page" tabIndex="-1"><header><Link className="text-link" to="/journal"><ArrowLeft aria-hidden="true" /> The journal</Link><p className="eyebrow eyebrow--gold">Buying notes · Edit No. 01</p><h1>{story.title}</h1><p>{story.subtitle}</p></header><div className="article-lead"><ProductStage product={getProduct(story.sku)} priority /><div><p className="eyebrow">{slug==="choosing-your-watch"?"Find your proportions":"Start with what fits"}</p><h2>{slug==="choosing-your-watch"?"Presence is a personal choice.":"The number is only the beginning."}</h2><p>{slug==="choosing-your-watch"?"Our five watches range from a 35 mm dress-watch case to the substantial 55 mm Conquest. Before choosing, compare the listed dimensions with a watch you already enjoy wearing. A photograph alone cannot tell you how a case will sit on your wrist.":"A favourite pair is a useful starting point: note its brand, size, fit and any places where you need more room. Share those details with us. Sizes vary by maker and shape, so we don’t turn supplier numbers into a universal conversion chart."}</p></div></div>
-    <article className="article-body">{slug==="choosing-your-watch" ? <>
-      <h2>Compare the edit at a glance.</h2><p>These are supplier-listed specifications. Case measurements are not presented identically for every watch: the Helios includes the crown, while the Conquest lists width, height and depth.</p>
-      <div className="comparison-wrap" tabIndex="0" role="region" aria-label="Watch comparison, scroll horizontally if needed"><table><caption>The five-watch edit · prices in USD</caption><thead><tr><th scope="col">Watch</th><th scope="col">Movement</th><th scope="col">Case</th><th scope="col">Listed price</th></tr></thead><tbody>{products.filter((p)=>p.departmentSlug==="watches").map((p)=><tr key={p.sku}><th scope="row"><Link to={"/product/"+p.sku}>{p.name}</Link></th><td>{p.specs.Movement}</td><td>{p.specs.Case}</td><td>{formatUsd(p.usdCents)}</td></tr>)}</tbody></table></div>
-      <h2>Choose the detail you’ll notice every day.</h2><p>For a dramatic silhouette, compare the Conquest’s open-heart dial and ceramic bracelet with the rectangular Helios and its red dial. For a smaller profile, look at the 35 mm Emilia, 36 mm Adina or 38 mm Emery.</p><p>The Emilia’s navy leather strap introduces colour without a full metal bracelet. The Adina uses chain links and mother of pearl; the Emery gives you a gold-tone bracelet with a brighter bezel. These are styling suggestions, not claims that one movement or material is better than another.</p>
-      <h2>Ask the practical questions.</h2><ul><li>Will the listed bracelet length fit, and can the bracelet be adjusted?</li><li>What warranty applies, and how would service be arranged?</li><li>What does the manufacturer recommend for water exposure and care? A water-resistance number alone is not an invitation to swim or shower with a watch.</li></ul><Link className="button button--gold" to="/shop/watches">Explore the five watches</Link>
-    </> : <>
-      <h2>Choose the silhouette first.</h2><p>The Avery is a men’s monogram loafer; the black Chelsea is a men’s ankle boot. The Emma espadrille, Flash sneaker and Swan heel are listed as women’s styles. Compare the shape with pairs you already find comfortable, not just the size printed inside them.</p>
-      <h2>A note on the Swan heel.</h2><p>The supplier specifically says the Swan Stiletto fits small and recommends sizing up. Its heel is listed at 9.53 cm (3¾ inches). Treat that as a reason to discuss the fit before payment, not a guarantee that one size up works for everyone.</p>
-      <h2>Your pre-order fit checklist.</h2><ol><li>Note the sizing system on your usual shoes: US, UK or EU. The supplier’s numeric labels do not establish the system on their own.</li><li>Tell us your usual size, brand and whether your feet are narrow, average or wide.</li><li>If you have foot-length measurements, tell us how you measured them. We’ll ask for the relevant supplier guidance instead of guessing a conversion.</li><li>Confirm the exact size available, delivery details and return terms in writing before payment.</li></ol>
-      <h2>Look beyond the first photograph.</h2><p>Browse the original gallery views for the toe shape, heel, sole and finishing. Studio retouches improve presentation, but the original photographs and supplier specifications remain the reference for product details. Screen colour and lighting can still affect what you see.</p><Link className="button button--gold" to="/shop/shoes">Explore the five pairs</Link>
-    </>}<p className="article-source">These notes are a comparison of DesignerMall’s supplied product descriptions and photographs, not a hands-on review. For stock, fit, warranty and delivery questions, <Link to="/client-care#contact">contact the atelier</Link>.</p></article></main>;
+  const { getProduct, silhouettes } = useCatalogue();
+  const { slug } = useParams();
+  const story = stories.find((s) => s.slug === slug);
+  if (slug && !story) return <UnavailablePage title="We couldn’t find that journal entry." />;
+
+  if (!slug) {
+    return (
+      <main id="main-content" tabIndex="-1">
+        <header className="page-hero">
+          <p className="eyebrow eyebrow--gold">Notes from the atelier</p>
+          <h1>
+            Clear horology
+            <br />
+            <em>buying notes.</em>
+          </h1>
+          <p>Plain-English sizing, water-resistance, and silhouette guides built around the exact 49 watches in our vault.</p>
+        </header>
+        <section className="journal-index guide-grid">
+          {stories.map((s) => (
+            <Link key={s.slug} className="guide-card" to={"/journal/" + s.slug}>
+              <ProductStage product={getProduct(s.sku)} />
+              <div>
+                <p className="eyebrow">Horology guide · 3 min read</p>
+                <h2>{s.title}</h2>
+                <p>{s.subtitle}</p>
+                <span className="text-link">
+                  Read the guide <ArrowRight aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <main id="main-content" className="article-page" tabIndex="-1">
+      <header>
+        <Link className="text-link" to="/journal">
+          <ArrowLeft aria-hidden="true" /> The journal
+        </Link>
+        <p className="eyebrow eyebrow--gold">Horology notes · Wave 01</p>
+        <h1>{story.title}</h1>
+        <p>{story.subtitle}</p>
+      </header>
+
+      <div className="article-lead">
+        <ProductStage product={getProduct(story.sku)} priority />
+        <div>
+          <p className="eyebrow">{slug === "choosing-your-watch" ? "Find your proportions" : "Specs in plain English"}</p>
+          <h2>{slug === "choosing-your-watch" ? "A photograph alone hides scale." : "Know what every rating means."}</h2>
+          <p>
+            {slug === "choosing-your-watch"
+              ? "Our collection spans from the delicate 32 mm POSH Quinn to the sculptural 55 mm × 14 mm FERI Conquest Automatic. That is a 72% jump in diameter—invisible on an ordinary watch grid until you put them side-by-side."
+              : "Most watch sites drop jargon like '3 ATM' or '10 ATM' without telling you whether you can wear the piece in the shower, pool, or rain. Here is what matters before you choose."}
+          </p>
+        </div>
+      </div>
+
+      <article className="article-body">
+        {slug === "choosing-your-watch" ? (
+          <>
+            <h2>Compare all 13 silhouettes at a glance.</h2>
+            <p>
+              Every row below links directly to its lead reference where you can switch colourways, toggle styled ads vs.
+              unedited macro photos, and test the watch on your own wrist circumference.
+            </p>
+            <div className="comparison-wrap" tabIndex="0" role="region" aria-label="13 watch silhouettes table">
+              <table>
+                <caption>Wave 01 — 13 Silhouettes (49 references) · USD</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Silhouette</th>
+                    <th scope="col">Brand</th>
+                    <th scope="col">Case</th>
+                    <th scope="col">Movement</th>
+                    <th scope="col">Price (USD)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {silhouettes.map((sil) => {
+                    const lead = getProduct(sil.heroSku);
+                    return (
+                      <tr key={sil.slug}>
+                        <th scope="row">
+                          <Link to={"/product/" + lead.sku}>{sil.name}</Link>
+                        </th>
+                        <td>{sil.brand}</td>
+                        <td>{lead.specs.caseDisplay}</td>
+                        <td>{lead.specs.movement}</td>
+                        <td>
+                          {sil.minUsdCents === sil.maxUsdCents
+                            ? formatUsd(sil.minUsdCents)
+                            : `${formatUsd(sil.minUsdCents)} – ${formatUsd(sil.maxUsdCents)}`}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <h2>Use our interactive sizing tools before reserving.</h2>
+            <p>
+              If you already own a 40 mm dress watch or 44 mm smartwatch, toggle our dashed benchmark ring inside the
+              True-to-Wrist Visualizer on any watch page, or line up three references at 1:1 scale in the Comparer.
+            </p>
+            <div className="curated__duo-actions">
+              <Link className="button button--gold" to="/compare">
+                <Scales aria-hidden="true" /> Open 1:1 Scale Comparer
+              </Link>
+              <Link className="button button--outline" to="/matcher">
+                <Ruler aria-hidden="true" /> Take the Watch Matcher
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <h2>Water resistance translated into everyday life.</h2>
+            <ul>
+              <li>
+                <strong>10 ATM (100 meters) — FERI Collector line:</strong> Built for handwashing, rain, showering, and
+                recreational swimming (always ensure the crown is pushed/secured fully and rinse after saltwater).
+              </li>
+              <li>
+                <strong>3 ATM (30 meters) — POSH Signature line:</strong> Splash and rain resistant for everyday dress
+                wear—remove before showering, bathing, or swimming.
+              </li>
+              <li>
+                <strong>Leather straps:</strong> Even on 10 ATM leather-strap pieces like Helios and Perces, keeping
+                genuine leather out of water preserves stitching and grain far longer.
+              </li>
+            </ul>
+            <h2>How case shape changes perceived size.</h2>
+            <p>
+              A rectangular or tonneau case (such as the 48 mm Mika or 49 × 57 mm Helios) wears taller along the forearm
+              than a round case of the same width, while a dark dial (like the Black &amp; Gunmetal Conquest) reads
+              visually more compact than a bright white mother-of-pearl dial.
+            </p>
+            <h2>Inspecting before paying on $2,000+ watches.</h2>
+            <p>
+              Because every watch is physically held in our inventory, you never have to gamble on stock renders. Ask us
+              for a quick real-time box photo or wrist video of any FERI piece before completing payment.
+            </p>
+            <Link className="button button--gold" to="/shop">
+              Explore all 49 watches
+            </Link>
+          </>
+        )}
+        <p className="article-source">
+          Specifications reflect verified catalogue records. Where thickness or water rating is not published by the
+          manufacturer, we state “Confirmed on request” rather than guessing.{" "}
+          <Link to="/client-care#contact">Contact the atelier</Link>.
+        </p>
+      </article>
+    </main>
+  );
 }

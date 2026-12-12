@@ -1,18 +1,139 @@
 import { Link } from "react-router-dom";
-import { EnvelopeSimple, ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight, EnvelopeSimple } from "@phosphor-icons/react";
 import store from "../data/store.json";
 import { formatSnapshotDate } from "../catalogue/catalogue";
 import { useCatalogue } from "../catalogue/LiveCatalogue";
+
 export function ClientCarePage() {
-  const {capturedAt} = useCatalogue();
-  return <main id="main-content" className="care-page" tabIndex="-1"><header className="page-hero"><p className="eyebrow eyebrow--gold">A human conversation</p><h1>Consider it<br /><em>personal.</em></h1><p>Clear information, considered choices, and one point of contact from the first question.</p></header><div className="care-layout">
-    <nav className="care-nav" aria-label="Client care topics">{[["about","Our story"],["ordering","How to order"],["pricing","Pricing & stock"],["delivery","Delivery & returns"],["terms","Request terms"],["privacy","Privacy"],["contact","Contact"]].map(([id,label])=><a href={"#"+id} key={id}>{label}</a>)}</nav>
-    <div className="care-content"><section id="about"><p className="eyebrow">01 / The atelier</p><h2>Less noise. More character.</h2><p>Future Atelier is an independent, approved DesignerMall reseller. Our first edit brings together five watches and five pairs of shoes from the FERI and POSH collections.</p><p>We help you compare the details and choose with intention. You deal directly with Future Atelier for your order request. We are not DesignerMall’s official website and do not operate its checkout.</p><p>Product specifications and original photographs come from the supplier catalogue. Selected studio images have been retouched for presentation; original detail views remain available in the product galleries.</p></section>
-    <section id="ordering"><p className="eyebrow">02 / How to order</p><h2>A request, then a conversation.</h2><ol><li>Choose a product and, for shoes, your supplier-listed size. Add it to your bag.</li><li>Review your selection and enter your contact details and delivery area.</li><li>Submit your request on this website. A receipt number confirms it was saved; we receive an automatic email notification.</li><li>We confirm stock, fit questions, delivery options, applicable charges, payment instructions and final return terms. Decide whether to proceed only after you have that information.</li></ol><p>No payment is collected here, no stock is reserved by the bag, and no order is accepted automatically.</p><Link className="text-link" to="/shop">Explore the edit <ArrowRight aria-hidden="true" /></Link></section>
-    <section id="pricing"><p className="eyebrow">03 / Pricing & availability</p><h2>Know what you’re looking at.</h2><p>Displayed product prices are in US dollars and match DesignerMall’s catalogue prices at our latest check on {formatSnapshotDate(capturedAt)}, with no added product markup. Prices and size availability refresh automatically while the site is in use, and are checked again when you submit. If the supplier cannot be reached, we keep the last catalogue visible and ask you to retry your request.</p><p>Shipping, taxes, duties and any payment-related charges are not included in the item subtotal. Your final quote sets out the applicable costs before payment. We do not collect payment in EXIT or any other currency through this website.</p><p>Availability and size quantities are supplier snapshots, not stock held or reserved by Future Atelier. A request lets us check the current position before accepting an order.</p></section>
-    <section id="delivery"><p className="eyebrow">04 / Before it leaves</p><h2>Delivery, fit & returns.</h2><p>Tell us your country and city so we can confirm whether delivery is available, its cost and the expected timing. We do not promise a delivery date before checking your order.</p><p>Ask us about sizing before payment. Supplier size labels are shown as supplied; we will confirm the sizing system rather than assume a US, UK or EU conversion.</p><p>Return eligibility, the return address, deadline, return-shipping costs, any exclusions and the refund process will be provided in writing with your final order terms. Do not send goods back without arranging the return first. DesignerMall’s own customer policy is not automatically a separate Future Atelier guarantee.</p><p>Manufacturer warranty information in product notes comes from the supplier. Ask us to confirm the applicable coverage for your piece before purchase.</p></section>
-    <section id="terms"><p className="eyebrow">05 / Request terms</p><h2>No surprises at the last step.</h2><p>The website saves an enquiry for your selected products; it does not complete a purchase. Neither adding to the bag nor submitting a request creates an accepted order, a payment obligation or a reservation.</p><p>Descriptions, images, listed sizes and prices may need correction or confirmation. We will provide the final product, availability, price, delivery, payment and return details before asking you to proceed.</p><p>Please do not send card details, wallet recovery phrases, passwords or identity documents in an order request.</p></section>
-    <section id="privacy"><p className="eyebrow">06 / Your information</p><h2>Only what the conversation needs.</h2><p>The bag stores product IDs, sizes and quantities in this browser’s local storage. Use “Clear bag” to remove them. Your contact details and request notes are not saved with the bag. A temporary browser request identifier helps prevent duplicate submissions.</p><p>This site does not run advertising trackers, analytics, customer accounts or a newsletter list. Its hosting provider may process routine request logs to serve the site. Product images and fonts are served with the website.</p><p>When you submit, your contact details, delivery area, selected items and notes are saved in our hosted order database and sent through Formspree to our business inbox. Only the store owner can access the management page. We use this information to respond and fulfil an order you choose to place, not for marketing. Hosting and email providers process this information to provide their services; limited anti-abuse request identifiers are also stored. A downloaded receipt stays wherever you save it. Contact us below to request access, correction or deletion of information you have sent.</p></section>
-    <section id="contact" className="care-contact"><p className="eyebrow">07 / Let’s talk</p><h2>What can we help you find?</h2><p>Include the product name or SKU, your size if relevant, and your delivery country. We can take it from there.</p><a className="button button--gold" href={"mailto:"+store.email+"?subject=Future%20Atelier%20enquiry"}><EnvelopeSimple aria-hidden="true" /> Email the atelier</a><a className="care-email" href={"mailto:"+store.email}>{store.email}</a></section></div>
-  </div></main>;
+  const { capturedAt } = useCatalogue();
+  return (
+    <main id="main-content" className="care-page" tabIndex="-1">
+      <header className="page-hero">
+        <p className="eyebrow eyebrow--gold">Private watch boutique · Direct from owner</p>
+        <h1>
+          Consider it
+          <br />
+          <em>personal.</em>
+        </h1>
+        <p>Authentic in-hand timepieces, transparent pricing, real millimeter sizing, and direct human confirmation.</p>
+      </header>
+      <div className="care-layout">
+        <nav className="care-nav" aria-label="Client care topics">
+          {[
+            ["about", "Authenticity & stock"],
+            ["ordering", "How reservation works"],
+            ["pricing", "Pricing & transparency"],
+            ["delivery", "Delivery, video & returns"],
+            ["terms", "Reservation terms"],
+            ["privacy", "Privacy"],
+            ["contact", "Contact"],
+          ].map(([id, label]) => (
+            <a href={"#" + id} key={id}>
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="care-content">
+          <section id="about">
+            <p className="eyebrow">01 / Authenticity &amp; Inventory</p>
+            <h2>Physically held. Never dropshipped.</h2>
+            <p>
+              Future Atelier is an independent private watch boutique selling authentic, brand-new FERI and POSH
+              timepieces purchased from DesignerMall/Opulence and held directly in our own inventory. We are not
+              DesignerMall’s official website and operate our own independent direct sales desk.
+            </p>
+            <p>
+              Ten flagship silhouettes feature styled dark-stone editorial ads generated from our real watch photographs.
+              Every product page clearly distinguishes styled campaign imagery from unedited original studio views so you
+              always have factual macro truth one tap away.
+            </p>
+          </section>
+
+          <section id="ordering">
+            <p className="eyebrow">02 / How reservation works</p>
+            <h2>Hold first. Inspect &amp; confirm together.</h2>
+            <ol>
+              <li>Use our True-to-Wrist Visualizer, 1:1 Comparer, or Watch Matcher to find the right reference and add it to your bag.</li>
+              <li>Enter your contact details and delivery area—no account creation or payment card required.</li>
+              <li>
+                Submit your reservation. Our inventory system atomically holds that on-hand piece so nobody else can
+                claim it while we finalize your order, and issues an immediate reservation receipt number.
+              </li>
+              <li>
+                We follow up directly by email with insured shipping options, any requested box/wrist macro video, final
+                total, payment instructions, and written return terms. You pay only once everything is confirmed.
+              </li>
+            </ol>
+            <Link className="text-link" to="/shop">
+              Explore all 49 watches <ArrowRight aria-hidden="true" />
+            </Link>
+          </section>
+
+          <section id="pricing">
+            <p className="eyebrow">03 / Pricing &amp; transparency</p>
+            <h2>Exact catalogue USD prices. Zero markup.</h2>
+            <p>
+              Every watch is priced in US dollars matching DesignerMall’s live USD catalogue price verified on{" "}
+              {formatSnapshotDate(capturedAt)}, with zero added product markup and no cryptocurrency (`EXIT`) conversion
+              friction.
+            </p>
+            <p>
+              Insured shipping, applicable taxes, and any international customs duties are quoted transparently in your
+              final confirmation email before you pay.
+            </p>
+          </section>
+
+          <section id="delivery">
+            <p className="eyebrow">04 / Before it ships</p>
+            <h2>Insured delivery, live inspection &amp; returns.</h2>
+            <p>
+              Share your country and city when reserving so we can quote insured courier delivery and transit timing. For
+              collector FERI pieces ($2,000+), you are welcome to request a quick live photo or wrist video of the exact
+              boxed timepiece before payment.
+            </p>
+            <p>
+              Exact return eligibility, return window, return address, and refund process are provided in writing with
+              your final order confirmation before payment. Please do not ship items back without prior arrangement.
+              Manufacturer warranty terms noted on individual listings (such as FERI’s 3-year limited manufacturer
+              warranty) follow manufacturer documentation.
+            </p>
+          </section>
+
+          <section id="terms">
+            <p className="eyebrow">05 / Reservation terms</p>
+            <h2>Clear holds, zero surprise charges.</h2>
+            <p>
+              Submitting a reservation holds on-hand stock temporarily while we contact you to confirm shipping, final
+              total, and payment. No card or payment obligation is created on this site. Unconfirmed reservations may be
+              cancelled and released back into available inventory if we cannot reach you.
+            </p>
+            <p>Never send payment card numbers, banking passwords, or identity documents inside the reservation notes field.</p>
+          </section>
+
+          <section id="privacy">
+            <p className="eyebrow">06 / Your information</p>
+            <h2>Zero trackers. Strictly order-handling data.</h2>
+            <p>
+              Your bag and comparison tray live locally in this browser—no accounts, ad trackers, or newsletter spam.
+              When you submit a reservation, your contact and delivery details are stored in our private order database
+              and forwarded via Formspree to our owner inbox strictly to confirm and fulfil your watch order.
+            </p>
+          </section>
+
+          <section id="contact" className="care-contact">
+            <p className="eyebrow">07 / Let’s talk</p>
+            <h2>Ask about any reference or wrist fit.</h2>
+            <p>Send us the SKU, your wrist measurement, or ask for a live photo of any watch in the vault.</p>
+            <a className="button button--gold" href={"mailto:" + store.email + "?subject=Future%20Atelier%20watch%20enquiry"}>
+              <EnvelopeSimple aria-hidden="true" /> Email the atelier
+            </a>
+            <a className="care-email" href={"mailto:" + store.email}>
+              {store.email}
+            </a>
+          </section>
+        </div>
+      </div>
+    </main>
+  );
 }

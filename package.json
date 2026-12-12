@@ -7,8 +7,10 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs && node scripts/prepare-sites-build.mjs && node scripts/build-commerce.mjs && node scripts/prune-site-assets.mjs",
     "refresh:catalogue": "node scripts/refresh-catalogue.mjs",
+    "build:catalogue": "node scripts/build-watch-catalogue.mjs",
     "prepare:media": "node scripts/prepare-media.mjs",
     "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.check.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:browser": "node scripts/browser-qa.mjs",
@@ -45,6 +47,7 @@
     "globals": "^17.11.0",
     "jsdom": "^30.0.1",
     "sharp": "^0.35.4",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.11"
   }
 }

@@ -1,3 +1,34 @@
+# Watches-only direct boutique update — 2026-12-11
+
+Supersedes the earlier watch-and-shoe reseller edition below (retained for history). Future Atelier is now a **watches-only** direct-to-buyer storefront carrying **49 Wave 1 in-hand FERI & POSH references** grouped into **13 architectural silhouettes** (with 22 additional watches cleanly staged in `src/data/wave2-backlog.json`).
+
+## Milestone 1 — Antigravity Watch Product-Ad Studio (11/11 verified)
+- Generated **11 dark-stone editorial ads** via Antigravity (`image-generator` / Nano Banana) directly from untouched original photographs: 1 wide 16:9 hero (`6161` Conquest Automatic) plus 10 flagship 1:1 campaign ads (`6161`, `6158`, `6147`, `6150`, `6155`, `6143`, `7410`, `7918`, `7126`, `7129`).
+- Every generated ad was visually inspected side-by-side against its untouched source photograph on contact sheets ([hero-6161-review.png](qa/watch-ads/hero-6161-review.png), [contact-sheet-feri.png](qa/watch-ads/contact-sheet-feri.png), [contact-sheet-posh.png](qa/watch-ads/contact-sheet-posh.png)) and documented in [watch-ad-notes.md](docs/watch-ad-notes.md).
+- All 37 promotional `www.myopulence.com` spec sheets are stripped by SHA-256 + `1275×1650` guard during `npm run prepare:media`; source originals in `product-images/watch-photos/` remain untouched.
+
+## Milestone 2 — Verification & Regression Gates (all passed on final production build)
+- `npm run lint`: passed (0 errors, 0 warnings).
+- `npm run typecheck` (`tsc -p tsconfig.check.json`): passed (0 errors).
+- `npm test` (Vitest): **10 files, 38 tests passed** (horology sizing & matcher math, catalogue grouping, cart, metadata, checkout flows, customer drafts, and `axe-core` WCAG 2.1 AA across `/`, `/shop`, `/product/6161`, `/compare`, `/matcher`, `/checkout`).
+- `npm run test:commerce`: **13/13 tests passed** (atomic D1 `inventory` decrement with `CHECK(stock >= 0)`, concurrent 1-of-1 double-order race returning `[201, 409]`, single-restore on `cancelled`/`refunded` guarded by `stock_held`, live `/atelier` inventory `PATCH /api/admin/inventory/:sku`, offline-first zero external `api.designermall.io` calls, security/origin checks, CSV formula escaping, and WebP media delivery).
+- `npm run build`: passed — **62 prerendered watch routes**, **633 referenced WebP assets verified** on disk (162 unused build copies pruned, 33.9 MB saved), `dist/client/index.html`, `dist/server/index.js`, `dist/.openai/hosting.json`, and forward-only D1 migration `drizzle/0002_concerned_swordsman.sql` staged.
+- `npm run test:sites`: **4/4 tests passed**.
+- `npm run test:browser` (Playwright Chromium + WebKit against `http://127.0.0.1:4174`): **passed — 60 routes checked, 25 responsive route/viewport checks across 1440/1024/768/390/320 px, WebKit smoke pass, zero console/page/hydration errors, zero horizontal overflow, zero `axe-core` WCAG 2.1 AA violations**.
+- `npm run test:commerce:browser` (Playwright + real local SQLite): **passed — 7/7 checks, zero errors, `stockRestored: true`** (live reservation holds SKU `6161` `1 → 0`, storefront flips to `Reserved / Out of stock`, `/atelier` live inventory editor updates SKU `6158` `1 → 2 → 1`, quote edit, CSV export, and cancel & archive restores SKU `6161` `0 → 1`).
+
+## Visual Polish Caught & Fixed During QA
+1. Fixed React SSR hydration mismatch (`#418`) in `CompareProvider.jsx` by hydrating saved comparison SKUs after mount instead of during initial render.
+2. Added luminance-aware dark ink contrast on light-dial SVG scale diagrams (`ComparePage.jsx` & `WristFitVisualizer.jsx`) so pearl dials like Adina (`36 mm`) remain legible.
+3. Added `.product-stage--campaign` dark obsidian framing (`#0d0e10`) and `object-fit: contain` so dark campaign ads display full bracelets without pearl sidebars or cropped edges.
+4. Removed duplicate desktop `CLIENT CARE` nav link, added vertical breathing room on `.product-story h2` and `.product-info__demo`, stacked mobile `.guide-card` vertically (`<= 560 px`), and harmonized `.atelier-inventory` with `/atelier`'s light-parchment ledger to clear WCAG 2.1 AA contrast.
+
+## Explicit Non-Claims / Remaining Live Production Gates
+- Local synthetic QA uses local SQLite (`.local-commerce/orders.sqlite`) and deliberately runs with Formspree disconnected (`notificationConfigured: false`). **Local tests do NOT prove live Formspree inbox delivery to `alinojoumi8@gmail.com` or live payment capture.**
+- Live production verification gates remaining before public launch: enter exact real on-hand unit counts per SKU in `/atelier`, connect your Formspree endpoint and verify a real hosted test email lands in `alinojoumi8@gmail.com`, and deploy to Cloudflare Sites.
+
+---
+
 # Direct commerce update — 2026-09-06
 
 The original visual review below is retained as history. Its email-draft and local-only limitations are superseded by this update.

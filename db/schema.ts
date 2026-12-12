@@ -1,4 +1,5 @@
-import { sqliteTable, text, integer, index, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, index, uniqueIndex, check } from "drizzle-orm/sqlite-core";
+import { sql } from "drizzle-orm";
 
 export const orderRequests = sqliteTable("order_requests", {
   id: text("id").primaryKey(),
@@ -10,10 +11,11 @@ export const orderRequests = sqliteTable("order_requests", {
   customerJson: text("customer_json").notNull(),
   linesJson: text("lines_json").notNull(),
   subtotalCents: integer("subtotal_cents").notNull(),
-  commissionBps: integer("commission_bps").notNull().default(3000),
+  commissionBps: integer("commission_bps").notNull().default(0),
   commissionReceivedCents: integer("commission_received_cents"),
   quotedTotalCents: integer("quoted_total_cents"),
   status: text("status").notNull().default("requested"),
+  stockHeld: integer("stock_held").notNull().default(1),
   notes: text("notes").notNull().default(""),
   tracking: text("tracking").notNull().default(""),
   archived: integer("archived").notNull().default(0),
@@ -32,6 +34,14 @@ export const orderRequests = sqliteTable("order_requests", {
   index("orders_created_idx").on(table.createdAt),
   index("orders_status_idx").on(table.archived, table.status),
   index("orders_notification_idx").on(table.notificationStatus, table.notificationNextAttempt),
+]);
+
+export const inventory = sqliteTable("inventory", {
+  sku: text("sku").primaryKey(),
+  stock: integer("stock").notNull().default(1),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [
+  check("inventory_stock_non_negative", sql`${table.stock} >= 0`),
 ]);
 
 export const orderEvents = sqliteTable("order_events", {

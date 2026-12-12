@@ -17,3 +17,4 @@ Thumbs.db
 
 # Synthetic order QA contains test contact data; never publish it.
 qa/commerce/
+qa/all-images-audit/

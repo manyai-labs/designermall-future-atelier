@@ -10,6 +10,7 @@
 .hero__art {filter:none;}
 .hero__shade {background:rgba(5,7,7,.3);width:49%;}
 .product-stage {background:#eeebe5;}
+.product-stage--campaign {background:#0d0e10;}
 .product-stage img {mix-blend-mode:multiply;}
 .price__primary {font-size:1.05rem;letter-spacing:0;line-height:1.5;}
 .price__primary small {font-size:.62rem;font-weight:500;letter-spacing:.04em;}
@@ -206,7 +207,7 @@
   .collection-group__pair{grid-template-columns:1fr}.collection-group .product-card{display:grid;grid-template-columns:1fr 1fr}.collection-group .product-card__body{min-height:230px;padding:20px 14px}.collection-group .product-card__body h3{font-size:1.5rem}.collection-group .product-stage,.collection-group .product-stage img{height:100%;min-height:230px}.collection-group .product-stage img{padding:7px}
   .collection-group .eyebrow{font-size:.56rem}.collection-group .price__primary{font-size:.86rem}.collection-group .round-action{width:36px;height:36px;flex-basis:36px}.collection-group .text-link{font-size:.57rem}
   .edit-duo,.guide-grid{grid-template-columns:1fr}.edit-feature{grid-template-columns:1fr 1fr}.edit-feature>div:first-child{padding:25px 0 25px 25px}.edit-feature .product-stage{height:270px;margin:12px}.edit-feature h2{font-size:2.5rem}
-  .journal-preview{padding:55px 18px}.guide-card{grid-template-columns:1fr 1fr}.guide-card .product-stage,.guide-card .product-stage img{height:100%;min-height:260px}.guide-card>div:last-child{padding:25px 18px}.guide-card h3,.guide-card h2{font-size:1.85rem}.guide-card .text-link{font-size:.57rem}
+  .journal-preview{padding:55px 18px}.guide-card{grid-template-columns:1fr}.guide-card .product-stage,.guide-card .product-stage img{height:240px;min-height:240px}.guide-card>div:last-child{padding:25px 18px}.guide-card h3,.guide-card h2{font-size:1.85rem}.guide-card .text-link{font-size:.57rem}
   .shop-controls{grid-template-columns:1fr;gap:14px}.shop-controls .filter-list{grid-row:auto}.shop-filter-secondary{gap:15px}.sort-control select{flex:1;min-width:0}.sort-control{width:100%}.shop-grid{grid-template-columns:1fr}.shop-grid .product-stage,.shop-grid .product-stage img{height:330px;min-height:330px}
   .product-gallery__main .product-stage,.product-gallery__main .product-stage img{height:390px}.product-gallery__main .product-stage img{padding:18px}.product-info h1{font-size:3rem}.product-info{padding:32px 20px}.product-story{padding:45px 20px}.related-grid{grid-template-columns:1fr}.product-specs{gap:15px}
   .request-panel,.request-summary{padding:24px 18px}.request-panel h2{font-size:2.3rem}.request-tools{display:grid;grid-template-columns:1fr}.request-subtotal{font-size:.78rem;gap:15px}.request-panel .button{font-size:.65rem}

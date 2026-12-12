@@ -1,0 +1,181 @@
+{
+  "totalDeferred": 22,
+  "items": [
+    {
+      "sku": "5278",
+      "brand": "FERI",
+      "name": "Red Line Watch - Black/Silver",
+      "usdCents": 326398,
+      "photoCount": 1,
+      "reason": "Missing case dimensions on live DesignerMall, single-angle source gallery, and motorsport ana-digi styling saved for Drop 02."
+    },
+    {
+      "sku": "5279",
+      "brand": "FERI",
+      "name": "Red Line Watch - White/Silver",
+      "usdCents": 326398,
+      "photoCount": 1,
+      "reason": "Missing case dimensions on live DesignerMall, single-angle source gallery, and motorsport ana-digi styling saved for Drop 02."
+    },
+    {
+      "sku": "5280",
+      "brand": "FERI",
+      "name": "Red Line Watch - Yellow/Black",
+      "usdCents": 326398,
+      "photoCount": 1,
+      "reason": "Missing case dimensions on live DesignerMall, single-angle source gallery, and motorsport ana-digi styling saved for Drop 02."
+    },
+    {
+      "sku": "5281",
+      "brand": "FERI",
+      "name": "Red Line Watch - Grey/Silver",
+      "usdCents": 326398,
+      "photoCount": 1,
+      "reason": "Missing case dimensions on live DesignerMall, single-angle source gallery, and motorsport ana-digi styling saved for Drop 02."
+    },
+    {
+      "sku": "5282",
+      "brand": "FERI",
+      "name": "Red Line Watch - Orange/Black",
+      "usdCents": 326398,
+      "photoCount": 1,
+      "reason": "Missing case dimensions on live DesignerMall, single-angle source gallery, and motorsport ana-digi styling saved for Drop 02."
+    },
+    {
+      "sku": "3159",
+      "brand": "FERI",
+      "name": "Astraus Zirconia Watch",
+      "usdCents": 323375,
+      "photoCount": 3,
+      "reason": "Missing case diameter (only 152 mm band length listed) and movement specification on live DesignerMall."
+    },
+    {
+      "sku": "4593",
+      "brand": "FERI",
+      "name": "Ashton Watch White",
+      "usdCents": 309082,
+      "photoCount": 3,
+      "reason": "Blurry/soft-focus source photograph and missing water-resistance rating; requires fresh macro photo before publishing."
+    },
+    {
+      "sku": "6135",
+      "brand": "FERI",
+      "name": "Theia Watch - Rose Tone with White Strap",
+      "usdCents": 255485,
+      "photoCount": 5,
+      "reason": "Crisp photos and full specs; held for Drop 02 (Sport-Luxe release) to keep Wave 1 focused."
+    },
+    {
+      "sku": "6136",
+      "brand": "FERI",
+      "name": "Theia Watch - Gold Tone with Black Strap",
+      "usdCents": 255485,
+      "photoCount": 5,
+      "reason": "Crisp photos and full specs; held for Drop 02 (Sport-Luxe release) to keep Wave 1 focused."
+    },
+    {
+      "sku": "6137",
+      "brand": "FERI",
+      "name": "Theia Watch - Rose Tone with Brown Strap",
+      "usdCents": 255485,
+      "photoCount": 5,
+      "reason": "Crisp photos and full specs; held for Drop 02 (Sport-Luxe release) to keep Wave 1 focused."
+    },
+    {
+      "sku": "6138",
+      "brand": "FERI",
+      "name": "Theia Watch - Rose Tone with Aqua Strap",
+      "usdCents": 255485,
+      "photoCount": 5,
+      "reason": "Crisp photos and full specs; held for Drop 02 (Sport-Luxe release) to keep Wave 1 focused."
+    },
+    {
+      "sku": "6139",
+      "brand": "FERI",
+      "name": "Theia Watch - Rose Tone with Pink Strap",
+      "usdCents": 255485,
+      "photoCount": 5,
+      "reason": "Crisp photos and full specs; held for Drop 02 (Sport-Luxe release) to keep Wave 1 focused."
+    },
+    {
+      "sku": "6151",
+      "brand": "FERI",
+      "name": "Themis Watch - Rose Tone with White Face and Red Printed Strap",
+      "usdCents": 201064,
+      "photoCount": 5,
+      "reason": "Crisp photos and full specs; leather-strap twin of Aisa held for Drop 02."
+    },
+    {
+      "sku": "6152",
+      "brand": "FERI",
+      "name": "Themis Watch - Gold Tone/White Strap",
+      "usdCents": 201064,
+      "photoCount": 5,
+      "reason": "Crisp photos and full specs; leather-strap twin of Aisa held for Drop 02."
+    },
+    {
+      "sku": "7923",
+      "brand": "POSH",
+      "name": "Isabel Watch - Black/Gold",
+      "usdCents": 61649,
+      "photoCount": 3,
+      "reason": "Live DesignerMall pricing anomaly ($616.49 standalone equals Isabel Set $616.49 vs. $440.35 sibling watches); held pending price confirmation."
+    },
+    {
+      "sku": "7919",
+      "brand": "POSH",
+      "name": "Adina Watch - Navy/Gold",
+      "usdCents": 54798,
+      "photoCount": 3,
+      "reason": "Live DesignerMall pricing anomaly ($547.98 standalone equals Adina Set $548.01 vs. $366.00 sibling watches); held pending price confirmation."
+    },
+    {
+      "sku": "7136",
+      "brand": "POSH",
+      "name": "James Watch - Gold",
+      "usdCents": 32878,
+      "photoCount": 3,
+      "reason": "Missing case mm dimensions on live DesignerMall; pull into Wave 1B once physical measurement is confirmed."
+    },
+    {
+      "sku": "7137",
+      "brand": "POSH",
+      "name": "James Watch - Silver",
+      "usdCents": 32878,
+      "photoCount": 3,
+      "reason": "Missing case mm dimensions on live DesignerMall; pull into Wave 1B once physical measurement is confirmed."
+    },
+    {
+      "sku": "7138",
+      "brand": "POSH",
+      "name": "James Watch - Gunmetal",
+      "usdCents": 32878,
+      "photoCount": 3,
+      "reason": "Missing case mm dimensions on live DesignerMall; pull into Wave 1B once physical measurement is confirmed."
+    },
+    {
+      "sku": "7139",
+      "brand": "POSH",
+      "name": "Mateo Watch - Brown",
+      "usdCents": 30156,
+      "photoCount": 3,
+      "reason": "Missing case mm dimensions on live DesignerMall; pull into Wave 1B once physical measurement is confirmed."
+    },
+    {
+      "sku": "7140",
+      "brand": "POSH",
+      "name": "Mateo Watch - Blue",
+      "usdCents": 30156,
+      "photoCount": 3,
+      "reason": "Missing case mm dimensions on live DesignerMall; pull into Wave 1B once physical measurement is confirmed."
+    },
+    {
+      "sku": "7141",
+      "brand": "POSH",
+      "name": "Mateo Watch - Grey",
+      "usdCents": 30156,
+      "photoCount": 3,
+      "reason": "Missing case mm dimensions on live DesignerMall; pull into Wave 1B once physical measurement is confirmed."
+    }
+  ]
+}
