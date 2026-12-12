@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
-const STORAGE_KEY = "future-atelier.compare.v1";
+const STORAGE_KEY = "tenpast.compare.v1";
 const MAX_COMPARE = 3;
 
 function loadStored() {

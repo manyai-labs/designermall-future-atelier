@@ -4,7 +4,18 @@ import path from "node:path";
 // Only prune disposable build copies in dist/client. Source photographs and approved masters are never changed.
 const root = path.resolve("dist/client");
 const snapshot = JSON.parse(await readFile("src/data/catalogue.snapshot.json", "utf8"));
-const keep = new Set(["/campaign/hero-800.webp", "/campaign/hero-1440.webp", "/campaign/hero-1920.webp"]);
+const keep = new Set([
+  "/campaign/hero-800.webp",
+  "/campaign/hero-1440.webp",
+  "/campaign/hero-1920.webp",
+  "/brand/favicon-64.webp",
+  "/brand/emblem-1010-128.webp",
+  "/brand/emblem-1010-512.webp",
+  "/brand/wordmark-dark.webp",
+  "/brand/wordmark-light.webp",
+  "/brand/packaging-800.webp",
+  "/brand/packaging-1200.webp",
+]);
 
 for (const product of snapshot.products) {
   const urls = new Set([

@@ -50,7 +50,7 @@ export async function notifyOrder(env, id, { force = false, resendAccepted = fal
   const lines = JSON.parse(order.lines_json);
   const money = (cents) => "$" + (cents / 100).toFixed(2) + " USD";
   const message = [
-    "New Future Atelier watch reservation: " + order.reference,
+    "New tenpast watch reservation: " + order.reference,
     "On-hand stock has been held automatically. Confirm shipping, taxes and payment directly with the client.",
     "",
     ...lines.map((line) => `${line.name} | SKU ${line.sku} | Qty ${line.quantity} | ${money(line.unitPriceCents)}`),
@@ -81,7 +81,7 @@ export async function notifyOrder(env, id, { force = false, resendAccepted = fal
       body: JSON.stringify({
         email: customer.email,
         name: customer.name,
-        _subject: "Future Atelier watch reservation " + order.reference,
+        _subject: "tenpast watch reservation " + order.reference,
         message,
       }),
       signal: AbortSignal.timeout(20000),

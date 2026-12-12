@@ -1,4 +1,4 @@
-# Future Atelier — Private Watch Boutique (Direct From In-Hand Inventory)
+# tenpast — Private Watch Vault (Direct From In-Hand Inventory)
 
 A dedicated watches-only luxury storefront built to sell **49 authentic in-hand FERI & POSH timepieces** across **13 distinct silhouettes** at exact live DesignerMall USD catalogue prices (zero product markup).
 
@@ -6,6 +6,7 @@ The buying journey is **Size & Compare → Zero-Account Bag → Direct Reservati
 
 ## What is included
 
+- **Brand Identity System (`docs/brand/`):** Complete `tenpast` Brand Book ([TENPAST_BRAND_BOOK.md](docs/brand/TENPAST_BRAND_BOOK.md)), design tokens ([BRAND_TOKENS.json](docs/brand/BRAND_TOKENS.json)), and Nano Banana master logos/packaging visuals (`docs/brand/assets/` & `public/brand/`), built around the 10:10 horological standard.
 - **Antigravity Product-Ad Studio (11 verified visuals):** 1 widescreen 16:9 Conquest Automatic hero campaign (`6161`) + 10 square dark-stone editorial ads (`6161`, `6158`, `6147`, `6150`, `6155`, `6143`, `7410`, `7918`, `7126`, `7129`), visually audited side-by-side against untouched originals (`qa/watch-ads/`).
 - **Model-first merchandising (13 silhouettes · 49 Wave 1 SKUs):** Live finish/colourway swatch switching directly on collection cards and product pages, plus Watch ↔ Watch & Bracelet Set switching on Isabel & Adina. All 37 generic `myopulence.com` spec sheets and raw wholesale copy are stripped; 22 deferred watches live in `src/data/wave2-backlog.json` for Drop 02.
 - **Watch-buyer superpowers:**

@@ -13,7 +13,7 @@ describe("watches-only direct boutique journey", () => {
           ? new Response(
               JSON.stringify({
                 status: "received",
-                reference: "FA-TEST-1234567890",
+                reference: "TP-TEST-1234567890",
                 subtotalCents: 385767,
                 receivedAt: new Date().toISOString(),
                 reserved: true,
@@ -48,7 +48,7 @@ describe("watches-only direct boutique journey", () => {
     expect(screen.getByRole("button", { name: /confirm & hold timepiece/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /confirm & hold timepiece/i }));
-    expect(await screen.findByText("Request FA-TEST-1234567890")).toBeInTheDocument();
+    expect(await screen.findByText("Request TP-TEST-1234567890")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /open bag, 0 items/i })).toBeInTheDocument();
     vi.unstubAllGlobals();
   });
@@ -90,11 +90,11 @@ describe("watches-only direct boutique journey", () => {
   });
 
   it("restores a saved watch bag but never contact details", async () => {
-    localStorage.setItem("future-atelier.bag.v2", JSON.stringify({ items: [{ sku: "7918", size: "", quantity: 1 }] }));
+    localStorage.setItem("tenpast.bag.v1", JSON.stringify({ items: [{ sku: "7918", size: "", quantity: 1 }] }));
     window.history.replaceState({}, "", "/");
     render(<App />);
     await waitFor(() => expect(screen.getByRole("button", { name: /open bag, 1 items/i })).toBeInTheDocument());
-    expect(localStorage.getItem("future-atelier.bag.v2")).not.toContain("email");
+    expect(localStorage.getItem("tenpast.bag.v1")).not.toContain("email");
   });
 
   it("renders SKU 6163 gallery and related watch images with eager loading and synchronous decoding", () => {

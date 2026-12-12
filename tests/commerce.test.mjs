@@ -48,7 +48,7 @@ test("saves a watch reservation, atomically decrements D1 stock 1->0, and blocks
   const first = await order();
   assert.equal(first.status, 201);
   const receipt = await first.json();
-  assert.match(receipt.reference, /^FA-/);
+  assert.match(receipt.reference, /^TP-/);
   assert.equal(receipt.status, "received");
   assert.equal(receipt.reserved, true);
   assert.equal(receipt.customer, undefined);

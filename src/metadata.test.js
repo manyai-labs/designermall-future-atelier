@@ -14,7 +14,7 @@ describe("watch storefront metadata", () => {
     }
     expect(getMetadata("/").title).toContain("Luxury Watches");
     expect(getMetadata("/").title).not.toMatch(/shoes/i);
-    expect(getMetadata("/shop/shoes").title).toBe("Page not found | Future Atelier");
+    expect(getMetadata("/shop/shoes").title).toBe("Page not found | tenpast");
   });
 
   it("keeps unconfigured local previews out of search indexes", () => {
@@ -24,7 +24,7 @@ describe("watch storefront metadata", () => {
 
   it("does not give unknown routes or removed products a valid catalogue title", () => {
     for (const route of ["/unknown", "/product/missing", "/product/6411"]) {
-      expect(getMetadata(route)).toMatchObject({ title: "Page not found | Future Atelier", noindex: true });
+      expect(getMetadata(route)).toMatchObject({ title: "Page not found | tenpast", noindex: true });
     }
   });
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { createCustomerDraft, draftMailto } from "./customerDrafts";
-const order = { reference:"FA-TEST", revision:3, customer:{name:"Alex\nBcc: hidden",email:"alex@example.com",notes:"PRIVATE CUSTOMER NOTE"}, lines:[{sku:"6161",name:"Watch",size:"",quantity:1}], quotedTotalCents:60000, tracking:"Carrier ABC", notes:"PRIVATE SUPPLIER NOTE", expectedCommissionCents:18000 };
+const order = { reference:"TP-TEST", revision:3, customer:{name:"Alex\nBcc: hidden",email:"alex@example.com",notes:"PRIVATE CUSTOMER NOTE"}, lines:[{sku:"6161",name:"Watch",size:"",quantity:1}], quotedTotalCents:60000, tracking:"Carrier ABC", notes:"PRIVATE SUPPLIER NOTE", expectedCommissionCents:18000 };
 describe("customer correspondence", () => {
   it("uses saved quote details, excludes private data and leaves unknown terms explicit", () => {
     const draft = createCustomerDraft(order, "quote");

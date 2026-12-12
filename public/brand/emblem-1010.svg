@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="tenpast 10:10 emblem">
+  <circle cx="32" cy="32" r="28" stroke="#D0AD6B" stroke-width="2.4"/>
+  <line x1="32" y1="8.5" x2="32" y2="14.5" stroke="#D0AD6B" stroke-width="2.2" stroke-linecap="butt"/>
+  <line x1="55.5" y1="32" x2="49.5" y2="32" stroke="#D0AD6B" stroke-width="2.2" stroke-linecap="butt"/>
+  <line x1="32" y1="55.5" x2="32" y2="49.5" stroke="#D0AD6B" stroke-width="2.2" stroke-linecap="butt"/>
+  <line x1="8.5" y1="32" x2="14.5" y2="32" stroke="#D0AD6B" stroke-width="2.2" stroke-linecap="butt"/>
+  <polygon points="30.2,30.7 19.2,23.2 28.4,32.7" fill="#D0AD6B"/>
+  <polygon points="33.8,30.7 49.4,20.8 35.4,32.9" fill="#D0AD6B"/>
+  <circle cx="32" cy="32" r="3.4" fill="#090A0A" stroke="#D0AD6B" stroke-width="2.2"/>
+</svg>

@@ -4,7 +4,7 @@ import { expect, it, vi } from "vitest";
 import { CustomerDraftEditor } from "./CustomerDraftEditor";
 import { api } from "../commerce/api";
 vi.mock("../commerce/api", () => ({ api: vi.fn() }));
-const order={id:"order-1",reference:"FA-TEST",revision:2,customer:{name:"Customer",email:"customer@example.com"},lines:[{sku:"6161",name:"Watch",quantity:1,size:""}],quotedTotalCents:50000,tracking:""};
+const order={id:"order-1",reference:"TP-TEST",revision:2,customer:{name:"Customer",email:"customer@example.com"},lines:[{sku:"6161",name:"Watch",quantity:1,size:""}],quotedTotalCents:50000,tracking:""};
 
 it("keeps conflicted edits, protects unsaved text and requires review before opening mail", async () => {
   const user=userEvent.setup(), dirty=vi.fn();

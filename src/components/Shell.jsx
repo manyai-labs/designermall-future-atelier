@@ -70,11 +70,29 @@ function useDialogFocus(ref, close, active) {
   }, [active, ref]);
 }
 
+function TenpastMark() {
+  return (
+    <svg className="tenpast-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true" width="32" height="32">
+      <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="2.4" />
+      <line x1="32" y1="8.5" x2="32" y2="14.5" stroke="currentColor" strokeWidth="2.2" />
+      <line x1="55.5" y1="32" x2="49.5" y2="32" stroke="currentColor" strokeWidth="2.2" />
+      <line x1="32" y1="55.5" x2="32" y2="49.5" stroke="currentColor" strokeWidth="2.2" />
+      <line x1="8.5" y1="32" x2="14.5" y2="32" stroke="currentColor" strokeWidth="2.2" />
+      <polygon points="30.2,30.7 19.2,23.2 28.4,32.7" fill="currentColor" />
+      <polygon points="33.8,30.7 49.4,20.8 35.4,32.9" fill="currentColor" />
+      <circle cx="32" cy="32" r="3.4" fill="#090A0A" stroke="currentColor" strokeWidth="2.2" />
+    </svg>
+  );
+}
+
 function Brand() {
   return (
-    <Link className="brand atelier-brand" to="/" aria-label="Future Atelier home">
-      <span>Future Atelier</span>
-      <small>THE WATCH EDIT</small>
+    <Link className="brand atelier-brand tenpast-brand" to="/" aria-label="tenpast home">
+      <TenpastMark />
+      <span className="tenpast-brand__text">
+        <span>tenpast</span>
+        <small>PRIVATE WATCH VAULT</small>
+      </span>
     </Link>
   );
 }
@@ -352,7 +370,7 @@ function Footer() {
       </div>
       <div className="site-footer__base">
         <span>© {new Date().getFullYear()} {store.name}</span>
-        <span>Authentic timepieces · True-to-wrist transparency</span>
+        <span>The 10:10 standard · Authentic in-hand timepieces</span>
         <a href={"mailto:" + store.email}>{store.email}</a>
       </div>
     </footer>

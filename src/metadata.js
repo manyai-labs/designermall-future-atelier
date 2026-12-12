@@ -5,7 +5,7 @@ export function getMetadata(pathname) {
   pathname = pathname.replace(/\/+$/, "") || "/";
   const product = pathname.startsWith("/product/") ? getProduct(pathname.split("/")[2]) : null;
   const titles = {
-    "/": "Luxury Watches · Direct From Private Inventory",
+    "/": "Luxury Watches · Direct From Our Vault",
     "/shop": "The Watch Collection — 13 Silhouettes, 49 References",
     "/shop/feri": "FERI Collector Watches",
     "/shop/posh": "POSH Signature Watches",
@@ -17,7 +17,7 @@ export function getMetadata(pathname) {
     "/journal/wrist-sizing-and-care": "Wrist Proportions, Water Ratings & Care",
     "/client-care": "Client Care, Authenticity & Direct Reservation",
     "/checkout": "Reserve Your Timepiece",
-    "/atelier": "Private Atelier Inventory & Order Desk",
+    "/atelier": "Private Vault Inventory & Order Desk",
   };
 
   const description = product
@@ -27,7 +27,7 @@ export function getMetadata(pathname) {
   const canonical = store.publicUrl ? store.publicUrl.replace(/\/$/, "") + pathname : null;
 
   return {
-    title: (product?.name ?? titles[pathname] ?? "Page not found") + " | Future Atelier",
+    title: (product?.name ?? titles[pathname] ?? "Page not found") + " | tenpast",
     description,
     canonical,
     image: product?.images[0] ?? "/campaign/hero-1440.webp",

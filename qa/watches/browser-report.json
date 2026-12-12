@@ -1,10 +1,10 @@
 {
   "base": "http://127.0.0.1:4174",
-  "checkedAt": "2026-12-12T03:59:24.767Z",
+  "checkedAt": "2026-12-12T04:51:13.673Z",
   "routes": [
     {
       "route": "/",
-      "title": "Luxury Watches · Direct From Private Inventory | Future Atelier",
+      "title": "Luxury Watches · Direct From Our Vault | tenpast",
       "h1": "Sculptural time.Direct fromour vault.",
       "overflow": false,
       "brokenImages": [],
@@ -12,7 +12,7 @@
     },
     {
       "route": "/shop",
-      "title": "The Watch Collection — 13 Silhouettes, 49 References | Future Atelier",
+      "title": "The Watch Collection — 13 Silhouettes, 49 References | tenpast",
       "h1": "13 Silhouettes.49 Timepieces.",
       "overflow": false,
       "brokenImages": [],
@@ -20,7 +20,7 @@
     },
     {
       "route": "/shop/feri",
-      "title": "FERI Collector Watches | Future Atelier",
+      "title": "FERI Collector Watches | tenpast",
       "h1": "FERI CollectorTimepieces.",
       "overflow": false,
       "brokenImages": [],
@@ -28,7 +28,7 @@
     },
     {
       "route": "/shop/posh",
-      "title": "POSH Signature Watches | Future Atelier",
+      "title": "POSH Signature Watches | tenpast",
       "h1": "POSH SignatureWatches.",
       "overflow": false,
       "brokenImages": [],
@@ -36,7 +36,7 @@
     },
     {
       "route": "/shop/sets",
-      "title": "Watch & Bracelet Gift Sets | Future Atelier",
+      "title": "Watch & Bracelet Gift Sets | tenpast",
       "h1": "Watch & BraceletGift Sets.",
       "overflow": false,
       "brokenImages": [],
@@ -44,7 +44,7 @@
     },
     {
       "route": "/compare",
-      "title": "1:1 Scale & Specification Watch Comparer | Future Atelier",
+      "title": "1:1 Scale & Specification Watch Comparer | tenpast",
       "h1": "Side-by-side atactual millimeter scale.",
       "overflow": false,
       "brokenImages": [],
@@ -52,7 +52,7 @@
     },
     {
       "route": "/matcher",
-      "title": "Guided Watch Matcher | Future Atelier",
+      "title": "Guided Watch Matcher | tenpast",
       "h1": "Three tailored timepieces,in twenty seconds.",
       "overflow": false,
       "brokenImages": [],
@@ -60,7 +60,7 @@
     },
     {
       "route": "/client-care",
-      "title": "Client Care, Authenticity & Direct Reservation | Future Atelier",
+      "title": "Client Care, Authenticity & Direct Reservation | tenpast",
       "h1": "Consider itpersonal.",
       "overflow": false,
       "brokenImages": [],
@@ -68,7 +68,7 @@
     },
     {
       "route": "/journal",
-      "title": "Horology Notes & Buying Guides | Future Atelier",
+      "title": "Horology Notes & Buying Guides | tenpast",
       "h1": "Clear horologybuying notes.",
       "overflow": false,
       "brokenImages": [],
@@ -76,7 +76,7 @@
     },
     {
       "route": "/journal/choosing-your-watch",
-      "title": "Choosing a Watch That Fits Your Wrist & Life | Future Atelier",
+      "title": "Choosing a Watch That Fits Your Wrist & Life | tenpast",
       "h1": "Choosing a watch that fits your wrist and life.",
       "overflow": false,
       "brokenImages": [],
@@ -84,7 +84,7 @@
     },
     {
       "route": "/journal/wrist-sizing-and-care",
-      "title": "Wrist Proportions, Water Ratings & Care | Future Atelier",
+      "title": "Wrist Proportions, Water Ratings & Care | tenpast",
       "h1": "Wrist proportions, water ratings & everyday care.",
       "overflow": false,
       "brokenImages": [],
@@ -92,7 +92,7 @@
     },
     {
       "route": "/product/6161",
-      "title": "Conquest Automatic Watch - Black and Gunmetal | Future Atelier",
+      "title": "Conquest Automatic Watch - Black and Gunmetal | tenpast",
       "h1": "Conquest Automatic Watch - Black and Gunmetal",
       "overflow": false,
       "brokenImages": [],
@@ -100,7 +100,7 @@
     },
     {
       "route": "/product/6164",
-      "title": "Conquest Automatic Watch - Rose and Silver Tone Mix with Blue | Future Atelier",
+      "title": "Conquest Automatic Watch - Rose and Silver Tone Mix with Blue | tenpast",
       "h1": "Conquest Automatic Watch - Rose and Silver Tone Mix with Blue",
       "overflow": false,
       "brokenImages": [],
@@ -108,7 +108,7 @@
     },
     {
       "route": "/product/6162",
-      "title": "Conquest Automatic Watch - Rose and Silver Tone Mix with Brown | Future Atelier",
+      "title": "Conquest Automatic Watch - Rose and Silver Tone Mix with Brown | tenpast",
       "h1": "Conquest Automatic Watch - Rose and Silver Tone Mix with Brown",
       "overflow": false,
       "brokenImages": [],
@@ -116,7 +116,7 @@
     },
     {
       "route": "/product/6163",
-      "title": "Conquest Automatic Watch - Rose and Silver Tone Mix with White | Future Atelier",
+      "title": "Conquest Automatic Watch - Rose and Silver Tone Mix with White | tenpast",
       "h1": "Conquest Automatic Watch - Rose and Silver Tone Mix with White",
       "overflow": false,
       "brokenImages": [],
@@ -124,7 +124,7 @@
     },
     {
       "route": "/product/6158",
-      "title": "Nikea Watch - Gold and Silver Tone Mix with White | Future Atelier",
+      "title": "Nikea Watch - Gold and Silver Tone Mix with White | tenpast",
       "h1": "Nikea Watch - Gold and Silver Tone Mix with White",
       "overflow": false,
       "brokenImages": [],
@@ -132,7 +132,7 @@
     },
     {
       "route": "/product/6160",
-      "title": "Nikea Watch - Gold and Silver Tone Mix with White and Black | Future Atelier",
+      "title": "Nikea Watch - Gold and Silver Tone Mix with White and Black | tenpast",
       "h1": "Nikea Watch - Gold and Silver Tone Mix with White and Black",
       "overflow": false,
       "brokenImages": [],
@@ -140,7 +140,7 @@
     },
     {
       "route": "/product/6157",
-      "title": "Nikea Watch - Gold Tone with White | Future Atelier",
+      "title": "Nikea Watch - Gold Tone with White | tenpast",
       "h1": "Nikea Watch - Gold Tone with White",
       "overflow": false,
       "brokenImages": [],
@@ -148,7 +148,7 @@
     },
     {
       "route": "/product/6156",
-      "title": "Nikea Watch - Rose Tone with White | Future Atelier",
+      "title": "Nikea Watch - Rose Tone with White | tenpast",
       "h1": "Nikea Watch - Rose Tone with White",
       "overflow": false,
       "brokenImages": [],
@@ -156,7 +156,7 @@
     },
     {
       "route": "/product/6159",
-      "title": "Nikea Watch - Silver Tone with White | Future Atelier",
+      "title": "Nikea Watch - Silver Tone with White | tenpast",
       "h1": "Nikea Watch - Silver Tone with White",
       "overflow": false,
       "brokenImages": [],
@@ -164,7 +164,7 @@
     },
     {
       "route": "/product/6147",
-      "title": "Kratos Watch - Gold Tone with Black Face | Future Atelier",
+      "title": "Kratos Watch - Gold Tone with Black Face | tenpast",
       "h1": "Kratos Watch - Gold Tone with Black Face",
       "overflow": false,
       "brokenImages": [],
@@ -172,7 +172,7 @@
     },
     {
       "route": "/product/6148",
-      "title": "Kratos Watch - Gold Tone with Blue Face | Future Atelier",
+      "title": "Kratos Watch - Gold Tone with Blue Face | tenpast",
       "h1": "Kratos Watch - Gold Tone with Blue Face",
       "overflow": false,
       "brokenImages": [],
@@ -180,7 +180,7 @@
     },
     {
       "route": "/product/6140",
-      "title": "Kratos Watch - Rose Tone with Brown Face | Future Atelier",
+      "title": "Kratos Watch - Rose Tone with Brown Face | tenpast",
       "h1": "Kratos Watch - Rose Tone with Brown Face",
       "overflow": false,
       "brokenImages": [],
@@ -188,7 +188,7 @@
     },
     {
       "route": "/product/6146",
-      "title": "Kratos Watch - Silver and Gold Tone with White Face | Future Atelier",
+      "title": "Kratos Watch - Silver and Gold Tone with White Face | tenpast",
       "h1": "Kratos Watch - Silver and Gold Tone with White Face",
       "overflow": false,
       "brokenImages": [],
@@ -196,7 +196,7 @@
     },
     {
       "route": "/product/6150",
-      "title": "Perces Watch - Gold Tone with Blue Face and Printed Strap | Future Atelier",
+      "title": "Perces Watch - Gold Tone with Blue Face and Printed Strap | tenpast",
       "h1": "Perces Watch - Gold Tone with Blue Face and Printed Strap",
       "overflow": false,
       "brokenImages": [],
@@ -204,7 +204,7 @@
     },
     {
       "route": "/product/6149",
-      "title": "Perces Watch - Silver Tone with Brown Face and Printed Strap | Future Atelier",
+      "title": "Perces Watch - Silver Tone with Brown Face and Printed Strap | tenpast",
       "h1": "Perces Watch - Silver Tone with Brown Face and Printed Strap",
       "overflow": false,
       "brokenImages": [],
@@ -212,7 +212,7 @@
     },
     {
       "route": "/product/6155",
-      "title": "Aisa Watch - Gold Tone with Yellow Face | Future Atelier",
+      "title": "Aisa Watch - Gold Tone with Yellow Face | tenpast",
       "h1": "Aisa Watch - Gold Tone with Yellow Face",
       "overflow": false,
       "brokenImages": [],
@@ -220,7 +220,7 @@
     },
     {
       "route": "/product/6154",
-      "title": "Aisa Watch - Rose Tone with White Face | Future Atelier",
+      "title": "Aisa Watch - Rose Tone with White Face | tenpast",
       "h1": "Aisa Watch - Rose Tone with White Face",
       "overflow": false,
       "brokenImages": [],
@@ -228,7 +228,7 @@
     },
     {
       "route": "/product/6153",
-      "title": "Aisa Watch - Silver Tone with White Face | Future Atelier",
+      "title": "Aisa Watch - Silver Tone with White Face | tenpast",
       "h1": "Aisa Watch - Silver Tone with White Face",
       "overflow": false,
       "brokenImages": [],
@@ -236,7 +236,7 @@
     },
     {
       "route": "/product/6143",
-      "title": "Helios Watch - Gold Tone with Red and Printed Strap | Future Atelier",
+      "title": "Helios Watch - Gold Tone with Red and Printed Strap | tenpast",
       "h1": "Helios Watch - Gold Tone with Red and Printed Strap",
       "overflow": false,
       "brokenImages": [],
@@ -244,7 +244,7 @@
     },
     {
       "route": "/product/6144",
-      "title": "Helios Watch - Rose Tone with Red/Black Printed Strap | Future Atelier",
+      "title": "Helios Watch - Rose Tone with Red/Black Printed Strap | tenpast",
       "h1": "Helios Watch - Rose Tone with Red/Black Printed Strap",
       "overflow": false,
       "brokenImages": [],
@@ -252,7 +252,7 @@
     },
     {
       "route": "/product/6142",
-      "title": "Helios Watch - Silver / Deep Blue with Printed Strap | Future Atelier",
+      "title": "Helios Watch - Silver / Deep Blue with Printed Strap | tenpast",
       "h1": "Helios Watch - Silver / Deep Blue with Printed Strap",
       "overflow": false,
       "brokenImages": [],
@@ -260,7 +260,7 @@
     },
     {
       "route": "/product/6145",
-      "title": "Helios Watch - Silver Tone with Black Printed Strap | Future Atelier",
+      "title": "Helios Watch - Silver Tone with Black Printed Strap | tenpast",
       "h1": "Helios Watch - Silver Tone with Black Printed Strap",
       "overflow": false,
       "brokenImages": [],
@@ -268,7 +268,7 @@
     },
     {
       "route": "/product/6141",
-      "title": "Helios Watch - Dark Brown with Printed Strap | Future Atelier",
+      "title": "Helios Watch - Dark Brown with Printed Strap | tenpast",
       "h1": "Helios Watch - Dark Brown with Printed Strap",
       "overflow": false,
       "brokenImages": [],
@@ -276,7 +276,7 @@
     },
     {
       "route": "/product/7410",
-      "title": "Isabel Watch & Bracelets Set - Black/Gold | Future Atelier",
+      "title": "Isabel Watch & Bracelets Set - Black/Gold | tenpast",
       "h1": "Isabel Watch & Bracelets Set - Black/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -284,7 +284,7 @@
     },
     {
       "route": "/product/7412",
-      "title": "Isabel Watch & Bracelets Set - Mother of Pearl/Gold | Future Atelier",
+      "title": "Isabel Watch & Bracelets Set - Mother of Pearl/Gold | tenpast",
       "h1": "Isabel Watch & Bracelets Set - Mother of Pearl/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -292,7 +292,7 @@
     },
     {
       "route": "/product/7413",
-      "title": "Isabel Watch & Bracelets Set - Gold/Gold | Future Atelier",
+      "title": "Isabel Watch & Bracelets Set - Gold/Gold | tenpast",
       "h1": "Isabel Watch & Bracelets Set - Gold/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -300,7 +300,7 @@
     },
     {
       "route": "/product/7411",
-      "title": "Isabel Watch & Bracelets Set - Mother of Pearl/Silver/Rose | Future Atelier",
+      "title": "Isabel Watch & Bracelets Set - Mother of Pearl/Silver/Rose | tenpast",
       "h1": "Isabel Watch & Bracelets Set - Mother of Pearl/Silver/Rose",
       "overflow": false,
       "brokenImages": [],
@@ -308,7 +308,7 @@
     },
     {
       "route": "/product/7921",
-      "title": "Isabel Watch - Mother of Pearl/Gold | Future Atelier",
+      "title": "Isabel Watch - Mother of Pearl/Gold | tenpast",
       "h1": "Isabel Watch - Mother of Pearl/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -316,7 +316,7 @@
     },
     {
       "route": "/product/7924",
-      "title": "Isabel Watch - Gold/Gold | Future Atelier",
+      "title": "Isabel Watch - Gold/Gold | tenpast",
       "h1": "Isabel Watch - Gold/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -324,7 +324,7 @@
     },
     {
       "route": "/product/7922",
-      "title": "Isabel Watch - Mother of Pearl/Silver/Rose | Future Atelier",
+      "title": "Isabel Watch - Mother of Pearl/Silver/Rose | tenpast",
       "h1": "Isabel Watch - Mother of Pearl/Silver/Rose",
       "overflow": false,
       "brokenImages": [],
@@ -332,7 +332,7 @@
     },
     {
       "route": "/product/7918",
-      "title": "Adina Watch - Mother of Pearl/Gold | Future Atelier",
+      "title": "Adina Watch - Mother of Pearl/Gold | tenpast",
       "h1": "Adina Watch - Mother of Pearl/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -340,7 +340,7 @@
     },
     {
       "route": "/product/7920",
-      "title": "Adina Watch - Black/Gold | Future Atelier",
+      "title": "Adina Watch - Black/Gold | tenpast",
       "h1": "Adina Watch - Black/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -348,7 +348,7 @@
     },
     {
       "route": "/product/7408",
-      "title": "Adina Watch & Bracelets Set - Mother of Pearl/Gold | Future Atelier",
+      "title": "Adina Watch & Bracelets Set - Mother of Pearl/Gold | tenpast",
       "h1": "Adina Watch & Bracelets Set - Mother of Pearl/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -356,7 +356,7 @@
     },
     {
       "route": "/product/7407",
-      "title": "Adina Watch & Bracelets Set - Black/Gold | Future Atelier",
+      "title": "Adina Watch & Bracelets Set - Black/Gold | tenpast",
       "h1": "Adina Watch & Bracelets Set - Black/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -364,7 +364,7 @@
     },
     {
       "route": "/product/7409",
-      "title": "Adina Watch & Bracelets Set - Navy/Gold | Future Atelier",
+      "title": "Adina Watch & Bracelets Set - Navy/Gold | tenpast",
       "h1": "Adina Watch & Bracelets Set - Navy/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -372,7 +372,7 @@
     },
     {
       "route": "/product/7126",
-      "title": "Mika Watch - Black | Future Atelier",
+      "title": "Mika Watch - Black | tenpast",
       "h1": "Mika Watch - Black",
       "overflow": false,
       "brokenImages": [],
@@ -380,7 +380,7 @@
     },
     {
       "route": "/product/7125",
-      "title": "Mika Watch - Gold | Future Atelier",
+      "title": "Mika Watch - Gold | tenpast",
       "h1": "Mika Watch - Gold",
       "overflow": false,
       "brokenImages": [],
@@ -388,7 +388,7 @@
     },
     {
       "route": "/product/7124",
-      "title": "Mika Watch - Rose Gold | Future Atelier",
+      "title": "Mika Watch - Rose Gold | tenpast",
       "h1": "Mika Watch - Rose Gold",
       "overflow": false,
       "brokenImages": [],
@@ -396,7 +396,7 @@
     },
     {
       "route": "/product/7122",
-      "title": "Everleigh Watch - Gold | Future Atelier",
+      "title": "Everleigh Watch - Gold | tenpast",
       "h1": "Everleigh Watch - Gold",
       "overflow": false,
       "brokenImages": [],
@@ -404,7 +404,7 @@
     },
     {
       "route": "/product/7123",
-      "title": "Everleigh Watch - Rose Gold | Future Atelier",
+      "title": "Everleigh Watch - Rose Gold | tenpast",
       "h1": "Everleigh Watch - Rose Gold",
       "overflow": false,
       "brokenImages": [],
@@ -412,7 +412,7 @@
     },
     {
       "route": "/product/7134",
-      "title": "Emery Watch - Gold | Future Atelier",
+      "title": "Emery Watch - Gold | tenpast",
       "h1": "Emery Watch - Gold",
       "overflow": false,
       "brokenImages": [],
@@ -420,7 +420,7 @@
     },
     {
       "route": "/product/7133",
-      "title": "Emery Watch - Gunmetal | Future Atelier",
+      "title": "Emery Watch - Gunmetal | tenpast",
       "h1": "Emery Watch - Gunmetal",
       "overflow": false,
       "brokenImages": [],
@@ -428,7 +428,7 @@
     },
     {
       "route": "/product/7135",
-      "title": "Emery Watch - Silver/Gold | Future Atelier",
+      "title": "Emery Watch - Silver/Gold | tenpast",
       "h1": "Emery Watch - Silver/Gold",
       "overflow": false,
       "brokenImages": [],
@@ -436,7 +436,7 @@
     },
     {
       "route": "/product/7127",
-      "title": "Quinn Watch - Gold | Future Atelier",
+      "title": "Quinn Watch - Gold | tenpast",
       "h1": "Quinn Watch - Gold",
       "overflow": false,
       "brokenImages": [],
@@ -444,7 +444,7 @@
     },
     {
       "route": "/product/7128",
-      "title": "Quinn Watch - Rose Gold | Future Atelier",
+      "title": "Quinn Watch - Rose Gold | tenpast",
       "h1": "Quinn Watch - Rose Gold",
       "overflow": false,
       "brokenImages": [],
@@ -452,7 +452,7 @@
     },
     {
       "route": "/product/7129",
-      "title": "Emilia Watch - Blue | Future Atelier",
+      "title": "Emilia Watch - Blue | tenpast",
       "h1": "Emilia Watch - Blue",
       "overflow": false,
       "brokenImages": [],
@@ -460,7 +460,7 @@
     },
     {
       "route": "/product/7132",
-      "title": "Emilia Watch - Black | Future Atelier",
+      "title": "Emilia Watch - Black | tenpast",
       "h1": "Emilia Watch - Black",
       "overflow": false,
       "brokenImages": [],
@@ -468,7 +468,7 @@
     },
     {
       "route": "/product/7131",
-      "title": "Emilia Watch - Blush | Future Atelier",
+      "title": "Emilia Watch - Blush | tenpast",
       "h1": "Emilia Watch - Blush",
       "overflow": false,
       "brokenImages": [],
@@ -476,7 +476,7 @@
     },
     {
       "route": "/product/7130",
-      "title": "Emilia Watch - Raspberry | Future Atelier",
+      "title": "Emilia Watch - Raspberry | tenpast",
       "h1": "Emilia Watch - Raspberry",
       "overflow": false,
       "brokenImages": [],

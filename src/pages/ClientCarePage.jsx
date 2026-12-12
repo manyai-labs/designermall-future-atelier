@@ -39,15 +39,30 @@ export function ClientCarePage() {
             <p className="eyebrow">01 / Authenticity &amp; Inventory</p>
             <h2>Physically held. Never dropshipped.</h2>
             <p>
-              Future Atelier is an independent private watch boutique selling authentic, brand-new FERI and POSH
-              timepieces purchased from DesignerMall/Opulence and held directly in our own inventory. We are not
-              DesignerMall’s official website and operate our own independent direct sales desk.
+              tenpast is an independent private watch boutique named after the 10:10 horological standard—selling
+              authentic, brand-new FERI and POSH timepieces purchased from DesignerMall/Opulence and held directly in
+              our own vault. We are not DesignerMall’s official website and operate our own independent direct sales
+              desk.
             </p>
             <p>
               Ten flagship silhouettes feature styled dark-stone editorial ads generated from our real watch photographs.
               Every product page clearly distinguishes styled campaign imagery from unedited original studio views so you
               always have factual macro truth one tap away.
             </p>
+            <figure className="care-packaging">
+              <img
+                src="/api/media/brand/packaging-1200.webp"
+                srcSet="/api/media/brand/packaging-800.webp 800w, /api/media/brand/packaging-1200.webp 1200w"
+                sizes="(max-width: 780px) 100vw, 760px"
+                alt="tenpast matte-obsidian collector watch box, embossed pearl authenticity card, and leather travel roll"
+                width="1200"
+                height="675"
+                loading="lazy"
+              />
+              <figcaption>
+                The tenpast presentation direction — matte obsidian vault box, archival pearl inspection card, and 10:10 emblem.
+              </figcaption>
+            </figure>
           </section>
 
           <section id="ordering">
@@ -125,8 +140,8 @@ export function ClientCarePage() {
             <p className="eyebrow">07 / Let’s talk</p>
             <h2>Ask about any reference or wrist fit.</h2>
             <p>Send us the SKU, your wrist measurement, or ask for a live photo of any watch in the vault.</p>
-            <a className="button button--gold" href={"mailto:" + store.email + "?subject=Future%20Atelier%20watch%20enquiry"}>
-              <EnvelopeSimple aria-hidden="true" /> Email the atelier
+            <a className="button button--gold" href={"mailto:" + store.email + "?subject=tenpast%20watch%20enquiry"}>
+              <EnvelopeSimple aria-hidden="true" /> Email tenpast
             </a>
             <a className="care-email" href={"mailto:" + store.email}>
               {store.email}

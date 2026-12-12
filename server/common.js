@@ -71,7 +71,7 @@ export async function requireAdmin(request, env) {
 export async function rateLimit(request, env) {
   const time = Date.now();
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
-  const ipKey = await digest((env.RATE_LIMIT_SALT || "future-atelier") + ":" + ip);
+  const ipKey = await digest((env.RATE_LIMIT_SALT || "tenpast") + ":" + ip);
   const buckets = [
     { key: "request:" + ipKey + ":" + Math.floor(time / 3600000), max: 10, expires: time + 7200000 },
     { key: "daily:" + Math.floor(time / 86400000), max: 250, expires: time + 172800000 },

@@ -52,7 +52,7 @@ try {
   await page.getByRole("button", { name: /Confirm & hold timepiece/i }).click();
   await page.locator(".receipt-reference").waitFor();
   const reference = (await page.locator(".receipt-reference").innerText()).replace(/^Request /, "");
-  assert.match(reference, /^FA-/);
+  assert.match(reference, /^TP-/);
 
   // Capture persisted order immediately so finally always releases SKU 6161 even if a receipt UI assertion fails
   const list = await (await context.request.get(base + "/api/admin/orders")).json();

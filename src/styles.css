@@ -3183,8 +3183,82 @@ main[tabindex="-1"]:focus-visible {
 }
 
 /* ==========================================================================
-   Watches-Only Direct Boutique · Antigravity Ads, Swatches & Horology Tools
+   Watches-Only Direct Boutique · tenpast Identity, Ads, Swatches & Tools
    ========================================================================== */
+
+.tenpast-brand {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none;
+}
+
+.tenpast-brand .tenpast-mark {
+  display: block !important;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  color: var(--gold-bright);
+}
+
+.tenpast-brand__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  gap: 2px;
+}
+
+.tenpast-brand__text > span {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-transform: lowercase;
+  color: var(--gold-bright);
+}
+
+.tenpast-brand__text > small {
+  font-size: 0.44rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #d7c9ae;
+}
+
+.care-packaging {
+  margin: 28px 0 34px;
+  border: 1px solid rgba(208, 173, 107, 0.28);
+  background: #101214;
+  overflow: hidden;
+}
+
+.care-packaging img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.care-packaging figcaption {
+  padding: 12px 16px;
+  font-size: 0.72rem;
+  color: #c5bfb4;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 560px) {
+  .tenpast-brand .tenpast-mark {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+
+  .tenpast-brand__text > span {
+    font-size: 1.6rem;
+  }
+}
 
 @media (min-width: 1061px) {
   .primary-nav a {

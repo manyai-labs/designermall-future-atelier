@@ -280,7 +280,7 @@ function ProductDetail({ product }) {
                 <p>
                   {product.usdCents >= 200000
                     ? "Buying a collector timepiece? Ask us for a fresh real-time photo or short wrist video of this exact watch in hand before paying."
-                    : "Brand-new authentic stock held physically by Future Atelier and shipped directly once we confirm delivery and payment with you."}
+                    : "Brand-new authentic stock held physically by tenpast and shipped directly once we confirm delivery and payment with you."}
                 </p>
                 {product.usdCents >= 200000 && (
                   <a

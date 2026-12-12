@@ -17,7 +17,7 @@ const trust = [
 
 export function TrustRail() {
   return (
-    <section className="trust-rail" aria-label="Buying with Future Atelier">
+    <section className="trust-rail" aria-label="Buying with tenpast">
       {trust.map(([Icon, title, text]) => (
         <article className="trust-rail__item" key={title}>
           <Icon aria-hidden="true" weight="light" />

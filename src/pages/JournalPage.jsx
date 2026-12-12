@@ -30,7 +30,7 @@ export function JournalPage() {
     return (
       <main id="main-content" tabIndex="-1">
         <header className="page-hero">
-          <p className="eyebrow eyebrow--gold">Notes from the atelier</p>
+          <p className="eyebrow eyebrow--gold">Notes from tenpast</p>
           <h1>
             Clear horology
             <br />
@@ -173,7 +173,7 @@ export function JournalPage() {
         <p className="article-source">
           Specifications reflect verified catalogue records. Where thickness or water rating is not published by the
           manufacturer, we state “Confirmed on request” rather than guessing.{" "}
-          <Link to="/client-care#contact">Contact the atelier</Link>.
+          <Link to="/client-care#contact">Contact tenpast</Link>.
         </p>
       </article>
     </main>

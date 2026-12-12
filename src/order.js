@@ -13,7 +13,7 @@ export function validateRequest(values) {
 export function buildOrderRequest(lines, values, capturedAt) {
   const subtotal = lines.reduce((sum, line) => sum + line.product.usdCents * line.quantity, 0);
   return [
-    "FUTURE ATELIER — WATCH RESERVATION REQUEST",
+    "TENPAST — WATCH RESERVATION REQUEST",
     "",
     "Please confirm insured delivery, applicable taxes, payment instructions, and return terms before I proceed.",
     "",
@@ -37,7 +37,7 @@ export function buildOrderRequest(lines, values, capturedAt) {
 }
 
 export function requestEmailLink(body) {
-  const base = "mailto:" + store.email + "?subject=" + encodeURIComponent("Future Atelier watch reservation");
+  const base = "mailto:" + store.email + "?subject=" + encodeURIComponent("tenpast watch reservation");
   const full = base + "&body=" + encodeURIComponent(body);
   return { href: full.length <= 1900 ? full : base, requiresPaste: full.length > 1900 };
 }

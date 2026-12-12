@@ -40,6 +40,6 @@ const server = createServer(async (incoming, outgoing) => {
     outgoing.end(Buffer.from(await response.arrayBuffer()));
   } catch { outgoing.writeHead(500, { "content-type": "application/json" }).end('{"error":"local_server_error"}'); }
 });
-server.on("error", error => { console.error("Could not start Future Atelier:", error.code); DB.close(); process.exit(1); });
-server.listen(port, "127.0.0.1", () => console.log("Future Atelier production preview: http://127.0.0.1:" + port + "/\nPrivate local tracker: http://127.0.0.1:" + port + "/atelier\nOrder storage: .local-commerce/orders.sqlite"));
+server.on("error", error => { console.error("Could not start tenpast:", error.code); DB.close(); process.exit(1); });
+server.listen(port, "127.0.0.1", () => console.log("tenpast production preview: http://127.0.0.1:" + port + "/\nPrivate local tracker: http://127.0.0.1:" + port + "/atelier\nOrder storage: .local-commerce/orders.sqlite"));
 for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => server.close(() => { DB.close(); process.exit(0); }));

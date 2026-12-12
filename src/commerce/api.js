@@ -13,7 +13,7 @@ export async function api(path, options = {}) {
   }
   return data;
 }
-const KEY = "future-atelier.request-attempt.v1";
+const KEY = "tenpast.request-attempt.v1";
 export async function requestKey(payload) {
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(payload))))).map(b => b.toString(16).padStart(2,"0")).join("");
   try {

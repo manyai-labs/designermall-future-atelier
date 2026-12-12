@@ -571,7 +571,7 @@ function OrderEditor({ order, busy, close, save, retry, draftDirty, onDirtyChang
           <h3>{order.customer.name}</h3>
           <a
             className="inline-link"
-            href={"mailto:" + order.customer.email + "?subject=" + encodeURIComponent("Your Future Atelier reservation " + order.reference)}
+            href={"mailto:" + order.customer.email + "?subject=" + encodeURIComponent("Your tenpast reservation " + order.reference)}
           >
             {order.customer.email}
           </a>

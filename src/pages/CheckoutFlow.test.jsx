@@ -5,7 +5,7 @@ import { App } from "../App";
 import { getProduct } from "../catalogue/catalogue";
 
 async function prepare(fetcher) {
-  localStorage.setItem("future-atelier.bag.v2", JSON.stringify({ items: [{ sku: "6161", size: "", quantity: 1 }] }));
+  localStorage.setItem("tenpast.bag.v1", JSON.stringify({ items: [{ sku: "6161", size: "", quantity: 1 }] }));
   window.history.replaceState({}, "", "/checkout");
   vi.stubGlobal("fetch", vi.fn(fetcher));
   const user = userEvent.setup();
@@ -33,7 +33,7 @@ it("retains the bag and contact details on failure and reuses the idempotency ke
     if (attempts === 1) throw new Error("Network offline");
     return Response.json({
       status: "received",
-      reference: "FA-RETRY-1234567890",
+      reference: "TP-RETRY-1234567890",
       subtotalCents: getProduct("6161").usdCents,
       receivedAt: new Date().toISOString(),
       reserved: true,
@@ -46,9 +46,9 @@ it("retains the bag and contact details on failure and reuses the idempotency ke
   expect(screen.getByRole("button", { name: "Open bag, 1 items" })).toBeInTheDocument();
 
   await user.click(screen.getByRole("button", { name: /retry reservation/i }));
-  expect(await screen.findByText("Request FA-RETRY-1234567890")).toBeInTheDocument();
+  expect(await screen.findByText("Request TP-RETRY-1234567890")).toBeInTheDocument();
   expect(keys[0]).toBe(keys[1]);
-  expect(sessionStorage.getItem("future-atelier.request-attempt.v1")).toBeNull();
+  expect(sessionStorage.getItem("tenpast.request-attempt.v1")).toBeNull();
 });
 
 it("still allows idempotent receipt recovery after an uncertain failure even if live stock refreshes to 0", async () => {
@@ -72,7 +72,7 @@ it("still allows idempotent receipt recovery after an uncertain failure even if 
     }
     return Response.json({
       status: "received",
-      reference: "FA-RECOVER-0001",
+      reference: "TP-RECOVER-0001",
       subtotalCents: getProduct("6161").usdCents,
       receivedAt: new Date().toISOString(),
       reserved: true,
@@ -88,7 +88,7 @@ it("still allows idempotent receipt recovery after an uncertain failure even if 
   await waitFor(() => expect(screen.getByRole("button", { name: /retry reservation/i })).toBeEnabled());
 
   await user.click(screen.getByRole("button", { name: /retry reservation/i }));
-  expect(await screen.findByText("Request FA-RECOVER-0001")).toBeInTheDocument();
+  expect(await screen.findByText("Request TP-RECOVER-0001")).toBeInTheDocument();
   expect(keys[0]).toBe(keys[1]);
 });
 
@@ -108,13 +108,13 @@ it("double-clicking the submission button starts only one reservation", async ()
   finish(
     Response.json({
       status: "received",
-      reference: "FA-ONCE-1234567890",
+      reference: "TP-ONCE-1234567890",
       subtotalCents: 385767,
       receivedAt: new Date().toISOString(),
       reserved: true,
     }),
   );
-  expect(await screen.findByText("Request FA-ONCE-1234567890")).toBeInTheDocument();
+  expect(await screen.findByText("Request TP-ONCE-1234567890")).toBeInTheDocument();
 });
 
 it("shows the sign-in boundary without fetching private orders or inventory for anonymous visitors", async () => {

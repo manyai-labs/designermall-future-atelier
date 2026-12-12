@@ -14,7 +14,7 @@ async function api(request, env, ctx) {
   if (path.startsWith("/api/media/")) {
     if (!["GET", "HEAD"].includes(request.method)) throw new HttpError(405, "method_not_allowed", "This action is not available.");
     const asset = path.slice("/api/media".length);
-    if (!/^\/(products|campaign)\/[a-zA-Z0-9/_-]+\.webp$/.test(asset) || !env.ASSETS) {
+    if (!/^\/(products|campaign|brand)\/[a-zA-Z0-9/_-]+\.webp$/.test(asset) || !env.ASSETS) {
       throw new HttpError(404, "not_found", "Image not found.");
     }
     const upstream = await env.ASSETS.fetch(new Request(new URL(asset, url.origin), { method: request.method }));
@@ -170,7 +170,7 @@ export default {
     if (
       secured.status === 200 &&
       ["GET", "HEAD"].includes(request.method) &&
-      /^\/(products|campaign)\/.+\.webp$/i.test(new URL(request.url).pathname) &&
+      /^\/(products|campaign|brand)\/.+\.webp$/i.test(new URL(request.url).pathname) &&
       secured.headers.get("content-type")?.split(";")[0] === "application/octet-stream"
     ) {
       secured.headers.set("content-type", "image/webp");

@@ -120,7 +120,7 @@ export async function createOrder(request, env, body, ctx) {
   await rateLimit(request, env);
   const id = crypto.randomUUID();
   const created = nowIso();
-  const reference = "FA-" + created.slice(2, 10).replaceAll("-", "") + "-" + id.replaceAll("-", "").slice(0, 10).toUpperCase();
+  const reference = "TP-" + created.slice(2, 10).replaceAll("-", "") + "-" + id.replaceAll("-", "").slice(0, 10).toUpperCase();
   const subtotal = lines.reduce((sum, line) => sum + line.unitPriceCents * line.quantity, 0);
   if (!Number.isSafeInteger(subtotal) || subtotal <= 0) throw new HttpError(400, "invalid_total", "Please review your bag.");
 
@@ -381,7 +381,7 @@ export async function exportOrders(env) {
   return new Response("\uFEFF" + content, {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": 'attachment; filename="future-atelier-watch-orders.csv"',
+      "content-disposition": 'attachment; filename="tenpast-watch-orders.csv"',
       "cache-control": "no-store",
     },
   });

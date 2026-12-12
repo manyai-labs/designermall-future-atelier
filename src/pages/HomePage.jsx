@@ -69,7 +69,7 @@ export function HomePage() {
       <section className="campaign-showcase" aria-labelledby="campaign-title">
         <header className="section-heading">
           <div>
-            <p className="eyebrow eyebrow--gold">Atelier Campaign Studio · 10 Flagship Editions</p>
+            <p className="eyebrow eyebrow--gold">tenpast Campaign Studio · 10 Flagship Editions</p>
             <h2 id="campaign-title">
               Every silhouette, lit like
               <br />
@@ -200,7 +200,7 @@ export function HomePage() {
       <section className="journal-preview" aria-labelledby="journal-title">
         <header className="section-heading">
           <div>
-            <p className="eyebrow eyebrow--gold">Notes from the atelier</p>
+            <p className="eyebrow eyebrow--gold">Notes from tenpast</p>
             <h2 id="journal-title">
               Good choices begin
               <br />
@@ -248,8 +248,8 @@ export function HomePage() {
           <h2>Want a live wrist video or box inspection?</h2>
           <p>Email us any reference SKU and we’ll send a fresh real-time photo or short video before you reserve.</p>
         </div>
-        <a className="button button--pearl" href={"mailto:" + store.email + "?subject=Future%20Atelier%20watch%20enquiry"}>
-          Email the atelier <ArrowRight aria-hidden="true" />
+        <a className="button button--pearl" href={"mailto:" + store.email + "?subject=tenpast%20watch%20enquiry"}>
+          Email tenpast <ArrowRight aria-hidden="true" />
         </a>
       </section>
     </main>

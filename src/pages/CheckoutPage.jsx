@@ -130,7 +130,7 @@ export function CheckoutPage() {
             className="button button--outline"
             onClick={() =>
               download(
-                "FUTURE ATELIER — WATCH RESERVATION RECEIPT\n" +
+                "TENPAST — WATCH RESERVATION RECEIPT\n" +
                   receipt.reference +
                   "\nReceived: " +
                   receipt.receivedAt +
@@ -138,7 +138,7 @@ export function CheckoutPage() {
                   formatUsd(receipt.subtotalCents) +
                   " USD\nOn-hand stock held pending delivery & payment confirmation.\nContact: " +
                   store.email,
-                "future-atelier-" + receipt.reference + ".txt",
+                "tenpast-" + receipt.reference + ".txt",
               )
             }
           >
@@ -244,7 +244,7 @@ export function CheckoutPage() {
                   </label>
                 </div>
                 <p className="request-privacy">
-                  Submitting shares these details with Future Atelier to hold your watch and arrange delivery. Saved securely
+                  Submitting shares these details with tenpast to hold your watch and arrange delivery. Saved securely
                   and emailed via Formspree. <Link to="/client-care#privacy">Privacy details</Link>.
                 </p>
                 <button className="button button--gold button--wide" type="submit">
