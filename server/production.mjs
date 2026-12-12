@@ -23,6 +23,20 @@ const MIME = {
   ".ico": "image/x-icon",
 };
 
+function canonicalizePath(rawPathname) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(rawPathname || "/");
+  } catch {
+    return null;
+  }
+  if (decoded.includes("\0") || decoded.includes("\\")) return null;
+  const normalized = path.posix.normalize(decoded.startsWith("/") ? decoded : "/" + decoded);
+  if (!normalized.startsWith("/")) return null;
+  const trimmed = normalized.replace(/\/+$/, "") || "/";
+  return { normalized, trimmed };
+}
+
 function sha256(value) {
   return createHash("sha256").update(String(value ?? "")).digest();
 }
@@ -87,14 +101,10 @@ export async function createProductionApp(options = {}) {
     ASSETS: {
       fetch: async (request) => {
         if (!["GET", "HEAD"].includes(request.method)) return new Response("Not found", { status: 404 });
-        let file;
-        let pathname;
-        try {
-          pathname = decodeURIComponent(new URL(request.url).pathname);
-          file = path.resolve(root, "." + pathname);
-        } catch {
-          return new Response("Not found", { status: 404 });
-        }
+        const canonical = canonicalizePath(new URL(request.url).pathname);
+        if (!canonical) return new Response("Not found", { status: 404 });
+        const pathname = canonical.normalized;
+        let file = path.resolve(root, "." + pathname);
         if (file !== root && !file.startsWith(root + path.sep)) return new Response("Not found", { status: 404 });
         try {
           if ((await stat(file)).isDirectory()) file = path.join(file, "index.html");
@@ -121,18 +131,26 @@ export async function createProductionApp(options = {}) {
   const server = createServer(async (incoming, outgoing) => {
     try {
       const origin = resolveOrigin(incoming, publicUrl);
-      const url = new URL(incoming.url || "/", origin);
-      if (url.pathname === "/atelier/") {
-        outgoing.writeHead(302, { location: `/atelier${url.search}`, "cache-control": "no-store" });
+      const rawUrl = new URL(incoming.url || "/", origin);
+      const canonical = canonicalizePath(rawUrl.pathname);
+      if (!canonical) {
+        outgoing.writeHead(400, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" });
+        outgoing.end("Bad request.");
+        return;
+      }
+      if (canonical.normalized === "/atelier/") {
+        outgoing.writeHead(302, { location: `/atelier${rawUrl.search}`, "cache-control": "no-store" });
         outgoing.end();
         return;
       }
-      const pathname = url.pathname.replace(/\/+$/, "") || "/";
+      const pathname = canonical.trimmed;
+      const lowerPath = pathname.toLowerCase();
+      const url = new URL(canonical.normalized + rawUrl.search, origin);
 
       const isAuthedOwner = verifyBasicAuth(incoming.headers.authorization, adminPassword, allowedUsers);
 
       // Protect private /atelier UI & sign-in endpoint with fail-closed HTTP Basic Auth
-      if (pathname === "/atelier" || pathname.startsWith("/atelier/") || pathname === "/signin-with-chatgpt") {
+      if (lowerPath === "/atelier" || lowerPath.startsWith("/atelier/") || lowerPath === "/signin-with-chatgpt") {
         if (!adminPassword || adminPassword.length < 12) {
           outgoing.writeHead(503, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" });
           outgoing.end("Private vault authentication is not configured.");

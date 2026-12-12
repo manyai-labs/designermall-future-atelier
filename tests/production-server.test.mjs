@@ -59,10 +59,19 @@ test("blocks spoofed oai headers and enforces Basic Auth on /atelier and /api/ad
   assert.equal(slashAtelier.status, 302);
   assert.equal(slashAtelier.headers.get("location"), "/atelier");
 
-  // /atelier prompts Basic Auth cleanly
+  // /atelier prompts Basic Auth cleanly (including percent-encoded & malformed paths)
   const unauthAtelier = await fetch(`${base}/atelier`);
   assert.equal(unauthAtelier.status, 401);
   assert.match(unauthAtelier.headers.get("www-authenticate") || "", /^Basic realm=/);
+
+  const encodedAtelier = await fetch(`${base}/%61telier/index.html`);
+  assert.equal(encodedAtelier.status, 401);
+
+  const encodedRoot = await fetch(`${base}/%61telier`);
+  assert.equal(encodedRoot.status, 401);
+
+  const malformed = await fetch(`${base}/%E0%A4%A`);
+  assert.equal(malformed.status, 400);
 
   // Valid Basic Auth opens /atelier and authorizes HTTPS-proxied admin mutations
   const authedAtelier = await fetch(`${base}/atelier`, { headers: { authorization: authHeader } });
