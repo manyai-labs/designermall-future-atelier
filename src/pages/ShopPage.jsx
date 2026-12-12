@@ -30,10 +30,12 @@ export function ShopPage() {
   const groups = groupBySilhouette(results);
   if (sort === "price-asc") groups.sort((a, b) => a.minUsdCents - b.minUsdCents);
   if (sort === "price-desc") groups.sort((a, b) => b.maxUsdCents - a.maxUsdCents);
+  if (sort === "size-asc") groups.sort((a, b) => (a.lead.specs.caseMm ?? 99) - (b.lead.specs.caseMm ?? 99));
+  if (sort === "size-desc") groups.sort((a, b) => (b.lead.specs.caseMm ?? 0) - (a.lead.specs.caseMm ?? 0));
 
   const update = (key, value) => {
     const next = new URLSearchParams(params);
-    if (!value || value === "all" || value === "curated" || (key === "view" && value === "models")) {
+    if (!value || (key !== "view" && value === "all") || value === "curated" || (key === "view" && value === "models")) {
       next.delete(key);
     } else {
       next.set(key, value);

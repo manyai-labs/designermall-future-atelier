@@ -5,4 +5,4 @@ CREATE TABLE `inventory` (
 	CONSTRAINT "inventory_stock_non_negative" CHECK("inventory"."stock" >= 0)
 );
 --> statement-breakpoint
-ALTER TABLE `order_requests` ADD `stock_held` integer DEFAULT 1 NOT NULL;
+ALTER TABLE `order_requests` ADD `stock_held` integer DEFAULT 0 NOT NULL;

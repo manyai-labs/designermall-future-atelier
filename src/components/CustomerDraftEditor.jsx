@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "../commerce/api";
 import { createCustomerDraft, draftMailto } from "../commerce/customerDrafts";
 
 export function CustomerDraftEditor({ order, onDirtyChange }) {
   const [drafts, setDrafts] = useState(null);
   const [kind, setKind] = useState("quote");
+  const kindRef = useRef("quote");
   const [draft, setDraft] = useState(null);
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -14,8 +15,9 @@ export function CustomerDraftEditor({ order, onDirtyChange }) {
   useEffect(() => {
     const controller = new AbortController();
     api(`/api/admin/orders/${order.id}/drafts`, { signal: controller.signal }).then(result => {
+      const activeKind = kindRef.current;
       setDrafts(result.drafts);
-      setDraft(result.drafts.find(item => item.kind === "quote") || createCustomerDraft(order, "quote"));
+      setDraft(result.drafts.find(item => item.kind === activeKind) || createCustomerDraft(order, activeKind));
     }).catch(error => { if (!controller.signal.aborted) setError(error.message); });
     return () => controller.abort();
   }, [order]);
@@ -27,6 +29,7 @@ export function CustomerDraftEditor({ order, onDirtyChange }) {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
   function choose(next) {
+    kindRef.current = next;
     setKind(next); setDraft(drafts.find(item => item.kind === next) || createCustomerDraft(order, next));
     setReviewed(false); setError(""); setNotice("");
   }

@@ -39,9 +39,11 @@ describe("watch-only direct reservation bag", () => {
     expect(getCartLines(s)).toHaveLength(2);
   });
 
-  it("sanitizes corrupt storage and drops obsolete shoe SKUs and duplicate entries", () => {
+  it("sanitizes corrupt storage, drops obsolete shoe SKUs and duplicates, and preserves multi-unit quantities for live D1 stock", () => {
     expect(restoreCart(null)).toEqual({ items: [] });
     expect(restoreCart({ items: [null, { sku: "6411", size: "10", quantity: 1 }, { sku: "removed", quantity: 2 }] }).items).toHaveLength(0);
-    expect(restoreCart({ items: [{ sku: "6161", quantity: 3 }, { sku: "6161", quantity: 4 }] }).items).toHaveLength(1);
+    const restored = restoreCart({ items: [{ sku: "6161", quantity: 3 }, { sku: "6161", quantity: 4 }] });
+    expect(restored.items).toHaveLength(1);
+    expect(restored.items[0].quantity).toBe(3);
   });
 });

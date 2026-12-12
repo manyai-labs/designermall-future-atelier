@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:4174",
-  "checkedAt": "2026-12-12T02:36:54.075Z",
+  "checkedAt": "2026-12-12T03:59:24.767Z",
   "routes": [
     {
       "route": "/",
@@ -648,7 +648,7 @@
       "axe": "pass"
     },
     {
-      "label": "Shop live finish swatch switching, search, empty state, and price sort",
+      "label": "Shop live finish swatch switching, search, empty state, All SKUs view, and price sort",
       "result": "pass"
     },
     {

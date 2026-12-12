@@ -110,13 +110,52 @@ test("cancelling restores held stock exactly once; repeated cancel/refund edits 
   assert.equal(saved.stockHeld, false);
   assert.equal((await DB.prepare("SELECT stock FROM inventory WHERE sku = ?").bind(p0.sku).first()).stock, 1);
 
-  // Follow-up edit moving cancelled -> refunded must NOT restore a second time!
+  // Reopening a released order back to an active status must be rejected (409 order_released) so it cannot bypass atomic stock holds
+  const reopen = await request(`/api/admin/orders/${saved.id}`, {
+    owner: true,
+    method: "PATCH",
+    body: { revision: saved.revision, status: "confirmed", notes: "Try reopen", tracking: "", quotedTotalCents: null, paymentReceivedCents: null, archived: false },
+  });
+  assert.equal(reopen.status, 409);
+  assert.equal((await reopen.json()).error, "order_released");
+  assert.equal((await DB.prepare("SELECT stock FROM inventory WHERE sku = ?").bind(p0.sku).first()).stock, 1);
+
+  // Follow-up edit moving cancelled -> refunded must succeed and NOT restore a second time!
   const r2 = await request(`/api/admin/orders/${saved.id}`, {
     owner: true,
     method: "PATCH",
     body: { revision: saved.revision, status: "refunded", notes: "Updated record", tracking: "", quotedTotalCents: null, paymentReceivedCents: null, archived: true },
   });
   assert.equal(r2.status, 200);
+  assert.equal((await DB.prepare("SELECT stock FROM inventory WHERE sku = ?").bind(p0.sku).first()).stock, 1);
+
+  // Legacy pre-migration row (default stock_held = 0) must never fabricate phantom stock on cancellation
+  const legacyId = crypto.randomUUID();
+  const now = new Date().toISOString();
+  await DB.prepare(
+    "INSERT INTO order_requests (id, reference, idempotency_key, request_hash, customer_name, customer_email, customer_json, lines_json, subtotal_cents, created_at, updated_at, catalogue_checked_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  )
+    .bind(
+      legacyId,
+      "FA-LEGACY-0001",
+      "legacy-key",
+      "legacy-hash",
+      "Legacy Client",
+      "legacy@example.com",
+      JSON.stringify({ name: "Legacy Client", email: "legacy@example.com", country: "Canada", city: "Toronto" }),
+      JSON.stringify([{ sku: p0.sku, name: p0.name, image: p0.images[0], size: "", quantity: 1, unitPriceCents: p0.usdCents }]),
+      p0.usdCents,
+      now,
+      now,
+      now,
+    )
+    .run();
+  const cancelLegacy = await request(`/api/admin/orders/${legacyId}`, {
+    owner: true,
+    method: "PATCH",
+    body: { revision: 1, status: "cancelled", notes: "Cancel legacy", tracking: "", quotedTotalCents: null, paymentReceivedCents: null, archived: true },
+  });
+  assert.equal(cancelLegacy.status, 200);
   assert.equal((await DB.prepare("SELECT stock FROM inventory WHERE sku = ?").bind(p0.sku).first()).stock, 1);
 });
 

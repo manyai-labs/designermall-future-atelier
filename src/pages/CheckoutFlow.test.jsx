@@ -51,6 +51,47 @@ it("retains the bag and contact details on failure and reuses the idempotency ke
   expect(sessionStorage.getItem("future-atelier.request-attempt.v1")).toBeNull();
 });
 
+it("still allows idempotent receipt recovery after an uncertain failure even if live stock refreshes to 0", async () => {
+  const keys = [];
+  let orderAttempts = 0;
+  let serverCommitted = false;
+  const user = await prepare(async (url, options) => {
+    if (url === "/api/catalogue") {
+      const cat = await import("../data/catalogue.snapshot.json");
+      return Response.json({
+        ...cat.default,
+        products: cat.default.products.map((p) => (p.sku === "6161" ? { ...p, stock: serverCommitted ? 0 : 1 } : p)),
+      });
+    }
+    if (url !== "/api/orders") return new Response("{}", { status: 503 });
+    keys.push(options.headers["Idempotency-Key"]);
+    orderAttempts++;
+    if (orderAttempts === 1) {
+      serverCommitted = true;
+      throw new Error("Connection dropped after server saved reservation");
+    }
+    return Response.json({
+      status: "received",
+      reference: "FA-RECOVER-0001",
+      subtotalCents: getProduct("6161").usdCents,
+      receivedAt: new Date().toISOString(),
+      reserved: true,
+    });
+  });
+
+  await user.click(screen.getByRole("button", { name: /confirm & hold timepiece/i }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Your bag and details are still here.");
+
+  // Simulate user switching tabs and returning, triggering LiveCatalogue visibility refresh -> stock 0 for SKU 6161
+  Object.defineProperty(document, "hidden", { configurable: true, value: false });
+  document.dispatchEvent(new Event("visibilitychange"));
+  await waitFor(() => expect(screen.getByRole("button", { name: /retry reservation/i })).toBeEnabled());
+
+  await user.click(screen.getByRole("button", { name: /retry reservation/i }));
+  expect(await screen.findByText("Request FA-RECOVER-0001")).toBeInTheDocument();
+  expect(keys[0]).toBe(keys[1]);
+});
+
 it("double-clicking the submission button starts only one reservation", async () => {
   let calls = 0;
   let finish;

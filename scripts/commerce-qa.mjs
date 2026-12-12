@@ -53,6 +53,13 @@ try {
   await page.locator(".receipt-reference").waitFor();
   const reference = (await page.locator(".receipt-reference").innerText()).replace(/^Request /, "");
   assert.match(reference, /^FA-/);
+
+  // Capture persisted order immediately so finally always releases SKU 6161 even if a receipt UI assertion fails
+  const list = await (await context.request.get(base + "/api/admin/orders")).json();
+  order = list.orders.find((o) => o.reference === reference);
+  assert(order);
+  assert.equal(order.stockHeld, true);
+
   await audit("saved reservation receipt desktop");
   await page.screenshot({ path: out + "/receipt-desktop.png", fullPage: true });
 
@@ -62,10 +69,6 @@ try {
   checks.push({ label: "Live D1 atomic hold drops SKU 6161 to Reserved / Out of stock", result: "pass" });
 
   // 3. Verify /atelier displays reservation & On-Hand Watch Stock editor
-  const list = await (await context.request.get(base + "/api/admin/orders")).json();
-  order = list.orders.find((o) => o.reference === reference);
-  assert(order);
-  assert.equal(order.stockHeld, true);
 
   await page.goto(base + "/atelier", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: reference, exact: true }).waitFor();

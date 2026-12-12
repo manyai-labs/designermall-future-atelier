@@ -14,7 +14,7 @@ export async function getCatalogue(env) {
     const entry = invMap.get(product.sku);
     return {
       ...product,
-      stock: entry ? entry.stock : product.stock,
+      stock: entry ? entry.stock : 0,
       sizes: [],
     };
   });

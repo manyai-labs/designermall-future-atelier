@@ -276,6 +276,14 @@ export async function updateOrder(env, id, body, user) {
   const changeId = crypto.randomUUID();
   const before = await getOrder(env, id);
 
+  if (!before.stockHeld && RELEASE_STATUSES.has(before.status) && !RELEASE_STATUSES.has(body.status)) {
+    throw new HttpError(
+      409,
+      "order_released",
+      "Released orders cannot be reopened directly because their stock hold was returned. Ask the client to submit a new reservation so on-hand inventory is checked atomically.",
+    );
+  }
+
   const shouldReleaseStock = RELEASE_STATUSES.has(body.status) && before.stockHeld;
   const nextStockHeld = shouldReleaseStock ? 0 : before.stockHeld ? 1 : 0;
   const detail =

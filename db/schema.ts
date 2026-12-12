@@ -15,7 +15,7 @@ export const orderRequests = sqliteTable("order_requests", {
   commissionReceivedCents: integer("commission_received_cents"),
   quotedTotalCents: integer("quoted_total_cents"),
   status: text("status").notNull().default("requested"),
-  stockHeld: integer("stock_held").notNull().default(1),
+  stockHeld: integer("stock_held").notNull().default(0),
   notes: text("notes").notNull().default(""),
   tracking: text("tracking").notNull().default(""),
   archived: integer("archived").notNull().default(0),

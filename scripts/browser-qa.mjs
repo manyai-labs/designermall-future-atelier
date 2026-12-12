@@ -145,9 +145,11 @@ try {
   assert.equal(await page.getByRole("heading", { name: "No timepieces match those filters." }).count(), 1);
   await page.getByRole("button", { name: "Clear filters", exact: true }).last().click();
   await page.getByRole("button", { name: /All SKUs/i }).click();
+  await page.waitForFunction(() => new URLSearchParams(window.location.search).get("view") === "all");
+  const minPrice = (Math.min(...catalogue.products.map((p) => p.usdCents)) / 100).toFixed(2);
   await page.getByLabel("Sort watches").selectOption("price-asc");
-  await page.waitForFunction(() => document.querySelector(".shop-grid .price__primary")?.textContent.includes("270.14"));
-  report.checks.push({ label: "Shop live finish swatch switching, search, empty state, and price sort", result: "pass" });
+  await page.waitForFunction((expected) => document.querySelector(".shop-grid .price__primary")?.textContent.includes(expected), minPrice);
+  report.checks.push({ label: "Shop live finish swatch switching, search, empty state, All SKUs view, and price sort", result: "pass" });
 
   // 3b. Product page Campaign Ad <-> Unedited Macro toggle, zoom dialog & Wrist-Fit Visualizer
   await page.goto(base + "/product/6161", { waitUntil: "networkidle" });

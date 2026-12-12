@@ -16,10 +16,20 @@ function normalizedLine(sku, size, quantity, lookup = getProduct) {
   const count = Math.min(limit, Math.max(0, Math.trunc(Number(quantity))));
   return count ? { key: lineKey(sku, size), sku: String(sku), size: String(size ?? ""), quantity: count } : null;
 }
+function restoredLine(sku, size, quantity, lookup = getProduct) {
+  const product = lookup(sku);
+  if (!product) return null;
+  const normalizedSize = String(size ?? "");
+  if (!product.sizes.length && normalizedSize) return null;
+  if (product.sizes.length && !product.sizes.some((s) => s.label === normalizedSize)) return null;
+  if (!Number.isFinite(Number(quantity))) return null;
+  const count = Math.min(10, Math.max(0, Math.trunc(Number(quantity))));
+  return count ? { key: lineKey(sku, normalizedSize), sku: String(sku), size: normalizedSize, quantity: count } : null;
+}
 export function restoreCart(value) {
   if (!value || !Array.isArray(value.items)) return { items: [] };
   const seen = new Set();
-  return { items: value.items.slice(0, 100).map((i) => i && normalizedLine(i.sku, i.size ?? "", i.quantity)).filter((i) => {
+  return { items: value.items.slice(0, 100).map((i) => i && restoredLine(i.sku, i.size ?? "", i.quantity)).filter((i) => {
     if (!i || seen.has(i.key)) return false;
     seen.add(i.key); return true;
   }) };

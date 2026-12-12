@@ -17,6 +17,7 @@ export function CheckoutPage() {
   const [review, setReview] = useState(false);
   const [pending, setPending] = useState(false);
   const [failure, setFailure] = useState("");
+  const [uncertainPayload, setUncertainPayload] = useState(null);
   const [receipt, setReceipt] = useState(null);
   const errorRef = useRef(null);
   const reviewRef = useRef(null);
@@ -24,6 +25,19 @@ export function CheckoutPage() {
   const honeypot = useRef(null);
 
   const hasStockIssue = cart.lines.some((line) => line.availabilityIssue);
+  const currentCustomer = values;
+  const currentItems = cart.lines.map((line) => ({
+    sku: line.sku,
+    size: line.size,
+    quantity: line.quantity,
+    unitPriceCents: line.product.usdCents,
+  }));
+  const canRecoverUncertain = Boolean(
+    uncertainPayload &&
+      JSON.stringify(uncertainPayload.customer) === JSON.stringify(currentCustomer) &&
+      JSON.stringify(uncertainPayload.items) === JSON.stringify(currentItems),
+  );
+  const blockSubmit = hasStockIssue && !canRecoverUncertain;
   const request = buildOrderRequest(cart.lines, values, catalogue.capturedAt);
   const email = requestEmailLink(request);
 
@@ -35,26 +49,24 @@ export function CheckoutPage() {
     else {
       setReview(true);
       setFailure("");
+      setUncertainPayload(null);
       queueMicrotask(() => reviewRef.current?.focus());
     }
   }
 
   async function send() {
-    if (submitting.current || hasStockIssue) return;
+    if (submitting.current || blockSubmit) return;
     submitting.current = true;
     setPending(true);
     setFailure("");
+    const payload = canRecoverUncertain
+      ? uncertainPayload
+      : {
+          customer: currentCustomer,
+          website: honeypot.current?.value || "",
+          items: currentItems,
+        };
     try {
-      const payload = {
-        customer: values,
-        website: honeypot.current?.value || "",
-        items: cart.lines.map((line) => ({
-          sku: line.sku,
-          size: line.size,
-          quantity: line.quantity,
-          unitPriceCents: line.product.usdCents,
-        })),
-      };
       const saved = await api("/api/orders", {
         method: "POST",
         headers: { "Idempotency-Key": await requestKey(payload) },
@@ -64,13 +76,17 @@ export function CheckoutPage() {
         throw new Error("We could not verify your reservation receipt. Please retry; the same reservation will not be duplicated.");
       }
       setReceipt(saved);
+      setUncertainPayload(null);
       clearRequestKey();
       cart.clear();
       catalogue.refresh();
       queueMicrotask(() => reviewRef.current?.focus());
     } catch (error) {
       if (error.code === "catalogue_changed" && error.details?.catalogue) {
+        setUncertainPayload(null);
         catalogue.acceptCatalogue(error.details.catalogue);
+      } else if (!error.status || error.status >= 500) {
+        setUncertainPayload(payload);
       }
       setFailure(error.message + (error.details?.issues?.length ? " " + error.details.issues.join(" ") : ""));
       queueMicrotask(() => errorRef.current?.focus());
@@ -284,19 +300,19 @@ export function CheckoutPage() {
                   <p>If a connection failed, retrying this unchanged reservation is safe.</p>
                 </div>
               )}
-              {hasStockIssue && (
+              {blockSubmit && (
                 <p className="form-errors" role="alert">
                   Availability changed—open your bag and adjust or remove the reserved item before submitting.
                 </p>
               )}
-              <button className="button button--gold button--wide" disabled={pending || hasStockIssue} onClick={send}>
+              <button className="button button--gold button--wide" disabled={pending || blockSubmit} onClick={send}>
                 {pending ? "Holding your timepiece…" : failure ? "Retry reservation" : "Confirm & hold timepiece"}{" "}
                 <ArrowRight aria-hidden="true" />
               </button>
               <p className="muted-copy">
                 A reservation number appears only after your timepiece is saved and held in inventory. No payment is taken here.
               </p>
-              <button className="text-button" disabled={pending} onClick={() => setReview(false)}>
+              <button className="text-button" disabled={pending} onClick={() => { setReview(false); setUncertainPayload(null); }}>
                 <ArrowLeft aria-hidden="true" /> Edit my details
               </button>
               {failure && (

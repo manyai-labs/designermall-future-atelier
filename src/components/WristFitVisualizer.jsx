@@ -99,19 +99,6 @@ export function WristFitVisualizer({ product }) {
                 strokeWidth="1"
               />
 
-              {/* Optional dashed reference ring */}
-              {reference && (
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r={refPx / 2}
-                  fill="none"
-                  stroke="rgba(255,254,250,0.45)"
-                  strokeWidth="1.2"
-                  strokeDasharray="4 4"
-                />
-              )}
-
               {/* Watch case silhouette scaled 1:1 */}
               {product.caseShape === "rectangular" || product.caseShape === "tonneau" ? (
                 <rect
@@ -132,6 +119,18 @@ export function WristFitVisualizer({ product }) {
                   fill={product.swatchHex || "#23252a"}
                   stroke="#d0ad6b"
                   strokeWidth="2.2"
+                />
+              )}
+              {/* Optional dashed reference ring drawn above the case so smaller 40/44 mm benchmarks remain visible over 55 mm dials */}
+              {reference && (
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={refPx / 2}
+                  fill="none"
+                  stroke="rgba(255,254,250,0.68)"
+                  strokeWidth="1.4"
+                  strokeDasharray="4 4"
                 />
               )}
               <circle cx={cx} cy={cy} r="2.5" fill="#d0ad6b" />
